@@ -10,6 +10,11 @@ struct Cart {
         return sum
     }
 
+    /// Shipping is free from 500 upward and costs 50 below.
+    var shipping: Int {
+        total >= 500 ? 0 : 50
+    }
+
     var summary: String {
         prices.isEmpty ? "Empty" : "\(prices.count) items, \(total)"
     }
