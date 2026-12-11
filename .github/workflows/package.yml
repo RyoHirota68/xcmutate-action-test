@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   mutation:
@@ -17,13 +18,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: RyoHirota68/xcmutate@v0.13.0
+      - uses: RyoHirota68/xcmutate@pr-comment
         id: xcmutate
         with:
           package: Shop
           scheme: Shop
           destination: platform=macOS
           artifact-name: mutation-shop
+          pull-request-comment: true
 
       - name: Outputs of the action
         run: |
@@ -41,7 +43,7 @@ jobs:
           fetch-depth: 0
 
       # A mutant survives, so this step fails with exit code 3
-      - uses: RyoHirota68/xcmutate@v0.13.0
+      - uses: RyoHirota68/xcmutate@pr-comment
         id: gated
         continue-on-error: true
         with:
