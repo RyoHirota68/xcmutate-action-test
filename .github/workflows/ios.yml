@@ -3,6 +3,8 @@ name: iOS app
 
 on:
   pull_request:
+    paths:
+      - App/project.yml
   workflow_dispatch:
 
 permissions:
