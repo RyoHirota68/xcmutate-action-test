@@ -49,9 +49,9 @@ jobs:
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
 
       - name: Run the benchmark
-        env:
-          BENCH_RUNNER: GitHub-hosted ${{ runner.os }} ${{ runner.arch }}, image ${{ env.ImageOS }} ${{ env.ImageVersion }}
-        run: xcmutate/scripts/benchmark-muter.sh "${{ steps.device.outputs.udid }}" "$RUNNER_TEMP/bench" --rounds "${{ inputs.rounds || '1' }}" --parts "${{ matrix.part }}"
+        run: |
+          export BENCH_RUNNER="GitHub-hosted ${{ runner.os }} ${{ runner.arch }}, image $ImageOS $ImageVersion"
+          xcmutate/scripts/benchmark-muter.sh "${{ steps.device.outputs.udid }}" "$RUNNER_TEMP/bench" --rounds "${{ inputs.rounds || '1' }}" --parts "${{ matrix.part }}"
 
       - name: Summary
         if: always()
