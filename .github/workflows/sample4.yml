@@ -1,0 +1,28 @@
+# Sample 4: tests that detect every mutant of the change, so the gate passes.
+name: Sample 4
+
+on:
+  pull_request:
+    paths:
+      - Shop/Sources/Shop/Discount.swift
+      - Shop/Tests/ShopTests/DiscountTests.swift
+      - .github/workflows/sample4.yml
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: RyoHirota68/xcmutate@v0.18.0
+        with:
+          package: Shop
+          scheme: Shop
+          destination: platform=macOS
+          fail-on-survived: true
