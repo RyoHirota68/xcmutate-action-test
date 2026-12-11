@@ -1,0 +1,83 @@
+# One run split across two machines: a matrix job per shard (run --shard k/2) and a job that merges the JSON
+# reports of the shards into one report. The action has no input for --shard, so this uses the tool directly.
+name: "Sample 9: shards and merge"
+
+on:
+  pull_request:
+    paths:
+      - Shop/Sources/Shop/Shipping.swift
+      - Shop/Tests/ShopTests/ShippingTests.swift
+      - .github/workflows/sample9.yml
+
+permissions:
+  contents: read
+
+env:
+  XCMUTATE_VERSION: 0.18.0
+
+jobs:
+  shard:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install xcmutate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="xcmutate-$XCMUTATE_VERSION-macos-universal"
+          cd "$RUNNER_TEMP"
+          gh release download "v$XCMUTATE_VERSION" -R RyoHirota68/xcmutate -p "$name.tar.gz" -p "$name.tar.gz.sha256"
+          shasum -a 256 -c "$name.tar.gz.sha256"
+          tar -xzf "$name.tar.gz"
+          echo "$RUNNER_TEMP/$name" >>"$GITHUB_PATH"
+
+      # A run with --shard takes no gate; the merge job checks it over both shards
+      - name: Run shard ${{ matrix.shard }} of 2
+        run: |
+          xcmutate --version
+          xcmutate run --package Shop --scheme Shop --destination platform=macOS \
+            --since origin/${{ github.base_ref }} \
+            --shard ${{ matrix.shard }}/2 --no-caffeinate --report json:shard-${{ matrix.shard }}.json
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard-${{ matrix.shard }}.json
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install xcmutate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="xcmutate-$XCMUTATE_VERSION-macos-universal"
+          cd "$RUNNER_TEMP"
+          gh release download "v$XCMUTATE_VERSION" -R RyoHirota68/xcmutate -p "$name.tar.gz" -p "$name.tar.gz.sha256"
+          shasum -a 256 -c "$name.tar.gz.sha256"
+          tar -xzf "$name.tar.gz"
+          echo "$RUNNER_TEMP/$name" >>"$GITHUB_PATH"
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          merge-multiple: true
+
+      # merge refuses (exit code 2) when a shard is missing, so a failed shard cannot pass the gate
+      - name: Merge the shards
+        run: |
+          xcmutate merge shard-*.json --report "markdown:$GITHUB_STEP_SUMMARY" --report github:- --fail-under 80
