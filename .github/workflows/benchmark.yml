@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: RyoHirota68/xcmutate
-          ref: ${{ inputs.xcmutate-ref || 'benchmark-muter' }}
+          ref: ${{ inputs.xcmutate-ref || '3ec0548942d7d6479f6569470dd5047b2bb584f9' }}
           path: xcmutate
 
       - name: Create and boot an iPhone simulator of the newest iOS runtime
@@ -51,7 +51,7 @@ jobs:
       - name: Run the benchmark
         run: |
           export BENCH_RUNNER="GitHub-hosted ${{ runner.os }} ${{ runner.arch }}, image $ImageOS $ImageVersion"
-          xcmutate/scripts/benchmark-muter.sh "${{ steps.device.outputs.udid }}" "$RUNNER_TEMP/bench" --rounds "${{ inputs.rounds || '1' }}" --parts "${{ matrix.part }}"
+          xcmutate/scripts/benchmark-muter.sh "${{ steps.device.outputs.udid }}" "$RUNNER_TEMP/bench" --rounds "${{ inputs.rounds || '3' }}" --parts "${{ matrix.part }}"
 
       - name: Summary
         if: always()
