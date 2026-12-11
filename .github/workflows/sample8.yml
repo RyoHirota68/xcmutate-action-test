@@ -1,0 +1,54 @@
+# Mutation testing on Linux with swift test. The action runs on macOS only, so this
+# workflow builds the tool from its tag in a Swift container and runs it itself.
+name: "Sample 8: Linux, swift test"
+
+on:
+  pull_request:
+    paths:
+      - Shop/Sources/Shop/Shipping.swift
+      - Shop/Tests/ShopTests/ShippingTests.swift
+      - .github/workflows/sample8.yml
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: ubuntu-latest
+    container: swift:6.3
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # The checkout belongs to another user than the container's root, so git
+      # refuses it unless it is marked safe. xcmutate asks git for the changed lines.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Build xcmutate
+        run: |
+          git clone --depth 1 --branch v0.18.0 https://github.com/RyoHirota68/xcmutate.git "$RUNNER_TEMP/xcmutate"
+          swift build -c release --package-path "$RUNNER_TEMP/xcmutate"
+          echo "$RUNNER_TEMP/xcmutate/.build/release" >> "$GITHUB_PATH"
+
+      # No gate: the job stays green whatever the tests miss.
+      # The summary goes to the job summary, the undetected mutants become
+      # warnings on the lines of the pull request (github:-), the JSON is kept.
+      - name: Run xcmutate with swift test
+        run: |
+          xcmutate --version
+          xcmutate run --package Shop --runner swiftpm \
+            --since "origin/${{ github.base_ref }}" \
+            --work-dir "$RUNNER_TEMP/xcmutate-work" \
+            --report "markdown:$GITHUB_STEP_SUMMARY" \
+            --report github:- \
+            --report json:mutation.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mutation-shop-linux
+          path: mutation.json
+          if-no-files-found: ignore
