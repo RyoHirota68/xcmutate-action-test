@@ -3,6 +3,8 @@ name: Swift package
 
 on:
   pull_request:
+    paths:
+      - Shop/Package.swift
   workflow_dispatch:
 
 permissions:
