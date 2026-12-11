@@ -1,0 +1,239 @@
+{
+  "environment": "date: 2026-12-11T20:35:35Z\nmuter: 17 (commit 9e46bd62c69ab0c89651dc59d3bca4687ad88a77)\nxcmutate: 0.18.0\nworkload: https://github.com/RyoHirota68/xcmutate-action-test.git smoke=6e04adb734c744ed273ebc987d3ba9e508462453 base=abcad5c796f3b351a7204d8e36c40f6fac963316 head=264968fefec54cf137dda337dc478d2a68bd9b09\nxcode: Xcode 26.6 Build version 17F113 \nmacos: 26.7.3 (25G342), arm64\ncpu: Apple M1 (Virtual), 3 logical cores, 3 performance cores\nmemory: 7 GB\nrunner: GitHub-hosted macOS ARM64, image macos26 20261207.0551.1\nsimulator: benchmark, iPhone-17, iOS-26-5, Booted\nsetup, not in the run times: muter build: 943.3 s\nsetup, not in the run times: xcmutate download: 1.1 s\n",
+  "parts": {
+    "matched": {
+      "comparison": {
+        "xcmutate": {
+          "both": 49,
+          "different": [],
+          "onlyMuter": [],
+          "onlyOther": []
+        },
+        "xcmutate-shared": {
+          "both": 49,
+          "different": [],
+          "onlyMuter": [],
+          "onlyOther": []
+        }
+      },
+      "muter": {
+        "confirmation": [
+          null,
+          null,
+          null
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 1855.7439999580383,
+        "mutants": 49,
+        "phases": [
+          {
+            "baseline": 30.06599998474121,
+            "build": 31.93500018119812,
+            "coverage run": 71.86800003051758,
+            "mutant runs": 49,
+            "mutant runs stopped at the time limit": 0,
+            "mutants": 1749.4800000190735,
+            "other": 15.361999750137329
+          },
+          {
+            "baseline": 27.225000143051147,
+            "build": 30.874000072479248,
+            "coverage run": 33.513999938964844,
+            "mutant runs": 49,
+            "mutant runs stopped at the time limit": 0,
+            "mutants": 1754.460000038147,
+            "other": 9.670999765396118
+          },
+          {
+            "baseline": 16.621000051498413,
+            "build": 28.33199977874756,
+            "coverage run": 35.08300018310547,
+            "mutant runs": 49,
+            "mutant runs stopped at the time limit": 6,
+            "mutants": 1647.12299990654,
+            "other": 8.245000123977661
+          }
+        ],
+        "runs": [
+          "matched-muter-1",
+          "matched-muter-2",
+          "matched-muter-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          1898.7109999656677,
+          1855.7439999580383,
+          1735.404000043869
+        ],
+        "tests": [
+          null,
+          null,
+          null
+        ],
+        "verdicts": {
+          "Killed": 46,
+          "Survived": 3
+        },
+        "warnings": [
+          null,
+          null,
+          null
+        ]
+      },
+      "xcmutate": {
+        "confirmation": [
+          {
+            "controlRuns": 46,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 47,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 46,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          }
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 834.6089999675751,
+        "mutants": 49,
+        "phases": [
+          {
+            "baseline": 17.3,
+            "build": 24.9,
+            "final baseline": 0.0,
+            "mutants": 789.1,
+            "other": 3.308999967575005
+          },
+          {
+            "baseline": 10.5,
+            "build": 19.2,
+            "final baseline": 0.0,
+            "mutants": 936.7,
+            "other": 3.4450000286101385
+          },
+          {
+            "baseline": 6.7,
+            "build": 13.7,
+            "final baseline": 0.0,
+            "mutants": 434.6,
+            "other": 2.8539998531341553
+          }
+        ],
+        "runs": [
+          "matched-xcmutate-1",
+          "matched-xcmutate-2",
+          "matched-xcmutate-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          834.6089999675751,
+          969.8450000286102,
+          457.85399985313416
+        ],
+        "tests": [
+          29,
+          29,
+          29
+        ],
+        "verdicts": {
+          "Killed": 46,
+          "Survived": 3
+        },
+        "warnings": [
+          [],
+          [
+            "possibleStateLeak"
+          ],
+          []
+        ]
+      },
+      "xcmutate-shared": {
+        "confirmation": [
+          {
+            "controlRuns": 3,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 3,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 3,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          }
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 81.25,
+        "mutants": 49,
+        "phases": [
+          {
+            "baseline": 37.5,
+            "build": 23.5,
+            "final baseline": 0.0,
+            "mutants": 18.8,
+            "other": 3.254000139236453
+          },
+          {
+            "baseline": 29.5,
+            "build": 28.8,
+            "final baseline": 0.0,
+            "mutants": 19.4,
+            "other": 3.549999999999997
+          },
+          {
+            "baseline": 10.0,
+            "build": 10.3,
+            "final baseline": 0.0,
+            "mutants": 11.9,
+            "other": 2.5290000915527315
+          }
+        ],
+        "runs": [
+          "matched-xcmutate-shared-1",
+          "matched-xcmutate-shared-2",
+          "matched-xcmutate-shared-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          83.05400013923645,
+          81.25,
+          34.729000091552734
+        ],
+        "tests": [
+          29,
+          29,
+          29
+        ],
+        "verdicts": {
+          "Killed": 46,
+          "Survived": 3
+        },
+        "warnings": [
+          [],
+          [],
+          []
+        ]
+      }
+    }
+  }
+}

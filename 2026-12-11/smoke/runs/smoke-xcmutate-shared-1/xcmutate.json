@@ -1,0 +1,501 @@
+{
+  "baseline" : {
+    "durationSeconds" : 16.722162008285522,
+    "passedTests" : 3,
+    "reachedCount" : 7,
+    "skippedTests" : 0,
+    "testCount" : 3,
+    "timeoutSeconds" : 80.16648602485657
+  },
+  "commit" : {
+    "dirty" : false,
+    "sha" : "6e04adb734c744ed273ebc987d3ba9e508462453"
+  },
+  "counts" : {
+    "Killed" : 4,
+    "Survived" : 3
+  },
+  "declarations" : [
+    {
+      "declaration" : "Cart.total",
+      "detected" : 3,
+      "file" : "App/App/Cart.swift",
+      "kind" : "partiallyTested",
+      "lines" : {
+        "end" : 11,
+        "start" : 5
+      },
+      "notEvaluated" : 0,
+      "notReached" : 0,
+      "survived" : 1
+    },
+    {
+      "declaration" : "Cart.shipping",
+      "detected" : 1,
+      "file" : "App/App/Cart.swift",
+      "kind" : "partiallyTested",
+      "lines" : {
+        "end" : 16,
+        "start" : 14
+      },
+      "notEvaluated" : 0,
+      "notReached" : 0,
+      "survived" : 1
+    }
+  ],
+  "declarationsIncomplete" : false,
+  "durations" : {
+    "baselineSeconds" : 16.722162008285522,
+    "breakdown" : {
+      "controlSeconds" : 5.160468935966492,
+      "finalBaselineSeconds" : 8.662759065628052,
+      "lostProcesses" : 0,
+      "otherSeconds" : 6.268519878387451,
+      "ownTestsMutants" : 0,
+      "ownTestsSeconds" : 0,
+      "recheckMutants" : 0,
+      "recheckSeconds" : 0,
+      "startupRunProcesses" : 1,
+      "startupRunSeconds" : 0.2722151279449463,
+      "totalSeconds" : 38.75286507606506,
+      "wholeSelectionMutants" : 4,
+      "wholeSelectionReasons" : {
+        "uneven" : 4
+      },
+      "wholeSelectionSeconds" : 18.388902068138123,
+      "wholeSelectionStopped" : 2
+    },
+    "buildCount" : 1,
+    "buildSeconds" : 13.682381987571716,
+    "confirmation" : {
+      "controlRuns" : 3,
+      "controlSeconds" : 5.160468935966492,
+      "mode" : "auto",
+      "notConfirmed" : 0,
+      "repeatedRuns" : 0,
+      "runAgainAlone" : 0
+    },
+    "copySeconds" : 0.09522199630737305,
+    "executedMutants" : 7,
+    "finalBaselineSeconds" : 8.662759065628052,
+    "generationSeconds" : 0.02307295799255371,
+    "mutantPhaseSeconds" : 30.09010601043701,
+    "mutantSeconds" : 20.120375156402588,
+    "sharedProcess" : {
+      "alone" : 4,
+      "confirmedDirectly" : 1,
+      "directProcesses" : 1,
+      "killed" : 2,
+      "narrowedStartupRuns" : 0,
+      "passed" : 1,
+      "pausedAlone" : 0,
+      "processes" : 1,
+      "seconds" : 2.363077998161316,
+      "timedOut" : 0,
+      "trustedSurvivors" : false,
+      "units" : 1,
+      "withoutStartupRuns" : 0
+    },
+    "totalSeconds" : 91.89884102344513,
+    "workers" : 1
+  },
+  "excluded" : {
+    "counts" : {
+
+    },
+    "files" : [
+
+    ]
+  },
+  "fileScores" : [
+    {
+      "detected" : 4,
+      "file" : "App/App/Cart.swift",
+      "notReached" : 0,
+      "reachedScore" : 0.5714285714285714,
+      "score" : 0.5714285714285714,
+      "survived" : 3
+    }
+  ],
+  "files" : [
+    "App/App/Cart.swift"
+  ],
+  "finishedAt" : "2026-12-11T20:37:30Z",
+  "ignored" : [
+
+  ],
+  "ignoredByReason" : {
+
+  },
+  "interrupted" : false,
+  "keyVersion" : 2,
+  "pendingKeys" : [
+
+  ],
+  "reachedScore" : 0.5714285714285714,
+  "results" : [
+    {
+      "attempts" : 1,
+      "detail" : "CartTests/testDiscount() failed; the run of all selected tests was stopped at its first failing test (1 of 3 tests had run)",
+      "durationSeconds" : 1.977890968322754,
+      "killedBy" : [
+        "CartTests/testDiscount()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Cart.total",
+        "end" : {
+          "column" : 23,
+          "line" : 7
+        },
+        "file" : "App/App/Cart.swift",
+        "id" : 0,
+        "key" : "App/App/Cart.swift::Cart.total::condition-constant::8ed5ee5d0e22c63d",
+        "mutatedExpression" : "false",
+        "operator" : "condition-constant",
+        "original" : "sum >= 1000",
+        "originalExpression" : "sum >= 1000",
+        "point" : {
+          "end" : 181,
+          "start" : 170
+        },
+        "region" : {
+          "end" : 181,
+          "start" : 170
+        },
+        "regionLines" : {
+          "end" : 7,
+          "start" : 7
+        },
+        "replacement" : "false",
+        "scope" : {
+          "id" : "Cart.total",
+          "lines" : {
+            "end" : 11,
+            "start" : 5
+          }
+        },
+        "start" : {
+          "column" : 12,
+          "line" : 7
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Killed",
+      "stoppedAtFirstFailure" : true
+    },
+    {
+      "attempts" : 1,
+      "durationSeconds" : 1.5842630863189697,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Cart.total",
+        "end" : {
+          "column" : 18,
+          "line" : 7
+        },
+        "file" : "App/App/Cart.swift",
+        "id" : 1,
+        "key" : "App/App/Cart.swift::Cart.total::boundary::1fe11089e7b8f87e",
+        "mutatedExpression" : "sum > 1000",
+        "operator" : "boundary",
+        "original" : ">=",
+        "originalExpression" : "sum >= 1000",
+        "point" : {
+          "end" : 176,
+          "start" : 174
+        },
+        "region" : {
+          "end" : 181,
+          "start" : 170
+        },
+        "regionLines" : {
+          "end" : 7,
+          "start" : 7
+        },
+        "replacement" : ">",
+        "scope" : {
+          "id" : "Cart.total",
+          "lines" : {
+            "end" : 11,
+            "start" : 5
+          }
+        },
+        "start" : {
+          "column" : 16,
+          "line" : 7
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Survived"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CartTests/testDiscount() failed in a shared process",
+      "durationSeconds" : 0.008916020393371582,
+      "killedBy" : [
+        "CartTests/testDiscount()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Cart.total",
+        "end" : {
+          "column" : 34,
+          "line" : 8
+        },
+        "file" : "App/App/Cart.swift",
+        "id" : 2,
+        "key" : "App/App/Cart.swift::Cart.total::return-value::b72bedbc231c4275",
+        "mutatedExpression" : "0",
+        "operator" : "return-value",
+        "original" : "sum - sum / 10",
+        "originalExpression" : "sum - sum / 10",
+        "point" : {
+          "end" : 217,
+          "start" : 203
+        },
+        "region" : {
+          "end" : 217,
+          "start" : 203
+        },
+        "regionLines" : {
+          "end" : 8,
+          "start" : 8
+        },
+        "replacement" : "0",
+        "scope" : {
+          "id" : "Cart.total",
+          "lines" : {
+            "end" : 11,
+            "start" : 5
+          }
+        },
+        "start" : {
+          "column" : 20,
+          "line" : 8
+        }
+      },
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CartTests/testShipping() failed; the run of all selected tests was stopped at its first failing test (2 of 3 tests had run)",
+      "durationSeconds" : 1.654446005821228,
+      "killedBy" : [
+        "CartTests/testShipping()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Cart.total",
+        "end" : {
+          "column" : 19,
+          "line" : 10
+        },
+        "file" : "App/App/Cart.swift",
+        "id" : 3,
+        "key" : "App/App/Cart.swift::Cart.total::return-value::bbb8e3f60628a6b8",
+        "mutatedExpression" : "0",
+        "operator" : "return-value",
+        "original" : "sum",
+        "originalExpression" : "sum",
+        "point" : {
+          "end" : 246,
+          "start" : 243
+        },
+        "region" : {
+          "end" : 246,
+          "start" : 243
+        },
+        "regionLines" : {
+          "end" : 10,
+          "start" : 10
+        },
+        "replacement" : "0",
+        "scope" : {
+          "id" : "Cart.total",
+          "lines" : {
+            "end" : 11,
+            "start" : 5
+          }
+        },
+        "start" : {
+          "column" : 16,
+          "line" : 10
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Killed",
+      "stoppedAtFirstFailure" : true
+    },
+    {
+      "attempts" : 1,
+      "directLaunch" : true,
+      "durationSeconds" : 1.699002981185913,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Cart.shipping",
+        "end" : {
+          "column" : 17,
+          "line" : 15
+        },
+        "file" : "App/App/Cart.swift",
+        "id" : 4,
+        "key" : "App/App/Cart.swift::Cart.shipping::boundary::e150ff067b956b76",
+        "mutatedExpression" : "total > 500",
+        "operator" : "boundary",
+        "original" : ">=",
+        "originalExpression" : "total >= 500",
+        "point" : {
+          "end" : 355,
+          "start" : 353
+        },
+        "region" : {
+          "end" : 359,
+          "start" : 347
+        },
+        "regionLines" : {
+          "end" : 15,
+          "start" : 15
+        },
+        "replacement" : ">",
+        "scope" : {
+          "id" : "Cart.shipping",
+          "lines" : {
+            "end" : 16,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 15,
+          "line" : 15
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Survived"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CartTests/testShipping() failed in a shared process",
+      "durationSeconds" : 0.023554086685180664,
+      "killedBy" : [
+        "CartTests/testShipping()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Cart.shipping",
+        "end" : {
+          "column" : 30,
+          "line" : 15
+        },
+        "file" : "App/App/Cart.swift",
+        "id" : 5,
+        "key" : "App/App/Cart.swift::Cart.shipping::ternary-swap::f876d5023dc2e63a",
+        "mutatedExpression" : "!(total >= 500)",
+        "operator" : "ternary-swap",
+        "original" : "? 0 : 50",
+        "originalExpression" : "total >= 500",
+        "point" : {
+          "end" : 368,
+          "start" : 360
+        },
+        "region" : {
+          "end" : 359,
+          "start" : 347
+        },
+        "regionLines" : {
+          "end" : 15,
+          "start" : 15
+        },
+        "replacement" : "? 50 : 0",
+        "scope" : {
+          "id" : "Cart.shipping",
+          "lines" : {
+            "end" : 16,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 22,
+          "line" : 15
+        }
+      },
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "durationSeconds" : 13.172302007675171,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Cart.summary",
+        "end" : {
+          "column" : 69,
+          "line" : 19
+        },
+        "file" : "App/App/Cart.swift",
+        "id" : 6,
+        "key" : "App/App/Cart.swift::Cart.summary::ternary-swap::36fa292767dd0e19",
+        "mutatedExpression" : "!(prices.isEmpty)",
+        "operator" : "ternary-swap",
+        "original" : "? \"Empty\" : \"\\(prices.count) items, \\(total)\"",
+        "originalExpression" : "prices.isEmpty",
+        "point" : {
+          "end" : 470,
+          "start" : 425
+        },
+        "region" : {
+          "end" : 424,
+          "start" : 410
+        },
+        "regionLines" : {
+          "end" : 19,
+          "start" : 19
+        },
+        "replacement" : "? \"\\(prices.count) items, \\(total)\" : \"Empty\"",
+        "scope" : {
+          "id" : "Cart.summary",
+          "lines" : {
+            "end" : 20,
+            "start" : 18
+          }
+        },
+        "start" : {
+          "column" : 24,
+          "line" : 19
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Survived"
+    }
+  ],
+  "resumedCount" : 0,
+  "root" : "/Users/runner/work/_temp/bench/runs/smoke-xcmutate-shared-1/repo",
+  "scope" : "files",
+  "score" : 0.5714285714285714,
+  "skippedFiles" : {
+
+  },
+  "startedAt" : "2026-12-11T20:35:58Z",
+  "testSelection" : {
+    "fallback" : false,
+    "matches" : [
+
+    ],
+    "mode" : "manual",
+    "onlyTesting" : [
+      "AppTests"
+    ]
+  },
+  "tool" : {
+    "name" : "xcmutate",
+    "version" : "0.18.0"
+  },
+  "unevaluatedCount" : 0,
+  "version" : 2,
+  "warnings" : [
+
+  ]
+}

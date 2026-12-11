@@ -1,0 +1,83 @@
+{
+  "numberOfKilledMutants" : 3,
+  "totalAppliedMutationOperators" : 4,
+  "projectCodeCoverage" : 100,
+  "fileReports" : [
+    {
+      "fileName" : "Cart.swift",
+      "mutationScore" : 75,
+      "appliedOperators" : [
+        {
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "position" : {
+              "line" : 15,
+              "utf8Offset" : 444,
+              "column" : 15
+            },
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/smoke-muter-1\/repo\/App_mutated\/App\/Cart.swift"
+          },
+          "testSuiteOutcome" : "failed",
+          "mutationSnapshot" : {
+            "before" : ">=",
+            "description" : "changed >= to <=",
+            "after" : "<="
+          }
+        },
+        {
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "position" : {
+              "utf8Offset" : 265,
+              "line" : 7,
+              "column" : 16
+            },
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/smoke-muter-1\/repo\/App_mutated\/App\/Cart.swift"
+          },
+          "testSuiteOutcome" : "failed",
+          "mutationSnapshot" : {
+            "description" : "changed >= to <=",
+            "before" : ">=",
+            "after" : "<="
+          }
+        },
+        {
+          "mutationPoint" : {
+            "position" : {
+              "utf8Offset" : 459,
+              "line" : 15,
+              "column" : 30
+            },
+            "mutationOperatorId" : "SwapTernary",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/smoke-muter-1\/repo\/App_mutated\/App\/Cart.swift"
+          },
+          "mutationSnapshot" : {
+            "after" : "total >= 500  ? 50 :  0",
+            "before" : "total >= 500 ? 0 : 50",
+            "description" : "swapped ternary operator"
+          },
+          "testSuiteOutcome" : "failed"
+        },
+        {
+          "mutationPoint" : {
+            "position" : {
+              "utf8Offset" : 561,
+              "line" : 19,
+              "column" : 69
+            },
+            "mutationOperatorId" : "SwapTernary",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/smoke-muter-1\/repo\/App_mutated\/App\/Cart.swift"
+          },
+          "mutationSnapshot" : {
+            "after" : "prices.isEmpty  ? \"\\(prices.count) items, \\(total)\" :  \"Empty\"",
+            "before" : "prices.isEmpty ? \"Empty\" : \"\\(prices.count) items, \\(total)\"",
+            "description" : "swapped ternary operator"
+          },
+          "testSuiteOutcome" : "passed"
+        }
+      ]
+    }
+  ],
+  "globalMutationScore" : 75,
+  "timeElapsed" : "00:02:18.324"
+}

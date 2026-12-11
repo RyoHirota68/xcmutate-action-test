@@ -1,0 +1,439 @@
+{
+  "environment": "date: 2026-12-11T20:29:30Z\nmuter: 17 (commit 9e46bd62c69ab0c89651dc59d3bca4687ad88a77)\nxcmutate: 0.18.0\nworkload: https://github.com/RyoHirota68/xcmutate-action-test.git smoke=6e04adb734c744ed273ebc987d3ba9e508462453 base=abcad5c796f3b351a7204d8e36c40f6fac963316 head=264968fefec54cf137dda337dc478d2a68bd9b09\nxcode: Xcode 26.6 Build version 17F113 \nmacos: 26.7.3 (25G342), arm64\ncpu: Apple M1 (Virtual), 3 logical cores, 3 performance cores\nmemory: 7 GB\nrunner: GitHub-hosted macOS ARM64, image macos26 20261207.0551.1\nsimulator: benchmark, iPhone-17, iOS-26-5, Booted\nsetup, not in the run times: muter build: 690.3 s\nsetup, not in the run times: xcmutate download: 1.1 s\n",
+  "parts": {
+    "smoke": {
+      "comparison": {
+        "xcmutate": {
+          "both": 0,
+          "different": [],
+          "onlyMuter": [
+            [
+              "Cart.swift",
+              7,
+              16,
+              ">=",
+              "<=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Cart.swift",
+              15,
+              15,
+              ">=",
+              "<=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Cart.swift",
+              15,
+              30,
+              "total >= 500 ? 0 : 50",
+              "total >= 500  ? 50 :  0",
+              "SwapTernary",
+              "failed"
+            ],
+            [
+              "Cart.swift",
+              19,
+              69,
+              "prices.isEmpty ? \"Empty\" : \"\\(prices.count) items, \\(total)\"",
+              "prices.isEmpty  ? \"\\(prices.count) items, \\(total)\" :  \"Empty\"",
+              "SwapTernary",
+              "passed"
+            ]
+          ],
+          "onlyOther": [
+            [
+              "Cart.swift",
+              7,
+              12,
+              "sum >= 1000",
+              "false",
+              "condition-constant",
+              "Killed"
+            ],
+            [
+              "Cart.swift",
+              7,
+              16,
+              ">=",
+              ">",
+              "boundary",
+              "Survived"
+            ],
+            [
+              "Cart.swift",
+              8,
+              20,
+              "sum - sum / 10",
+              "0",
+              "return-value",
+              "Killed"
+            ],
+            [
+              "Cart.swift",
+              10,
+              16,
+              "sum",
+              "0",
+              "return-value",
+              "Killed"
+            ],
+            [
+              "Cart.swift",
+              15,
+              15,
+              ">=",
+              ">",
+              "boundary",
+              "Survived"
+            ],
+            [
+              "Cart.swift",
+              15,
+              22,
+              "? 0 : 50",
+              "? 50 : 0",
+              "ternary-swap",
+              "Killed"
+            ],
+            [
+              "Cart.swift",
+              19,
+              24,
+              "? \"Empty\" : \"\\(prices.count) items, \\(total)\"",
+              "? \"\\(prices.count) items, \\(total)\" : \"Empty\"",
+              "ternary-swap",
+              "Survived"
+            ]
+          ]
+        },
+        "xcmutate-shared": {
+          "both": 0,
+          "different": [],
+          "onlyMuter": [
+            [
+              "Cart.swift",
+              7,
+              16,
+              ">=",
+              "<=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Cart.swift",
+              15,
+              15,
+              ">=",
+              "<=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Cart.swift",
+              15,
+              30,
+              "total >= 500 ? 0 : 50",
+              "total >= 500  ? 50 :  0",
+              "SwapTernary",
+              "failed"
+            ],
+            [
+              "Cart.swift",
+              19,
+              69,
+              "prices.isEmpty ? \"Empty\" : \"\\(prices.count) items, \\(total)\"",
+              "prices.isEmpty  ? \"\\(prices.count) items, \\(total)\" :  \"Empty\"",
+              "SwapTernary",
+              "passed"
+            ]
+          ],
+          "onlyOther": [
+            [
+              "Cart.swift",
+              7,
+              12,
+              "sum >= 1000",
+              "false",
+              "condition-constant",
+              "Killed"
+            ],
+            [
+              "Cart.swift",
+              7,
+              16,
+              ">=",
+              ">",
+              "boundary",
+              "Survived"
+            ],
+            [
+              "Cart.swift",
+              8,
+              20,
+              "sum - sum / 10",
+              "0",
+              "return-value",
+              "Killed"
+            ],
+            [
+              "Cart.swift",
+              10,
+              16,
+              "sum",
+              "0",
+              "return-value",
+              "Killed"
+            ],
+            [
+              "Cart.swift",
+              15,
+              15,
+              ">=",
+              ">",
+              "boundary",
+              "Survived"
+            ],
+            [
+              "Cart.swift",
+              15,
+              22,
+              "? 0 : 50",
+              "? 50 : 0",
+              "ternary-swap",
+              "Killed"
+            ],
+            [
+              "Cart.swift",
+              19,
+              24,
+              "? \"Empty\" : \"\\(prices.count) items, \\(total)\"",
+              "? \"\\(prices.count) items, \\(total)\" : \"Empty\"",
+              "ternary-swap",
+              "Survived"
+            ]
+          ]
+        }
+      },
+      "muter": {
+        "confirmation": [
+          null,
+          null,
+          null
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 228.08200001716614,
+        "mutants": 4,
+        "phases": [
+          {
+            "baseline": 29.624000072479248,
+            "build": 16.459999799728394,
+            "coverage run": 62.621999979019165,
+            "mutant runs": 4,
+            "mutant runs stopped at the time limit": 0,
+            "mutants": 108.58500003814697,
+            "other": 10.791000127792358
+          },
+          {
+            "baseline": 24.866000175476074,
+            "build": 15.95199990272522,
+            "coverage run": 37.91499996185303,
+            "mutant runs": 4,
+            "mutant runs stopped at the time limit": 0,
+            "mutants": 115.90899991989136,
+            "other": 8.476999998092651
+          },
+          {
+            "baseline": 25.5939998626709,
+            "build": 19.611999988555908,
+            "coverage run": 47.10599994659424,
+            "mutant runs": 4,
+            "mutant runs stopped at the time limit": 0,
+            "mutants": 146.38700008392334,
+            "other": 15.652000188827515
+          }
+        ],
+        "runs": [
+          "smoke-muter-1",
+          "smoke-muter-2",
+          "smoke-muter-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          228.08200001716614,
+          203.11899995803833,
+          254.3510000705719
+        ],
+        "tests": [
+          null,
+          null,
+          null
+        ],
+        "verdicts": {
+          "Killed": 3,
+          "Survived": 1
+        },
+        "warnings": [
+          null,
+          null,
+          null
+        ]
+      },
+      "xcmutate": {
+        "confirmation": [
+          {
+            "controlRuns": 4,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 4,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 4,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          }
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 155.08400011062622,
+        "mutants": 7,
+        "phases": [
+          {
+            "baseline": 21.6,
+            "build": 18.2,
+            "final baseline": 9.7,
+            "mutants": 89.6,
+            "other": 3.4649998188018856
+          },
+          {
+            "baseline": 13.3,
+            "build": 17.6,
+            "final baseline": 7.8,
+            "mutants": 112.1,
+            "other": 4.284000110626238
+          },
+          {
+            "baseline": 22.9,
+            "build": 18.9,
+            "final baseline": 12.3,
+            "mutants": 145.0,
+            "other": 3.1769999504089412
+          }
+        ],
+        "runs": [
+          "smoke-xcmutate-1",
+          "smoke-xcmutate-2",
+          "smoke-xcmutate-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          142.56499981880188,
+          155.08400011062622,
+          202.27699995040894
+        ],
+        "tests": [
+          3,
+          3,
+          3
+        ],
+        "verdicts": {
+          "Killed": 4,
+          "Survived": 3
+        },
+        "warnings": [
+          [],
+          [],
+          []
+        ]
+      },
+      "xcmutate-shared": {
+        "confirmation": [
+          {
+            "controlRuns": 3,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 3,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 3,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          }
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 93.05100011825562,
+        "mutants": 7,
+        "phases": [
+          {
+            "baseline": 37.5,
+            "build": 13.7,
+            "final baseline": 9.0,
+            "mutants": 30.1,
+            "other": 2.751000118255618
+          },
+          {
+            "baseline": 21.4,
+            "build": 14.5,
+            "final baseline": 8.9,
+            "mutants": 29.3,
+            "other": 2.052999877929693
+          },
+          {
+            "baseline": 34.4,
+            "build": 18.3,
+            "final baseline": 18.7,
+            "mutants": 20.5,
+            "other": 3.044999933242792
+          }
+        ],
+        "runs": [
+          "smoke-xcmutate-shared-1",
+          "smoke-xcmutate-shared-2",
+          "smoke-xcmutate-shared-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          93.05100011825562,
+          76.15299987792969,
+          94.9449999332428
+        ],
+        "tests": [
+          3,
+          3,
+          3
+        ],
+        "verdicts": {
+          "Killed": 4,
+          "Survived": 3
+        },
+        "warnings": [
+          [],
+          [],
+          []
+        ]
+      }
+    }
+  }
+}

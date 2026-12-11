@@ -1,0 +1,51 @@
+xcmutate: 12 mutants in 2 files (0 ignored)
+xcmutate: work copy: 32 files at /Users/runner/work/_temp/bench/runs/pr-xcmutate-1/work/src
+xcmutate: build-for-testing...
+xcmutate: baseline (all mutants off, recording reached switches)...
+xcmutate: baseline passed: 30 tests in 20.1s, 12 of 12 switches reached, timeout 90s
+xcmutate: timeouts: 86 s until the first test starts (baseline: 18.7 s); 34 s for the tests together; a host crash stops the run
+xcmutate: [1/12] #0 operand-removal Bench/Bench/OrderRules.swift:34 Killed (8.4s, roughly 3m42s left)
+xcmutate: [2/12] #1 boundary Bench/Bench/OrderRules.swift:34 Survived (8.5s, roughly 3m21s left)
+xcmutate: [3/12] #2 logical-connector Bench/Bench/OrderRules.swift:34 Killed (8.5s, about 1m45s left)
+xcmutate: [4/12] #3 operand-removal Bench/Bench/OrderRules.swift:34 Survived (8.4s, about 1m46s left)
+xcmutate: [5/12] #4 operand-removal Bench/Bench/Shipping.swift:16 Killed (9.5s, about 1m28s left)
+xcmutate: [6/12] #5 operand-removal Bench/Bench/Shipping.swift:16 Killed (7.5s, about 1m21s left)
+xcmutate: [7/12] #6 logical-connector Bench/Bench/Shipping.swift:16 Killed (7.6s, about 1m09s left)
+xcmutate: [8/12] #7 operand-removal Bench/Bench/Shipping.swift:16 Killed (7.7s, about 57s left)
+xcmutate: [9/12] #8 equality-flip Bench/Bench/Shipping.swift:16 Killed (10.8s, about 45s left)
+xcmutate: [10/12] #9 logical-connector Bench/Bench/Shipping.swift:16 Killed (7.9s, about 31s left)
+xcmutate: [11/12] #10 operand-removal Bench/Bench/Shipping.swift:16 Survived (8.7s, about 16s left)
+xcmutate: [12/12] #11 boundary Bench/Bench/Shipping.swift:16 Survived (8.5s, about 0s left)
+xcmutate: final baseline (all mutants off)...
+xcmutate: confirmation of detections (--confirm-kills auto): 8 runs without mutants between mutants (72s), 0 mutants run a second time (0 passed then), 0 detections seen in parallel run again alone
+xcmutate: the runs without mutants took 40% of the mutant phase: with one process per mutant, every run that does not pass is followed by one, so that state it left on the destination is not taken for a detection of the next mutant. With --shared-process these runs are made inside the test process (docs/speed.md).
+xcmutate: time of the mutant phase and the final baseline 3m09s: mutants run alone against all tests 1m42s (12); runs without mutants between mutants 1m12s; final baseline 8s; the rest 7s (mutants in shared processes, starting processes)
+xcmutate: work directory /Users/runner/work/_temp/bench/runs/pr-xcmutate-1/work: 88.1 MB, kept for the next run (`xcmutate clean --work-dir /Users/runner/work/_temp/bench/runs/pr-xcmutate-1/work` removes it)
+xcmutate 0.18.0: 12 mutants (scope: diff)
+  Killed 8, Survived 4
+  mutation score: 66.7% (detected / (detected + survived + not reached))
+  among reached:  66.7% (detected / (detected + survived))
+  time: total 250s, build 36s (1 build), baseline 20.1s, 15.1s per mutant (12 run)
+  time of the mutant phase and the final baseline 3m09s: mutants run alone against all tests 1m42s (12); runs without mutants between mutants 1m12s; final baseline 8s; the rest 7s (mutants in shared processes, starting processes)
+  tests run: BenchTests (--only-testing / --skip-testing)
+
+Per file (score, among reached):
+   50%  50%  Bench/Bench/OrderRules.swift (detected 2, survived 2, not reached 0)
+   75%  75%  Bench/Bench/Shipping.swift (detected 6, survived 2, not reached 0)
+
+Reached, partly detected:
+  Bench/Bench/OrderRules.swift:32 OrderRules.qualifiesForBulkPrice(_:) (2 survived, 2 detected)
+  Bench/Bench/Shipping.swift:14 Shipping.allowsExpress(_:) (2 survived, 6 detected)
+  Only the mutants of this run count (not all mutants of these declarations were run: changed lines only), and only the operators that were on: another mutant could still be detected.
+
+Survived / not reached (among the selected tests only):
+  Bench/Bench/OrderRules.swift:34:25 [Survived] boundary `>=` -> `>`  (OrderRules.qualifiesForBulkPrice(_:))
+    key: Bench/Bench/OrderRules.swift::OrderRules.qualifiesForBulkPrice(_:)::boundary::2113c4908142be77
+  Bench/Bench/OrderRules.swift:34:34 [Survived] operand-removal `order.isBusinessCustomer` -> `false`  (OrderRules.qualifiesForBulkPrice(_:))
+    key: Bench/Bench/OrderRules.swift::OrderRules.qualifiesForBulkPrice(_:)::operand-removal::ccdbe7274520c0bb
+  Bench/Bench/Shipping.swift:16:73 [Survived] operand-removal `quantity <= 20` -> `true`  (Shipping.allowsExpress(_:))
+    key: Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::operand-removal::9f47bd1bf223b54e
+  Bench/Bench/Shipping.swift:16:82 [Survived] boundary `<=` -> `<`  (Shipping.allowsExpress(_:))
+    key: Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::boundary::5e4c741d3b7a8b7d
+
+json report: /Users/runner/work/_temp/bench/runs/pr-xcmutate-1/xcmutate.json

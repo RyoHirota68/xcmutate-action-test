@@ -1,0 +1,11 @@
+executable: /Users/runner/work/xcmutate-action-test/xcmutate-action-test/xcmutate/scripts/muter/xcodebuild
+arguments:
+- -project
+- Bench.xcodeproj
+- -scheme
+- Bench
+- -destination
+- platform=iOS Simulator,id=3459C698-C19C-458E-9FAE-D549494A554B
+- test
+exclude:
+- BenchTests/

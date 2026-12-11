@@ -1,0 +1,34 @@
+{"event":"message","text":"7 mutants in 1 file (0 ignored)","time":"2026-12-11T20:38:54.929Z","version":1}
+{"event":"phaseStart","phase":"work copy","time":"2026-12-11T20:38:55.753Z","version":1}
+{"event":"message","text":"work copy: 15 files at /Users/runner/work/_temp/bench/runs/smoke-xcmutate-2/work/src","time":"2026-12-11T20:38:55.902Z","version":1}
+{"event":"phaseEnd","phase":"work copy","seconds":0.2,"time":"2026-12-11T20:38:55.905Z","version":1}
+{"event":"phaseStart","phase":"build","time":"2026-12-11T20:38:55.905Z","version":1}
+{"event":"message","text":"build-for-testing...","time":"2026-12-11T20:38:55.905Z","version":1}
+{"event":"phaseEnd","phase":"build","seconds":17.6,"time":"2026-12-11T20:39:13.536Z","version":1}
+{"event":"phaseStart","phase":"baseline","time":"2026-12-11T20:39:13.537Z","version":1}
+{"event":"message","text":"baseline (all mutants off, recording reached switches)...","time":"2026-12-11T20:39:13.538Z","version":1}
+{"event":"message","text":"baseline passed: 3 tests in 12.8s, 7 of 7 switches reached, timeout 68s","time":"2026-12-11T20:39:26.818Z","version":1}
+{"event":"message","text":"timeouts: 67 s until the first test starts (baseline: 12.2 s); 32 s for the tests together; a host crash stops the run","time":"2026-12-11T20:39:26.820Z","version":1}
+{"event":"phaseEnd","phase":"baseline","seconds":13.3,"time":"2026-12-11T20:39:26.821Z","version":1}
+{"event":"phaseStart","phase":"mutants","time":"2026-12-11T20:39:26.822Z","version":1}
+{"event":"message","text":"[1/7] #0 condition-constant App/App/Cart.swift:7 Killed (8.0s, roughly 1m17s left)","time":"2026-12-11T20:39:35.204Z","version":1}
+{"event":"mutant","file":"App/App/Cart.swift","how":"","id":0,"index":1,"key":"App/App/Cart.swift::Cart.total::condition-constant::8ed5ee5d0e22c63d","line":7,"operator":"condition-constant","remainingReliable":false,"remainingSeconds":77,"seconds":8,"status":"Killed","time":"2026-12-11T20:39:35.205Z","total":7,"version":1}
+{"event":"message","text":"[2/7] #1 boundary App/App/Cart.swift:7 Survived (8.4s, roughly 1m13s left)","time":"2026-12-11T20:39:55.905Z","version":1}
+{"event":"mutant","file":"App/App/Cart.swift","how":"","id":1,"index":2,"key":"App/App/Cart.swift::Cart.total::boundary::1fe11089e7b8f87e","line":7,"operator":"boundary","remainingReliable":false,"remainingSeconds":73,"seconds":8.4,"status":"Survived","time":"2026-12-11T20:39:55.907Z","total":7,"version":1}
+{"event":"message","text":"[3/7] #2 return-value App/App/Cart.swift:8 Killed (9.2s, about 51s left)","time":"2026-12-11T20:40:05.444Z","version":1}
+{"event":"mutant","file":"App/App/Cart.swift","how":"","id":2,"index":3,"key":"App/App/Cart.swift::Cart.total::return-value::b72bedbc231c4275","line":8,"operator":"return-value","remainingReliable":true,"remainingSeconds":51,"seconds":9.2,"status":"Killed","time":"2026-12-11T20:40:05.450Z","total":7,"version":1}
+{"event":"message","text":"[4/7] #3 return-value App/App/Cart.swift:10 Killed (7.5s, about 42s left)","time":"2026-12-11T20:40:23.337Z","version":1}
+{"event":"mutant","file":"App/App/Cart.swift","how":"","id":3,"index":4,"key":"App/App/Cart.swift::Cart.total::return-value::bbb8e3f60628a6b8","line":10,"operator":"return-value","remainingReliable":true,"remainingSeconds":42,"seconds":7.5,"status":"Killed","time":"2026-12-11T20:40:23.339Z","total":7,"version":1}
+{"event":"message","text":"[5/7] #4 boundary App/App/Cart.swift:15 Survived (12.1s, about 32s left)","time":"2026-12-11T20:40:46.591Z","version":1}
+{"event":"mutant","file":"App/App/Cart.swift","how":"","id":4,"index":5,"key":"App/App/Cart.swift::Cart.shipping::boundary::e150ff067b956b76","line":15,"operator":"boundary","remainingReliable":true,"remainingSeconds":32,"seconds":12.1,"status":"Survived","time":"2026-12-11T20:40:46.596Z","total":7,"version":1}
+{"event":"message","text":"[6/7] #5 ternary-swap App/App/Cart.swift:15 Killed (14.0s, about 16s left)","time":"2026-12-11T20:41:00.818Z","version":1}
+{"event":"mutant","file":"App/App/Cart.swift","how":"","id":5,"index":6,"key":"App/App/Cart.swift::Cart.shipping::ternary-swap::f876d5023dc2e63a","line":15,"operator":"ternary-swap","remainingReliable":true,"remainingSeconds":16,"seconds":14,"status":"Killed","time":"2026-12-11T20:41:00.820Z","total":7,"version":1}
+{"event":"message","text":"[7/7] #6 ternary-swap App/App/Cart.swift:19 Survived (7.5s, about 0s left)","time":"2026-12-11T20:41:18.874Z","version":1}
+{"event":"mutant","file":"App/App/Cart.swift","how":"","id":6,"index":7,"key":"App/App/Cart.swift::Cart.summary::ternary-swap::36fa292767dd0e19","line":19,"operator":"ternary-swap","remainingReliable":true,"remainingSeconds":0,"seconds":7.5,"status":"Survived","time":"2026-12-11T20:41:18.876Z","total":7,"version":1}
+{"event":"phaseEnd","phase":"mutants","seconds":112.1,"time":"2026-12-11T20:41:18.879Z","version":1}
+{"event":"phaseStart","phase":"final baseline","time":"2026-12-11T20:41:18.880Z","version":1}
+{"event":"message","text":"final baseline (all mutants off)...","time":"2026-12-11T20:41:18.880Z","version":1}
+{"event":"message","text":"confirmation of detections (--confirm-kills auto): 4 runs without mutants between mutants (42s), 0 mutants run a second time (0 passed then), 0 detections seen in parallel run again alone","time":"2026-12-11T20:41:26.485Z","version":1}
+{"event":"message","text":"time of the mutant phase and the final baseline 1m59s: mutants run alone against all tests 1m07s (7); runs without mutants between mutants 42s; final baseline 7s; the rest 3s (mutants in shared processes, starting processes)","time":"2026-12-11T20:41:26.488Z","version":1}
+{"event":"phaseEnd","phase":"final baseline","seconds":7.8,"time":"2026-12-11T20:41:26.693Z","version":1}
+{"event":"runEnd","exitCode":0,"time":"2026-12-11T20:41:26.694Z","version":1}

@@ -1,0 +1,107 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -destination "platform=iOS Simulator,id=7C29BED3-5A88-4EF9-8E92-7AA2CD2A742E" -xctestrun muter.xctestrun -derivedDataPath /Users/runner/work/_temp/bench/runs/pr-muter-1/muter-derived-data
+
+2026-12-11 20:46:29.125 xcodebuild[74815:207401] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-11 20:46:29.323 xcodebuild[74815:207401] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:7C29BED3-5A88-4EF9-8E92-7AA2CD2A742E, OS:26.5, name:benchmark }
+{ platform:iOS Simulator, arch:x86_64, id:7C29BED3-5A88-4EF9-8E92-7AA2CD2A742E, OS:26.5, name:benchmark }
+2026-12-11 20:46:32.212 xcodebuild[74815:207401] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-11 20:46:33.525 xcodebuild[74815:207401] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Test Suite 'All tests' started at 2026-12-11 20:46:37.640.
+Test Suite 'BenchTests.xctest' started at 2026-12-11 20:46:37.640.
+Test Suite 'CouponTests' started at 2026-12-11 20:46:37.640.
+Test Case '-[BenchTests.CouponTests testBusinessCoupon]' started.
+Test Case '-[BenchTests.CouponTests testBusinessCoupon]' passed (0.003 seconds).
+Test Case '-[BenchTests.CouponTests testDomesticCouponAbroad]' started.
+Test Case '-[BenchTests.CouponTests testDomesticCouponAbroad]' passed (0.002 seconds).
+Test Case '-[BenchTests.CouponTests testMatchingCodeApplies]' started.
+Test Case '-[BenchTests.CouponTests testMatchingCodeApplies]' passed (0.002 seconds).
+Test Case '-[BenchTests.CouponTests testNormalizedCode]' started.
+Test Case '-[BenchTests.CouponTests testNormalizedCode]' passed (0.002 seconds).
+Test Case '-[BenchTests.CouponTests testOtherCodeDoesNotApply]' started.
+Test Case '-[BenchTests.CouponTests testOtherCodeDoesNotApply]' passed (0.001 seconds).
+Test Case '-[BenchTests.CouponTests testStackableCouponsCombine]' started.
+Test Case '-[BenchTests.CouponTests testStackableCouponsCombine]' passed (0.001 seconds).
+Test Suite 'CouponTests' passed at 2026-12-11 20:46:37.655.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.010 (0.015) seconds
+Test Suite 'OrderRulesTests' started at 2026-12-11 20:46:37.656.
+Test Case '-[BenchTests.OrderRulesTests testBulkPrice]' started.
+Test Case '-[BenchTests.OrderRulesTests testBulkPrice]' passed (0.002 seconds).
+Test Case '-[BenchTests.OrderRulesTests testCashOnDeliveryCannotBeReturned]' started.
+Test Case '-[BenchTests.OrderRulesTests testCashOnDeliveryCannotBeReturned]' passed (0.002 seconds).
+Test Case '-[BenchTests.OrderRulesTests testDeliveredCardOrdersCanBeReturned]' started.
+Test Case '-[BenchTests.OrderRulesTests testDeliveredCardOrdersCanBeReturned]' passed (0.001 seconds).
+Test Case '-[BenchTests.OrderRulesTests testDraftAndPlacedOrdersCanBeCancelled]' started.
+Test Case '-[BenchTests.OrderRulesTests testDraftAndPlacedOrdersCanBeCancelled]' passed (0.001 seconds).
+Test Case '-[BenchTests.OrderRulesTests testFinalStates]' started.
+Test Case '-[BenchTests.OrderRulesTests testFinalStates]' passed (0.001 seconds).
+Test Case '-[BenchTests.OrderRulesTests testGiftWrap]' started.
+Test Case '-[BenchTests.OrderRulesTests testGiftWrap]' passed (0.002 seconds).
+Test Case '-[BenchTests.OrderRulesTests testInvoiceNeedsAnAddress]' started.
+/Users/runner/work/_temp/bench/runs/pr-muter-1/repo/Bench_mutated/BenchTests/OrderRulesTests.swift:28: error: -[BenchTests.OrderRulesTests testInvoiceNeedsAnAddress] : XCTAssertTrue failed
+/Users/runner/work/_temp/bench/runs/pr-muter-1/repo/Bench_mutated/BenchTests/OrderRulesTests.swift:29: error: -[BenchTests.OrderRulesTests testInvoiceNeedsAnAddress] : XCTAssertFalse failed
+Test Case '-[BenchTests.OrderRulesTests testInvoiceNeedsAnAddress]' failed (0.056 seconds).
+Test Case '-[BenchTests.OrderRulesTests testOnlyDraftsCanBeEdited]' started.
+Test Case '-[BenchTests.OrderRulesTests testOnlyDraftsCanBeEdited]' passed (0.001 seconds).
+Test Case '-[BenchTests.OrderRulesTests testShippedOrdersCannotBeCancelled]' started.
+Test Case '-[BenchTests.OrderRulesTests testShippedOrdersCannotBeCancelled]' passed (0.000 seconds).
+Test Case '-[BenchTests.OrderRulesTests testTracking]' started.
+Test Case '-[BenchTests.OrderRulesTests testTracking]' passed (0.033 seconds).
+Test Suite 'OrderRulesTests' failed at 2026-12-11 20:46:37.776.
+	 Executed 10 tests, with 2 failures (0 unexpected) in 0.099 (0.120) seconds
+Test Suite 'OrderSummaryTests' started at 2026-12-11 20:46:37.776.
+Test Case '-[BenchTests.OrderSummaryTests testCouponBadge]' started.
+Test Case '-[BenchTests.OrderSummaryTests testCouponBadge]' passed (0.001 seconds).
+Test Case '-[BenchTests.OrderSummaryTests testHeadline]' started.
+Test Case '-[BenchTests.OrderSummaryTests testHeadline]' passed (0.001 seconds).
+Test Suite 'OrderSummaryTests' passed at 2026-12-11 20:46:37.780.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+Test Suite 'PermissionsTests' started at 2026-12-11 20:46:37.780.
+Test Case '-[BenchTests.PermissionsTests testDisplayName]' started.
+Test Case '-[BenchTests.PermissionsTests testDisplayName]' passed (0.004 seconds).
+Test Case '-[BenchTests.PermissionsTests testEditorsAndOwnersCanEdit]' started.
+Test Case '-[BenchTests.PermissionsTests testEditorsAndOwnersCanEdit]' passed (0.001 seconds).
+Test Case '-[BenchTests.PermissionsTests testEmail]' started.
+Test Case '-[BenchTests.PermissionsTests testEmail]' passed (0.001 seconds).
+Test Case '-[BenchTests.PermissionsTests testOwnersRemoveOthers]' started.
+Test Case '-[BenchTests.PermissionsTests testOwnersRemoveOthers]' passed (0.002 seconds).
+Test Case '-[BenchTests.PermissionsTests testSuspendedAccountsCannotEdit]' started.
+Test Case '-[BenchTests.PermissionsTests testSuspendedAccountsCannotEdit]' passed (0.001 seconds).
+Test Case '-[BenchTests.PermissionsTests testVerifiedOwnersInvite]' started.
+Test Case '-[BenchTests.PermissionsTests testVerifiedOwnersInvite]' passed (0.025 seconds).
+Test Case '-[BenchTests.PermissionsTests testView]' started.
+Test Case '-[BenchTests.PermissionsTests testView]' passed (0.001 seconds).
+Test Suite 'PermissionsTests' passed at 2026-12-11 20:46:37.819.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.034 (0.039) seconds
+Test Suite 'ShippingTests' started at 2026-12-11 20:46:37.819.
+Test Case '-[BenchTests.ShippingTests testAbroadOnlyStandard]' started.
+Test Case '-[BenchTests.ShippingTests testAbroadOnlyStandard]' passed (0.001 seconds).
+Test Case '-[BenchTests.ShippingTests testBusinessCustomersCannotPickUp]' started.
+Test Case '-[BenchTests.ShippingTests testBusinessCustomersCannotPickUp]' passed (0.001 seconds).
+Test Case '-[BenchTests.ShippingTests testCashOnDeliveryHasNoExpress]' started.
+Test Case '-[BenchTests.ShippingTests testCashOnDeliveryHasNoExpress]' passed (0.002 seconds).
+Test Case '-[BenchTests.ShippingTests testCustomsForm]' started.
+Test Case '-[BenchTests.ShippingTests testCustomsForm]' passed (0.002 seconds).
+Test Case '-[BenchTests.ShippingTests testDomesticCardOrderGetsEveryOption]' started.
+Test Case '-[BenchTests.ShippingTests testDomesticCardOrderGetsEveryOption]' passed (0.001 seconds).
+Test Suite 'ShippingTests' passed at 2026-12-11 20:46:37.828.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.009) seconds
+Test Suite 'BenchTests.xctest' failed at 2026-12-11 20:46:37.829.
+	 Executed 30 tests, with 2 failures (0 unexpected) in 0.152 (0.188) seconds
+Test Suite 'All tests' failed at 2026-12-11 20:46:37.858.
+	 Executed 30 tests, with 2 failures (0 unexpected) in 0.152 (0.218) seconds
+2026-12-11 20:47:01.989 xcodebuild[74815:207401] [MT] IDETestOperationsObserverDebug: 29.695 elapsed -- Testing started completed.
+2026-12-11 20:47:01.989 xcodebuild[74815:207401] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 20:47:01.989 xcodebuild[74815:207401] [MT] IDETestOperationsObserverDebug: 29.695 sec, +29.695 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/bench/runs/pr-muter-1/muter-derived-data/Logs/Test/Test-Bench-2026.12.11_20-46-29-+0000.xcresult
+
+Failing tests:
+	OrderRulesTests.testInvoiceNeedsAnAddress()
+	OrderRulesTests.testInvoiceNeedsAnAddress()
+
+** TEST EXECUTE FAILED **
+
+Testing started

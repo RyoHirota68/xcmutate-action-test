@@ -1,0 +1,763 @@
+{
+  "environment": "date: 2026-12-11T20:33:59Z\nmuter: 17 (commit 9e46bd62c69ab0c89651dc59d3bca4687ad88a77)\nxcmutate: 0.18.0\nworkload: https://github.com/RyoHirota68/xcmutate-action-test.git smoke=6e04adb734c744ed273ebc987d3ba9e508462453 base=abcad5c796f3b351a7204d8e36c40f6fac963316 head=264968fefec54cf137dda337dc478d2a68bd9b09\nxcode: Xcode 26.6 Build version 17F113 \nmacos: 26.7.2 (25G332), arm64\ncpu: Apple M1 (Virtual), 3 logical cores, 3 performance cores\nmemory: 7 GB\nrunner: GitHub-hosted macOS ARM64, image macos26 20261130.0538.1\nsimulator: benchmark, iPhone-17, iOS-26-5, Booted\nsetup, not in the run times: muter build: 904.7 s\nsetup, not in the run times: xcmutate download: 1.2 s\n",
+  "parts": {
+    "pr": {
+      "comparison": {
+        "xcmutate": {
+          "both": 4,
+          "different": [],
+          "onlyMuter": [
+            [
+              "OrderRules.swift",
+              4,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              4,
+              32,
+              "||",
+              "&&",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              4,
+              48,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              8,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              12,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              12,
+              36,
+              "&&",
+              "||",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              12,
+              53,
+              "!=",
+              "==",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              16,
+              23,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              16,
+              35,
+              "||",
+              "&&",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              20,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              20,
+              36,
+              "||",
+              "&&",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              20,
+              52,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              24,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              28,
+              47,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              34,
+              25,
+              ">=",
+              "<=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              10,
+              23,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              82,
+              "<=",
+              ">=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              20,
+              27,
+              "&&",
+              "||",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              35,
+              23,
+              "!=",
+              "==",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              35,
+              31,
+              "&&",
+              "||",
+              "ChangeLogicalConnector",
+              "passed"
+            ],
+            [
+              "Shipping.swift",
+              35,
+              48,
+              "!=",
+              "==",
+              "RelationalOperatorReplacement",
+              "failed"
+            ]
+          ],
+          "onlyOther": [
+            [
+              "OrderRules.swift",
+              34,
+              16,
+              "quantity >= 10",
+              "false",
+              "operand-removal",
+              "Killed"
+            ],
+            [
+              "OrderRules.swift",
+              34,
+              25,
+              ">=",
+              ">",
+              "boundary",
+              "Survived"
+            ],
+            [
+              "OrderRules.swift",
+              34,
+              34,
+              "order.isBusinessCustomer",
+              "false",
+              "operand-removal",
+              "Survived"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              16,
+              "isDomestic(order)",
+              "true",
+              "operand-removal",
+              "Killed"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              16,
+              "isDomestic(order) && order.payment != .cashOnDelivery",
+              "true",
+              "operand-removal",
+              "Killed"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              37,
+              "order.payment != .cashOnDelivery",
+              "true",
+              "operand-removal",
+              "Killed"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              73,
+              "quantity <= 20",
+              "true",
+              "operand-removal",
+              "Survived"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              82,
+              "<=",
+              "<",
+              "boundary",
+              "Survived"
+            ]
+          ]
+        },
+        "xcmutate-pr": {
+          "both": 4,
+          "different": [],
+          "onlyMuter": [
+            [
+              "OrderRules.swift",
+              4,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              4,
+              32,
+              "||",
+              "&&",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              4,
+              48,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              8,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              12,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              12,
+              36,
+              "&&",
+              "||",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              12,
+              53,
+              "!=",
+              "==",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              16,
+              23,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              16,
+              35,
+              "||",
+              "&&",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              20,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              20,
+              36,
+              "||",
+              "&&",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              20,
+              52,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              24,
+              22,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              28,
+              47,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "OrderRules.swift",
+              34,
+              25,
+              ">=",
+              "<=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              10,
+              23,
+              "==",
+              "!=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              82,
+              "<=",
+              ">=",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              20,
+              27,
+              "&&",
+              "||",
+              "ChangeLogicalConnector",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              35,
+              23,
+              "!=",
+              "==",
+              "RelationalOperatorReplacement",
+              "failed"
+            ],
+            [
+              "Shipping.swift",
+              35,
+              31,
+              "&&",
+              "||",
+              "ChangeLogicalConnector",
+              "passed"
+            ],
+            [
+              "Shipping.swift",
+              35,
+              48,
+              "!=",
+              "==",
+              "RelationalOperatorReplacement",
+              "failed"
+            ]
+          ],
+          "onlyOther": [
+            [
+              "OrderRules.swift",
+              34,
+              16,
+              "quantity >= 10",
+              "false",
+              "operand-removal",
+              "Killed"
+            ],
+            [
+              "OrderRules.swift",
+              34,
+              25,
+              ">=",
+              ">",
+              "boundary",
+              "Survived"
+            ],
+            [
+              "OrderRules.swift",
+              34,
+              34,
+              "order.isBusinessCustomer",
+              "false",
+              "operand-removal",
+              "Survived"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              16,
+              "isDomestic(order)",
+              "true",
+              "operand-removal",
+              "Killed"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              16,
+              "isDomestic(order) && order.payment != .cashOnDelivery",
+              "true",
+              "operand-removal",
+              "Killed"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              37,
+              "order.payment != .cashOnDelivery",
+              "true",
+              "operand-removal",
+              "Killed"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              73,
+              "quantity <= 20",
+              "true",
+              "operand-removal",
+              "Survived"
+            ],
+            [
+              "Shipping.swift",
+              16,
+              82,
+              "<=",
+              "<",
+              "boundary",
+              "Survived"
+            ]
+          ]
+        }
+      },
+      "muter": {
+        "confirmation": [
+          null,
+          null,
+          null
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 1075.739000082016,
+        "mutants": 25,
+        "phases": [
+          {
+            "baseline": 22.4060001373291,
+            "build": 21.532999992370605,
+            "coverage run": 73.53200006484985,
+            "mutant runs": 25,
+            "mutant runs stopped at the time limit": 0,
+            "mutants": 932.2409999370575,
+            "other": 26.026999950408936
+          },
+          {
+            "baseline": 19.113999843597412,
+            "build": 21.799999952316284,
+            "coverage run": 43.47500014305115,
+            "mutant runs": 25,
+            "mutant runs stopped at the time limit": 0,
+            "mutants": 980.7789998054504,
+            "other": 12.246000289916992
+          },
+          {
+            "baseline": 28.033999919891357,
+            "build": 40.05200004577637,
+            "coverage run": 59.87599992752075,
+            "mutant runs": 25,
+            "mutant runs stopped at the time limit": 0,
+            "mutants": 683.0239999294281,
+            "other": 12.719000101089478
+          }
+        ],
+        "runs": [
+          "pr-muter-1",
+          "pr-muter-2",
+          "pr-muter-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          1075.739000082016,
+          1077.4140000343323,
+          823.704999923706
+        ],
+        "tests": [
+          null,
+          null,
+          null
+        ],
+        "verdicts": {
+          "Killed": 24,
+          "Survived": 1
+        },
+        "warnings": [
+          null,
+          null,
+          null
+        ]
+      },
+      "xcmutate": {
+        "confirmation": [
+          {
+            "controlRuns": 8,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 8,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 8,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          }
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 238.3789999485016,
+        "mutants": 12,
+        "phases": [
+          {
+            "baseline": 22.3,
+            "build": 36.3,
+            "final baseline": 8.9,
+            "mutants": 181.0,
+            "other": 6.11299991607666
+          },
+          {
+            "baseline": 15.5,
+            "build": 20.6,
+            "final baseline": 12.9,
+            "mutants": 184.8,
+            "other": 4.5789999485015755
+          },
+          {
+            "baseline": 9.5,
+            "build": 13.9,
+            "final baseline": 6.9,
+            "mutants": 110.6,
+            "other": 4.0829998016357365
+          }
+        ],
+        "runs": [
+          "pr-xcmutate-1",
+          "pr-xcmutate-2",
+          "pr-xcmutate-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          254.61299991607666,
+          238.3789999485016,
+          144.98299980163574
+        ],
+        "tests": [
+          30,
+          30,
+          30
+        ],
+        "verdicts": {
+          "Killed": 8,
+          "Survived": 4
+        },
+        "warnings": [
+          [],
+          [],
+          []
+        ]
+      },
+      "xcmutate-pr": {
+        "confirmation": [
+          {
+            "controlRuns": 1,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 1,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          },
+          {
+            "controlRuns": 1,
+            "notConfirmed": 0,
+            "repeatedRuns": 0
+          }
+        ],
+        "exitStatus": [
+          0,
+          0,
+          0
+        ],
+        "median": 80.83699989318848,
+        "mutants": 12,
+        "phases": [
+          {
+            "baseline": 49.9,
+            "build": 29.2,
+            "final baseline": 0.0,
+            "mutants": 14.4,
+            "other": 4.884999990463257
+          },
+          {
+            "baseline": 33.2,
+            "build": 28.0,
+            "final baseline": 0.0,
+            "mutants": 13.9,
+            "other": 5.736999893188468
+          },
+          {
+            "baseline": 15.0,
+            "build": 13.8,
+            "final baseline": 0.0,
+            "mutants": 9.3,
+            "other": 3.9550000667572007
+          }
+        ],
+        "runs": [
+          "pr-xcmutate-pr-1",
+          "pr-xcmutate-pr-2",
+          "pr-xcmutate-pr-3"
+        ],
+        "sameVerdictsInEveryRun": true,
+        "seconds": [
+          98.38499999046326,
+          80.83699989318848,
+          42.0550000667572
+        ],
+        "tests": [
+          30,
+          30,
+          30
+        ],
+        "verdicts": {
+          "Killed": 8,
+          "Survived": 4
+        },
+        "warnings": [
+          [],
+          [],
+          []
+        ]
+      }
+    }
+  }
+}

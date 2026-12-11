@@ -1,0 +1,40 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -destination "platform=iOS Simulator,id=055D77DB-1CFC-466D-9F49-73D4CA21BE91" -xctestrun muter.xctestrun -derivedDataPath /Users/runner/work/_temp/bench/runs/smoke-muter-2/muter-derived-data
+
+2026-12-11 20:43:28.976 xcodebuild[80096:208866] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-11 20:43:28.993 xcodebuild[80096:208866] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:055D77DB-1CFC-466D-9F49-73D4CA21BE91, OS:26.5, name:benchmark }
+{ platform:iOS Simulator, arch:x86_64, id:055D77DB-1CFC-466D-9F49-73D4CA21BE91, OS:26.5, name:benchmark }
+2026-12-11 20:43:30.775 xcodebuild[80096:208866] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Test Suite 'All tests' started at 2026-12-11 20:43:35.005.
+Test Suite 'AppTests.xctest' started at 2026-12-11 20:43:35.006.
+Test Suite 'CartTests' started at 2026-12-11 20:43:35.006.
+Test Case '-[AppTests.CartTests testDiscount]' started.
+/Users/runner/work/_temp/bench/runs/smoke-muter-2/repo/App_mutated/AppTests/CartTests.swift:10: error: -[AppTests.CartTests testDiscount] : XCTAssertEqual failed: ("2000") is not equal to ("1800")
+Test Case '-[AppTests.CartTests testDiscount]' failed (0.054 seconds).
+Test Case '-[AppTests.CartTests testShipping]' started.
+Test Case '-[AppTests.CartTests testShipping]' passed (0.001 seconds).
+Test Case '-[AppTests.CartTests testSmallCart]' started.
+/Users/runner/work/_temp/bench/runs/smoke-muter-2/repo/App_mutated/AppTests/CartTests.swift:6: error: -[AppTests.CartTests testSmallCart] : XCTAssertEqual failed: ("450") is not equal to ("500")
+Test Case '-[AppTests.CartTests testSmallCart]' failed (0.005 seconds).
+Test Suite 'CartTests' failed at 2026-12-11 20:43:35.068.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.060 (0.062) seconds
+Test Suite 'AppTests.xctest' failed at 2026-12-11 20:43:35.068.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.060 (0.062) seconds
+Test Suite 'All tests' failed at 2026-12-11 20:43:35.068.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.060 (0.063) seconds
+2026-12-11 20:43:51.335 xcodebuild[80096:208866] [MT] IDETestOperationsObserverDebug: 20.553 elapsed -- Testing started completed.
+2026-12-11 20:43:51.336 xcodebuild[80096:208866] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 20:43:51.336 xcodebuild[80096:208866] [MT] IDETestOperationsObserverDebug: 20.553 sec, +20.553 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/bench/runs/smoke-muter-2/muter-derived-data/Logs/Test/Test-App-2026.12.11_20-43-28-+0000.xcresult
+
+Failing tests:
+	CartTests.testDiscount()
+	CartTests.testSmallCart()
+
+** TEST EXECUTE FAILED **
+
+Testing started

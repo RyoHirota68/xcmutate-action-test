@@ -1,0 +1,91 @@
+xcmutate: 49 mutants in 10 files (0 ignored)
+xcmutate: work copy: 32 files at /Users/runner/work/_temp/bench/runs/matched-xcmutate-3/work/src
+xcmutate: build-for-testing...
+xcmutate: baseline (all mutants off, recording reached switches)...
+xcmutate: baseline passed: 29 tests in 6.6s, 49 of 49 switches reached, timeout 50s
+xcmutate: timeouts: 47 s until the first test starts (baseline: 5.8 s); 32 s for the tests together; a host crash stops the run
+xcmutate: [1/49] #0 equality-flip Bench/Bench/Account.swift:18 Killed (4.7s, roughly 5m15s left)
+xcmutate: [2/49] #1 logical-connector Bench/Bench/Account.swift:18 Killed (4.6s, roughly 5m38s left)
+xcmutate: [3/49] #2 equality-flip Bench/Bench/Account.swift:18 Killed (4.3s, about 6m01s left)
+xcmutate: [4/49] #3 logical-connector Bench/Bench/Account.swift:18 Killed (4.2s, about 6m06s left)
+xcmutate: [5/49] #4 equality-flip Bench/Bench/Account.swift:22 Killed (4.3s, about 6m06s left)
+xcmutate: [6/49] #5 logical-connector Bench/Bench/Account.swift:22 Killed (4.3s, about 6m02s left)
+xcmutate: [7/49] #6 equality-flip Bench/Bench/Account.swift:26 Killed (4.3s, about 5m57s left)
+xcmutate: [8/49] #7 equality-flip Bench/Bench/Account.swift:30 Killed (4.4s, about 5m55s left)
+xcmutate: [9/49] #8 logical-connector Bench/Bench/Account.swift:30 Killed (4.3s, about 5m47s left)
+xcmutate: [10/49] #9 equality-flip Bench/Bench/Account.swift:30 Killed (4.3s, about 5m39s left)
+xcmutate: [11/49] #10 equality-flip Bench/Bench/Account.swift:37 Killed (4.2s, about 5m31s left)
+xcmutate: [12/49] #11 logical-connector Bench/Bench/Account.swift:37 Survived (4.1s, about 5m22s left)
+xcmutate: [13/49] #12 equality-flip Bench/Bench/Account.swift:37 Killed (4.3s, about 5m02s left)
+xcmutate: [14/49] #13 equality-flip Bench/Bench/Account.swift:41 Killed (4.2s, about 4m54s left)
+xcmutate: [15/49] #14 logical-connector Bench/Bench/Coupon.swift:11 Killed (4.2s, about 4m46s left)
+xcmutate: [16/49] #15 logical-connector Bench/Bench/Coupon.swift:14 Killed (5.0s, about 4m40s left)
+xcmutate: [17/49] #16 equality-flip Bench/Bench/Coupon.swift:14 Killed (4.2s, about 4m33s left)
+xcmutate: [18/49] #17 equality-flip Bench/Bench/Coupon.swift:17 Killed (4.3s, about 4m25s left)
+xcmutate: [19/49] #18 equality-flip Bench/Bench/Coupon.swift:21 Killed (4.6s, about 4m18s left)
+xcmutate: [20/49] #19 logical-connector Bench/Bench/Coupon.swift:24 Survived (4.4s, about 4m10s left)
+xcmutate: [21/49] #20 equality-flip Bench/Bench/Coupon.swift:29 Killed (4.4s, about 3m56s left)
+xcmutate: [22/49] #21 logical-connector Bench/Bench/Coupon.swift:29 Killed (4.4s, about 3m49s left)
+xcmutate: [23/49] #22 equality-flip Bench/Bench/Coupon.swift:29 Killed (4.3s, about 3m41s left)
+xcmutate: [24/49] #23 equality-flip Bench/Bench/OrderRules.swift:4 Killed (4.6s, about 3m33s left)
+xcmutate: [25/49] #24 logical-connector Bench/Bench/OrderRules.swift:4 Killed (4.4s, about 3m25s left)
+xcmutate: [26/49] #25 equality-flip Bench/Bench/OrderRules.swift:4 Killed (4.4s, about 3m17s left)
+xcmutate: [27/49] #26 equality-flip Bench/Bench/OrderRules.swift:8 Killed (4.3s, about 3m09s left)
+xcmutate: [28/49] #27 equality-flip Bench/Bench/OrderRules.swift:12 Killed (4.5s, about 3m01s left)
+xcmutate: [29/49] #28 logical-connector Bench/Bench/OrderRules.swift:12 Killed (4.1s, about 2m53s left)
+xcmutate: [30/49] #29 equality-flip Bench/Bench/OrderRules.swift:12 Killed (4.2s, about 2m44s left)
+xcmutate: [31/49] #30 equality-flip Bench/Bench/OrderRules.swift:16 Killed (4.3s, about 2m36s left)
+xcmutate: [32/49] #31 logical-connector Bench/Bench/OrderRules.swift:16 Killed (5.1s, about 2m28s left)
+xcmutate: [33/49] #32 equality-flip Bench/Bench/OrderRules.swift:20 Killed (4.5s, about 2m19s left)
+xcmutate: [34/49] #33 logical-connector Bench/Bench/OrderRules.swift:20 Killed (4.4s, about 2m11s left)
+xcmutate: [35/49] #34 equality-flip Bench/Bench/OrderRules.swift:20 Killed (4.4s, about 2m02s left)
+xcmutate: [36/49] #35 equality-flip Bench/Bench/OrderRules.swift:24 Killed (4.3s, about 1m54s left)
+xcmutate: [37/49] #36 equality-flip Bench/Bench/OrderRules.swift:28 Killed (4.3s, about 1m45s left)
+xcmutate: [38/49] #37 equality-flip Bench/Bench/OrderSummary.swift:5 Killed (4.3s, about 1m36s left)
+xcmutate: [39/49] #38 equality-flip Bench/Bench/OrderSummary.swift:8 Killed (4.3s, about 1m28s left)
+xcmutate: [40/49] #39 equality-flip Bench/Bench/OrderSummary.swift:15 Killed (5.1s, about 1m19s left)
+xcmutate: [41/49] #40 logical-connector Bench/Bench/OrderSummary.swift:15 Killed (4.4s, about 1m10s left)
+xcmutate: [42/49] #41 equality-flip Bench/Bench/OrderSummary.swift:15 Killed (4.5s, about 1m02s left)
+xcmutate: [43/49] #42 equality-flip Bench/Bench/Shipping.swift:10 Killed (4.3s, about 53s left)
+xcmutate: [44/49] #43 logical-connector Bench/Bench/Shipping.swift:14 Killed (4.3s, about 44s left)
+xcmutate: [45/49] #44 equality-flip Bench/Bench/Shipping.swift:14 Killed (4.2s, about 35s left)
+xcmutate: [46/49] #45 logical-connector Bench/Bench/Shipping.swift:18 Killed (4.2s, about 27s left)
+xcmutate: [47/49] #46 equality-flip Bench/Bench/Shipping.swift:33 Killed (4.6s, about 18s left)
+xcmutate: [48/49] #47 logical-connector Bench/Bench/Shipping.swift:33 Survived (4.2s, about 9s left)
+xcmutate: [49/49] #48 equality-flip Bench/Bench/Shipping.swift:33 Killed (4.3s, about 0s left)
+xcmutate: confirmation of detections (--confirm-kills auto): 46 runs without mutants between mutants (202s), 0 mutants run a second time (0 passed then), 0 detections seen in parallel run again alone
+xcmutate: the runs without mutants took 47% of the mutant phase: with one process per mutant, every run that does not pass is followed by one, so that state it left on the destination is not taken for a detection of the next mutant. With --shared-process these runs are made inside the test process (docs/speed.md).
+xcmutate: time of the mutant phase and the final baseline 7m10s: mutants run alone against all tests 3m35s (49); runs without mutants between mutants 3m22s; the rest 13s (mutants in shared processes, starting processes)
+xcmutate: work directory /Users/runner/work/_temp/bench/runs/matched-xcmutate-3/work: 88.4 MB, kept for the next run (`xcmutate clean --work-dir /Users/runner/work/_temp/bench/runs/matched-xcmutate-3/work` removes it)
+xcmutate 0.18.0: 49 mutants (scope: all)
+  Killed 46, Survived 3
+  mutation score: 93.9% (detected / (detected + survived + not reached))
+  among reached:  93.9% (detected / (detected + survived))
+  time: total 456s, build 14s (1 build), baseline 6.6s, 8.8s per mutant (49 run)
+  time of the mutant phase and the final baseline 7m10s: mutants run alone against all tests 3m35s (49); runs without mutants between mutants 3m22s; the rest 13s (mutants in shared processes, starting processes)
+  tests run: BenchTests (--only-testing / --skip-testing)
+  files not mutated: package-manifest 1, test-code 8
+    Shop/Package.swift (package-manifest)
+
+Per file (score, among reached):
+   93%  93%  Bench/Bench/Account.swift (detected 13, survived 1, not reached 0)
+   89%  89%  Bench/Bench/Coupon.swift (detected 8, survived 1, not reached 0)
+  100% 100%  Bench/Bench/OrderRules.swift (detected 14, survived 0, not reached 0)
+  100% 100%  Bench/Bench/OrderSummary.swift (detected 5, survived 0, not reached 0)
+   86%  86%  Bench/Bench/Shipping.swift (detected 6, survived 1, not reached 0)
+
+Reached, partly detected:
+  Bench/Bench/Account.swift:33 Permissions.isValidEmail(_:) (1 survived, 2 detected)
+  Bench/Bench/Coupon.swift:20 CouponRules.canCombine(_:_:) (1 survived, 1 detected)
+  Bench/Bench/Shipping.swift:32 Shipping.needsCustomsForm(_:) (1 survived, 2 detected)
+  Only the mutants of this run count, and only the operators that were on: another mutant could still be detected.
+
+Survived / not reached (among the selected tests only):
+  Bench/Bench/Account.swift:37:35 [Survived] logical-connector `&&` -> `||`  (Permissions.isValidEmail(_:))
+    key: Bench/Bench/Account.swift::Permissions.isValidEmail(_:)::logical-connector::2d3ba80b65d18869
+  Bench/Bench/Coupon.swift:24:32 [Survived] logical-connector `&&` -> `||`  (CouponRules.canCombine(_:_:))
+    key: Bench/Bench/Coupon.swift::CouponRules.canCombine(_:_:)::logical-connector::3caa1a507ec92329
+  Bench/Bench/Shipping.swift:33:31 [Survived] logical-connector `&&` -> `||`  (Shipping.needsCustomsForm(_:))
+    key: Bench/Bench/Shipping.swift::Shipping.needsCustomsForm(_:)::logical-connector::14ee55ecaa993f06
+
+json report: /Users/runner/work/_temp/bench/runs/matched-xcmutate-3/xcmutate.json

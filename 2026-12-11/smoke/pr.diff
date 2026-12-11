@@ -1,0 +1,21 @@
+diff --git a/Bench/Bench/OrderRules.swift b/Bench/Bench/OrderRules.swift
+index e86468d..1473398 100644
+--- a/Bench/Bench/OrderRules.swift
++++ b/Bench/Bench/OrderRules.swift
+@@ -29,0 +30,6 @@ enum OrderRules {
++
++    /// Ten items or more, or any order of a business customer, get the bulk price.
++    static func qualifiesForBulkPrice(_ order: Order) -> Bool {
++        let quantity = order.lines.reduce(0) { $0 + $1.quantity }
++        return quantity >= 10 || order.isBusinessCustomer
++    }
+diff --git a/Bench/Bench/Shipping.swift b/Bench/Bench/Shipping.swift
+index 4e14e70..fe1ded4 100644
+--- a/Bench/Bench/Shipping.swift
++++ b/Bench/Bench/Shipping.swift
+@@ -12,0 +13 @@ enum Shipping {
++    /// Express takes at most 20 items.
+@@ -14 +15,2 @@ enum Shipping {
+-        isDomestic(order) && order.payment != .cashOnDelivery
++        let quantity = order.lines.reduce(0) { $0 + $1.quantity }
++        return isDomestic(order) && order.payment != .cashOnDelivery && quantity <= 20

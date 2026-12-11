@@ -1,0 +1,42 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -destination "platform=iOS Simulator,id=055D77DB-1CFC-466D-9F49-73D4CA21BE91" -xctestrun muter.xctestrun -derivedDataPath /Users/runner/work/_temp/bench/runs/smoke-muter-3/muter-derived-data
+
+2026-12-11 20:47:41.249 xcodebuild[93383:245381] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-11 20:47:41.502 xcodebuild[93383:245381] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-11 20:47:41.801 xcodebuild[93383:245381] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:055D77DB-1CFC-466D-9F49-73D4CA21BE91, OS:26.5, name:benchmark }
+{ platform:iOS Simulator, arch:x86_64, id:055D77DB-1CFC-466D-9F49-73D4CA21BE91, OS:26.5, name:benchmark }
+2026-12-11 20:47:44.322 xcodebuild[93383:245381] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-11 20:47:45.114 xcodebuild[93383:245381] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+Test Suite 'All tests' started at 2026-12-11 20:47:59.732.
+Test Suite 'AppTests.xctest' started at 2026-12-11 20:47:59.733.
+Test Suite 'CartTests' started at 2026-12-11 20:47:59.733.
+Test Case '-[AppTests.CartTests testDiscount]' started.
+/Users/runner/work/_temp/bench/runs/smoke-muter-3/repo/App_mutated/AppTests/CartTests.swift:10: error: -[AppTests.CartTests testDiscount] : XCTAssertEqual failed: ("2000") is not equal to ("1800")
+Test Case '-[AppTests.CartTests testDiscount]' failed (0.050 seconds).
+Test Case '-[AppTests.CartTests testShipping]' started.
+Test Case '-[AppTests.CartTests testShipping]' passed (0.001 seconds).
+Test Case '-[AppTests.CartTests testSmallCart]' started.
+/Users/runner/work/_temp/bench/runs/smoke-muter-3/repo/App_mutated/AppTests/CartTests.swift:6: error: -[AppTests.CartTests testSmallCart] : XCTAssertEqual failed: ("450") is not equal to ("500")
+Test Case '-[AppTests.CartTests testSmallCart]' failed (0.008 seconds).
+Test Suite 'CartTests' failed at 2026-12-11 20:47:59.794.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.059 (0.061) seconds
+Test Suite 'AppTests.xctest' failed at 2026-12-11 20:47:59.795.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.059 (0.062) seconds
+Test Suite 'All tests' failed at 2026-12-11 20:47:59.812.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 0.059 (0.080) seconds
+2026-12-11 20:48:22.027 xcodebuild[93383:245381] [MT] IDETestOperationsObserverDebug: 37.631 elapsed -- Testing started completed.
+2026-12-11 20:48:22.028 xcodebuild[93383:245381] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 20:48:22.028 xcodebuild[93383:245381] [MT] IDETestOperationsObserverDebug: 37.631 sec, +37.631 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/bench/runs/smoke-muter-3/muter-derived-data/Logs/Test/Test-App-2026.12.11_20-47-41-+0000.xcresult
+
+Failing tests:
+	CartTests.testDiscount()
+	CartTests.testSmallCart()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,872 @@
+{
+  "timeElapsed" : "00:29:39.764",
+  "fileReports" : [
+    {
+      "fileName" : "Account.swift",
+      "mutationScore" : 92,
+      "appliedOperators" : [
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 34,
+              "utf8Offset" : 438,
+              "line" : 18
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed || to &&",
+            "before" : "||",
+            "after" : "&&"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 61,
+              "utf8Offset" : 465,
+              "line" : 18
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 32,
+              "utf8Offset" : 581,
+              "line" : 22
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 30,
+              "utf8Offset" : 806,
+              "line" : 30
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "passed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 35,
+              "utf8Offset" : 1010,
+              "line" : 37
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 23,
+              "utf8Offset" : 427,
+              "line" : 18
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 50,
+              "utf8Offset" : 454,
+              "line" : 18
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 22,
+              "utf8Offset" : 571,
+              "line" : 22
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 27,
+              "utf8Offset" : 688,
+              "line" : 26
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 20,
+              "utf8Offset" : 796,
+              "line" : 30
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 45,
+              "utf8Offset" : 821,
+              "line" : 30
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 28,
+              "utf8Offset" : 1003,
+              "line" : 37
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 49,
+              "utf8Offset" : 1024,
+              "line" : 37
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Account.swift",
+            "position" : {
+              "column" : 25,
+              "utf8Offset" : 1122,
+              "line" : 41
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        }
+      ]
+    },
+    {
+      "fileName" : "Coupon.swift",
+      "mutationScore" : 88,
+      "appliedOperators" : [
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 32,
+              "utf8Offset" : 381,
+              "line" : 11
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 32,
+              "utf8Offset" : 478,
+              "line" : 14
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "passed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 32,
+              "utf8Offset" : 779,
+              "line" : 24
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 26,
+              "utf8Offset" : 927,
+              "line" : 29
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed || to &&",
+            "before" : "||",
+            "after" : "&&"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 49,
+              "utf8Offset" : 495,
+              "line" : 14
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 33,
+              "utf8Offset" : 572,
+              "line" : 17
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 26,
+              "utf8Offset" : 691,
+              "line" : 21
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 20,
+              "utf8Offset" : 921,
+              "line" : 29
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Coupon.swift",
+            "position" : {
+              "column" : 37,
+              "utf8Offset" : 938,
+              "line" : 29
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        }
+      ]
+    },
+    {
+      "fileName" : "OrderRules.swift",
+      "mutationScore" : 100,
+      "appliedOperators" : [
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 36,
+              "utf8Offset" : 454,
+              "line" : 12
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 35,
+              "utf8Offset" : 593,
+              "line" : 16
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed || to &&",
+            "before" : "||",
+            "after" : "&&"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 36,
+              "utf8Offset" : 713,
+              "line" : 20
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed || to &&",
+            "before" : "||",
+            "after" : "&&"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 32,
+              "utf8Offset" : 240,
+              "line" : 4
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed || to &&",
+            "before" : "||",
+            "after" : "&&"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 22,
+              "utf8Offset" : 440,
+              "line" : 12
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 53,
+              "utf8Offset" : 471,
+              "line" : 12
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 23,
+              "utf8Offset" : 581,
+              "line" : 16
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 22,
+              "utf8Offset" : 699,
+              "line" : 20
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 52,
+              "utf8Offset" : 729,
+              "line" : 20
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 22,
+              "utf8Offset" : 822,
+              "line" : 24
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 47,
+              "utf8Offset" : 941,
+              "line" : 28
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 22,
+              "utf8Offset" : 230,
+              "line" : 4
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 48,
+              "utf8Offset" : 256,
+              "line" : 4
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderRules.swift",
+            "position" : {
+              "column" : 22,
+              "utf8Offset" : 350,
+              "line" : 8
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        }
+      ]
+    },
+    {
+      "fileName" : "OrderSummary.swift",
+      "mutationScore" : 100,
+      "appliedOperators" : [
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderSummary.swift",
+            "position" : {
+              "column" : 33,
+              "utf8Offset" : 495,
+              "line" : 15
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderSummary.swift",
+            "position" : {
+              "column" : 26,
+              "utf8Offset" : 488,
+              "line" : 15
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderSummary.swift",
+            "position" : {
+              "column" : 49,
+              "utf8Offset" : 511,
+              "line" : 15
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderSummary.swift",
+            "position" : {
+              "column" : 25,
+              "utf8Offset" : 186,
+              "line" : 5
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/OrderSummary.swift",
+            "position" : {
+              "column" : 30,
+              "utf8Offset" : 294,
+              "line" : 8
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        }
+      ]
+    },
+    {
+      "fileName" : "Shipping.swift",
+      "mutationScore" : 85,
+      "appliedOperators" : [
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Shipping.swift",
+            "position" : {
+              "column" : 27,
+              "utf8Offset" : 411,
+              "line" : 14
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Shipping.swift",
+            "position" : {
+              "column" : 27,
+              "utf8Offset" : 535,
+              "line" : 18
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "passed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "ChangeLogicalConnector",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Shipping.swift",
+            "position" : {
+              "column" : 31,
+              "utf8Offset" : 966,
+              "line" : 33
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed && to ||",
+            "before" : "&&",
+            "after" : "||"
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Shipping.swift",
+            "position" : {
+              "column" : 23,
+              "utf8Offset" : 314,
+              "line" : 10
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed == to !=",
+            "before" : "==",
+            "after" : "!="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Shipping.swift",
+            "position" : {
+              "column" : 44,
+              "utf8Offset" : 428,
+              "line" : 14
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Shipping.swift",
+            "position" : {
+              "column" : 23,
+              "utf8Offset" : 958,
+              "line" : 33
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        },
+        {
+          "testSuiteOutcome" : "failed",
+          "mutationPoint" : {
+            "mutationOperatorId" : "RelationalOperatorReplacement",
+            "filePath" : "\/Users\/runner\/work\/_temp\/bench\/runs\/matched-muter-1\/repo\/Bench_mutated\/Bench\/Shipping.swift",
+            "position" : {
+              "column" : 48,
+              "utf8Offset" : 983,
+              "line" : 33
+            }
+          },
+          "mutationSnapshot" : {
+            "description" : "changed != to ==",
+            "before" : "!=",
+            "after" : "=="
+          }
+        }
+      ]
+    }
+  ],
+  "globalMutationScore" : 93,
+  "totalAppliedMutationOperators" : 49,
+  "projectCodeCoverage" : 98,
+  "numberOfKilledMutants" : 46
+}

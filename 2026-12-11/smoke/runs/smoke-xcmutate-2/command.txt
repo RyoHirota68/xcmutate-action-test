@@ -1,0 +1,2 @@
+/Users/runner/work/_temp/bench/tools/xcmutate/bin/xcmutate run --project App/App.xcodeproj --scheme App --destination platform=iOS\ Simulator\,id=055D77DB-1CFC-466D-9F49-73D4CA21BE91 --only-testing AppTests --work-dir /Users/runner/work/_temp/bench/runs/smoke-xcmutate-2/work --no-caffeinate --reporter text --reporter json --json-output /Users/runner/work/_temp/bench/runs/smoke-xcmutate-2/xcmutate.json --progress-file /Users/runner/work/_temp/bench/runs/smoke-xcmutate-2/progress.jsonl App/App/Cart.swift 
+cwd: repo

@@ -1,0 +1,39 @@
+xcmutate: 7 mutants in 1 file (0 ignored)
+xcmutate: work copy: 15 files at /Users/runner/work/_temp/bench/runs/smoke-xcmutate-3/work/src
+xcmutate: build-for-testing...
+xcmutate: baseline (all mutants off, recording reached switches)...
+xcmutate: baseline passed: 3 tests in 22.6s, 7 of 7 switches reached, timeout 98s
+xcmutate: timeouts: 96 s until the first test starts (baseline: 21.9 s); 32 s for the tests together; a host crash stops the run
+xcmutate: [1/7] #0 condition-constant App/App/Cart.swift:7 Killed (15.3s, roughly 2m15s left)
+xcmutate: [2/7] #1 boundary App/App/Cart.swift:7 Survived (19.0s, roughly 2m11s left)
+xcmutate: [3/7] #2 return-value App/App/Cart.swift:8 Killed (18.6s, about 1m36s left)
+xcmutate: [4/7] #3 return-value App/App/Cart.swift:10 Killed (9.8s, about 1m11s left)
+xcmutate: [5/7] #4 boundary App/App/Cart.swift:15 Survived (10.0s, about 46s left)
+xcmutate: [6/7] #5 ternary-swap App/App/Cart.swift:15 Killed (10.5s, about 21s left)
+xcmutate: [7/7] #6 ternary-swap App/App/Cart.swift:19 Survived (7.3s, about 0s left)
+xcmutate: final baseline (all mutants off)...
+xcmutate: confirmation of detections (--confirm-kills auto): 4 runs without mutants between mutants (50s), 0 mutants run a second time (0 passed then), 0 detections seen in parallel run again alone
+xcmutate: time of the mutant phase and the final baseline 2m37s: mutants run alone against all tests 1m30s (7); runs without mutants between mutants 50s; final baseline 12s; the rest 5s (mutants in shared processes, starting processes)
+xcmutate: work directory /Users/runner/work/_temp/bench/runs/smoke-xcmutate-3/work: 85.8 MB, kept for the next run (`xcmutate clean --work-dir /Users/runner/work/_temp/bench/runs/smoke-xcmutate-3/work` removes it)
+xcmutate 0.18.0: 7 mutants (scope: files)
+  Killed 4, Survived 3
+  mutation score: 57.1% (detected / (detected + survived + not reached))
+  among reached:  57.1% (detected / (detected + survived))
+  time: total 201s, build 19s (1 build), baseline 22.6s, 20.7s per mutant (7 run)
+  time of the mutant phase and the final baseline 2m37s: mutants run alone against all tests 1m30s (7); runs without mutants between mutants 50s; final baseline 12s; the rest 5s (mutants in shared processes, starting processes)
+  tests run: AppTests (--only-testing / --skip-testing)
+
+Reached, partly detected:
+  App/App/Cart.swift:5 Cart.total (1 survived, 3 detected)
+  App/App/Cart.swift:14 Cart.shipping (1 survived, 1 detected)
+  Only the mutants of this run count, and only the operators that were on: another mutant could still be detected.
+
+Survived / not reached (among the selected tests only):
+  App/App/Cart.swift:7:16 [Survived] boundary `>=` -> `>`  (Cart.total)
+    key: App/App/Cart.swift::Cart.total::boundary::1fe11089e7b8f87e
+  App/App/Cart.swift:15:15 [Survived] boundary `>=` -> `>`  (Cart.shipping)
+    key: App/App/Cart.swift::Cart.shipping::boundary::e150ff067b956b76
+  App/App/Cart.swift:19:24 [Survived] ternary-swap `? "Empty" : "\(prices.count) items, \(total)"` -> `? "\(prices.count) items, \(total)" : "Empty"`  (Cart.summary)
+    key: App/App/Cart.swift::Cart.summary::ternary-swap::36fa292767dd0e19
+
+json report: /Users/runner/work/_temp/bench/runs/smoke-xcmutate-3/xcmutate.json

@@ -1,0 +1,840 @@
+{
+  "baseline" : {
+    "durationSeconds" : 8.4773610830307,
+    "passedTests" : 30,
+    "reachedCount" : 12,
+    "skippedTests" : 0,
+    "testCount" : 30,
+    "timeoutSeconds" : 55.4320832490921
+  },
+  "commit" : {
+    "dirty" : false,
+    "sha" : "264968fefec54cf137dda337dc478d2a68bd9b09"
+  },
+  "counts" : {
+    "Killed" : 8,
+    "Survived" : 4
+  },
+  "declarations" : [
+    {
+      "declaration" : "OrderRules.qualifiesForBulkPrice(_:)",
+      "detected" : 2,
+      "file" : "Bench/Bench/OrderRules.swift",
+      "kind" : "partiallyTested",
+      "lines" : {
+        "end" : 35,
+        "start" : 32
+      },
+      "notEvaluated" : 0,
+      "notReached" : 0,
+      "survived" : 2
+    },
+    {
+      "declaration" : "Shipping.allowsExpress(_:)",
+      "detected" : 6,
+      "file" : "Bench/Bench/Shipping.swift",
+      "kind" : "partiallyTested",
+      "lines" : {
+        "end" : 17,
+        "start" : 14
+      },
+      "notEvaluated" : 0,
+      "notReached" : 0,
+      "survived" : 2
+    }
+  ],
+  "declarationsIncomplete" : true,
+  "durations" : {
+    "baselineSeconds" : 8.4773610830307,
+    "breakdown" : {
+      "controlSeconds" : 1.3986940383911133,
+      "finalBaselineSeconds" : 0,
+      "lostProcesses" : 0,
+      "otherSeconds" : 0.42352569103240967,
+      "ownTestsMutants" : 0,
+      "ownTestsSeconds" : 0,
+      "recheckMutants" : 4,
+      "recheckSeconds" : 5.659517168998718,
+      "startupRunProcesses" : 1,
+      "startupRunSeconds" : 0.1661670207977295,
+      "totalSeconds" : 7.647903919219971,
+      "wholeSelectionMutants" : 0,
+      "wholeSelectionReasons" : {
+
+      },
+      "wholeSelectionSeconds" : 0,
+      "wholeSelectionStopped" : 0
+    },
+    "buildCount" : 1,
+    "buildSeconds" : 13.744775891304016,
+    "confirmation" : {
+      "controlRuns" : 1,
+      "controlSeconds" : 1.3986940383911133,
+      "mode" : "auto",
+      "notConfirmed" : 0,
+      "recheckedDetected" : 0,
+      "recheckedSurvivors" : 4,
+      "repeatedRuns" : 0,
+      "runAgainAlone" : 0
+    },
+    "copySeconds" : 0.16593801975250244,
+    "executedMutants" : 12,
+    "finalBaselineSeconds" : 0,
+    "generationSeconds" : 0.008404970169067383,
+    "mutantPhaseSeconds" : 7.647903919219971,
+    "mutantSeconds" : 5.755569219589233,
+    "sharedProcess" : {
+      "alone" : 0,
+      "confirmedDirectly" : 4,
+      "directProcesses" : 1,
+      "killed" : 8,
+      "narrowedStartupRuns" : 1,
+      "passed" : 4,
+      "pausedAlone" : 0,
+      "processes" : 1,
+      "seconds" : 1.7479809522628784,
+      "timedOut" : 0,
+      "trustedSurvivors" : false,
+      "units" : 1,
+      "withoutStartupRuns" : 0
+    },
+    "totalSeconds" : 39.43907308578491,
+    "workers" : 1
+  },
+  "excluded" : {
+    "counts" : {
+      "test-code" : 1
+    },
+    "files" : [
+
+    ]
+  },
+  "fileScores" : [
+    {
+      "detected" : 2,
+      "file" : "Bench/Bench/OrderRules.swift",
+      "notReached" : 0,
+      "reachedScore" : 0.5,
+      "score" : 0.5,
+      "survived" : 2
+    },
+    {
+      "detected" : 6,
+      "file" : "Bench/Bench/Shipping.swift",
+      "notReached" : 0,
+      "reachedScore" : 0.75,
+      "score" : 0.75,
+      "survived" : 2
+    }
+  ],
+  "files" : [
+    "Bench/Bench/OrderRules.swift",
+    "Bench/Bench/Shipping.swift"
+  ],
+  "finishedAt" : "2026-12-11T21:38:44Z",
+  "ignored" : [
+
+  ],
+  "ignoredByReason" : {
+
+  },
+  "interrupted" : false,
+  "keyVersion" : 2,
+  "pendingKeys" : [
+
+  ],
+  "reachedScore" : 0.6666666666666666,
+  "results" : [
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "OrderRulesTests/testBulkPrice"
+      ],
+      "detail" : "OrderRulesTests/testBulkPrice() failed in a shared process",
+      "durationSeconds" : 0.01217806339263916,
+      "killedBy" : [
+        "OrderRulesTests/testBulkPrice()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.qualifiesForBulkPrice(_:)",
+        "end" : {
+          "column" : 30,
+          "line" : 34
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 0,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.qualifiesForBulkPrice(_:)::operand-removal::05618c6dae6c20fe",
+        "mutatedExpression" : "false",
+        "operator" : "operand-removal",
+        "original" : "quantity >= 10",
+        "originalExpression" : "quantity >= 10",
+        "point" : {
+          "end" : 1110,
+          "start" : 1096
+        },
+        "region" : {
+          "end" : 1110,
+          "start" : 1096
+        },
+        "regionLines" : {
+          "end" : 34,
+          "start" : 34
+        },
+        "replacement" : "false",
+        "scope" : {
+          "id" : "OrderRules.qualifiesForBulkPrice(_:)",
+          "lines" : {
+            "end" : 35,
+            "start" : 32
+          }
+        },
+        "start" : {
+          "column" : 16,
+          "line" : 34
+        }
+      },
+      "narrowedOnly" : true,
+      "selectedTests" : [
+        "BenchTests/OrderRulesTests"
+      ],
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "OrderRulesTests/testBulkPrice"
+      ],
+      "directLaunch" : true,
+      "durationSeconds" : 1.2886230945587158,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.qualifiesForBulkPrice(_:)",
+        "end" : {
+          "column" : 27,
+          "line" : 34
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 1,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.qualifiesForBulkPrice(_:)::boundary::2113c4908142be77",
+        "mutatedExpression" : "quantity > 10",
+        "operator" : "boundary",
+        "original" : ">=",
+        "originalExpression" : "quantity >= 10",
+        "point" : {
+          "end" : 1107,
+          "start" : 1105
+        },
+        "region" : {
+          "end" : 1110,
+          "start" : 1096
+        },
+        "regionLines" : {
+          "end" : 34,
+          "start" : 34
+        },
+        "replacement" : ">",
+        "scope" : {
+          "id" : "OrderRules.qualifiesForBulkPrice(_:)",
+          "lines" : {
+            "end" : 35,
+            "start" : 32
+          }
+        },
+        "start" : {
+          "column" : 25,
+          "line" : 34
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Survived"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "OrderRulesTests/testBulkPrice"
+      ],
+      "detail" : "OrderRulesTests/testBulkPrice() failed in a shared process",
+      "durationSeconds" : 0.021219968795776367,
+      "killedBy" : [
+        "OrderRulesTests/testBulkPrice()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.qualifiesForBulkPrice(_:)",
+        "end" : {
+          "column" : 33,
+          "line" : 34
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 2,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.qualifiesForBulkPrice(_:)::logical-connector::a26ffea0ed292e6d",
+        "mutatedExpression" : "(quantity >= 10) && order.isBusinessCustomer",
+        "operator" : "logical-connector",
+        "original" : "||",
+        "originalExpression" : "quantity >= 10 || order.isBusinessCustomer",
+        "point" : {
+          "end" : 1113,
+          "start" : 1111
+        },
+        "region" : {
+          "end" : 1138,
+          "start" : 1096
+        },
+        "regionLines" : {
+          "end" : 34,
+          "start" : 34
+        },
+        "replacement" : "&&",
+        "scope" : {
+          "id" : "OrderRules.qualifiesForBulkPrice(_:)",
+          "lines" : {
+            "end" : 35,
+            "start" : 32
+          }
+        },
+        "start" : {
+          "column" : 31,
+          "line" : 34
+        }
+      },
+      "narrowedOnly" : true,
+      "selectedTests" : [
+        "BenchTests/OrderRulesTests"
+      ],
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "OrderRulesTests/testBulkPrice"
+      ],
+      "directLaunch" : true,
+      "durationSeconds" : 1.3027130365371704,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.qualifiesForBulkPrice(_:)",
+        "end" : {
+          "column" : 58,
+          "line" : 34
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 3,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.qualifiesForBulkPrice(_:)::operand-removal::ccdbe7274520c0bb",
+        "mutatedExpression" : "false",
+        "operator" : "operand-removal",
+        "original" : "order.isBusinessCustomer",
+        "originalExpression" : "order.isBusinessCustomer",
+        "point" : {
+          "end" : 1138,
+          "start" : 1114
+        },
+        "region" : {
+          "end" : 1138,
+          "start" : 1114
+        },
+        "regionLines" : {
+          "end" : 34,
+          "start" : 34
+        },
+        "replacement" : "false",
+        "scope" : {
+          "id" : "OrderRules.qualifiesForBulkPrice(_:)",
+          "lines" : {
+            "end" : 35,
+            "start" : 32
+          }
+        },
+        "start" : {
+          "column" : 34,
+          "line" : 34
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Survived"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "ShippingTests/testAbroadOnlyStandard",
+        "ShippingTests/testCashOnDeliveryHasNoExpress",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption"
+      ],
+      "detail" : "ShippingTests/testAbroadOnlyStandard() failed in a shared process",
+      "durationSeconds" : 0.017346978187561035,
+      "killedBy" : [
+        "ShippingTests/testAbroadOnlyStandard()",
+        "ShippingTests/testCashOnDeliveryHasNoExpress()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 69,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 4,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::operand-removal::1550afdd9f779ac7",
+        "mutatedExpression" : "true",
+        "operator" : "operand-removal",
+        "original" : "isDomestic(order) && order.payment != .cashOnDelivery",
+        "originalExpression" : "isDomestic(order) && order.payment != .cashOnDelivery",
+        "point" : {
+          "end" : 468,
+          "start" : 415
+        },
+        "region" : {
+          "end" : 468,
+          "start" : 415
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "true",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 16,
+          "line" : 16
+        }
+      },
+      "narrowedOnly" : true,
+      "selectedTests" : [
+        "BenchTests/ShippingTests"
+      ],
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "ShippingTests/testAbroadOnlyStandard",
+        "ShippingTests/testCashOnDeliveryHasNoExpress",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption"
+      ],
+      "detail" : "ShippingTests/testAbroadOnlyStandard() failed in a shared process",
+      "durationSeconds" : 0.007918953895568848,
+      "killedBy" : [
+        "ShippingTests/testAbroadOnlyStandard()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 33,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 5,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::operand-removal::f506a69ffa2a395c",
+        "mutatedExpression" : "true",
+        "operator" : "operand-removal",
+        "original" : "isDomestic(order)",
+        "originalExpression" : "isDomestic(order)",
+        "point" : {
+          "end" : 432,
+          "start" : 415
+        },
+        "region" : {
+          "end" : 432,
+          "start" : 415
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "true",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 16,
+          "line" : 16
+        }
+      },
+      "narrowedOnly" : true,
+      "selectedTests" : [
+        "BenchTests/ShippingTests"
+      ],
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "ShippingTests/testAbroadOnlyStandard",
+        "ShippingTests/testCashOnDeliveryHasNoExpress",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption"
+      ],
+      "detail" : "ShippingTests/testAbroadOnlyStandard() failed in a shared process",
+      "durationSeconds" : 0.00831305980682373,
+      "killedBy" : [
+        "ShippingTests/testAbroadOnlyStandard()",
+        "ShippingTests/testCashOnDeliveryHasNoExpress()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 36,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 6,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::logical-connector::b384249ca7342a6e",
+        "mutatedExpression" : "isDomestic(order) || (order.payment != .cashOnDelivery)",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "isDomestic(order) && order.payment != .cashOnDelivery",
+        "point" : {
+          "end" : 435,
+          "start" : 433
+        },
+        "region" : {
+          "end" : 468,
+          "start" : 415
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 34,
+          "line" : 16
+        }
+      },
+      "narrowedOnly" : true,
+      "selectedTests" : [
+        "BenchTests/ShippingTests"
+      ],
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "ShippingTests/testCashOnDeliveryHasNoExpress",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption"
+      ],
+      "detail" : "ShippingTests/testCashOnDeliveryHasNoExpress() failed in a shared process",
+      "durationSeconds" : 0.008726000785827637,
+      "killedBy" : [
+        "ShippingTests/testCashOnDeliveryHasNoExpress()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 69,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 7,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::operand-removal::9dddc4f9b32d087f",
+        "mutatedExpression" : "true",
+        "operator" : "operand-removal",
+        "original" : "order.payment != .cashOnDelivery",
+        "originalExpression" : "order.payment != .cashOnDelivery",
+        "point" : {
+          "end" : 468,
+          "start" : 436
+        },
+        "region" : {
+          "end" : 468,
+          "start" : 436
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "true",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 37,
+          "line" : 16
+        }
+      },
+      "narrowedOnly" : true,
+      "selectedTests" : [
+        "BenchTests/ShippingTests"
+      ],
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "ShippingTests/testCashOnDeliveryHasNoExpress",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption"
+      ],
+      "detail" : "ShippingTests/testCashOnDeliveryHasNoExpress() failed in a shared process",
+      "durationSeconds" : 0.009840965270996094,
+      "killedBy" : [
+        "ShippingTests/testCashOnDeliveryHasNoExpress()",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 53,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 8,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::equality-flip::d7a75083bba51409",
+        "mutatedExpression" : "order.payment == .cashOnDelivery",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "order.payment != .cashOnDelivery",
+        "point" : {
+          "end" : 452,
+          "start" : 450
+        },
+        "region" : {
+          "end" : 468,
+          "start" : 436
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 51,
+          "line" : 16
+        }
+      },
+      "narrowedOnly" : true,
+      "selectedTests" : [
+        "BenchTests/ShippingTests"
+      ],
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "ShippingTests/testAbroadOnlyStandard",
+        "ShippingTests/testCashOnDeliveryHasNoExpress",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption"
+      ],
+      "detail" : "ShippingTests/testAbroadOnlyStandard() failed in a shared process",
+      "durationSeconds" : 0.010508060455322266,
+      "killedBy" : [
+        "ShippingTests/testAbroadOnlyStandard()",
+        "ShippingTests/testCashOnDeliveryHasNoExpress()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 72,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 9,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::logical-connector::525ef5a95d1e76b2",
+        "mutatedExpression" : "(isDomestic(order) && order.payment != .cashOnDelivery) || (quantity <= 20)",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "isDomestic(order) && order.payment != .cashOnDelivery && quantity <= 20",
+        "point" : {
+          "end" : 471,
+          "start" : 469
+        },
+        "region" : {
+          "end" : 486,
+          "start" : 415
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 70,
+          "line" : 16
+        }
+      },
+      "narrowedOnly" : true,
+      "selectedTests" : [
+        "BenchTests/ShippingTests"
+      ],
+      "sharedProcess" : true,
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "ShippingTests/testDomesticCardOrderGetsEveryOption"
+      ],
+      "directLaunch" : true,
+      "durationSeconds" : 1.2278130054473877,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 87,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 10,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::operand-removal::9f47bd1bf223b54e",
+        "mutatedExpression" : "true",
+        "operator" : "operand-removal",
+        "original" : "quantity <= 20",
+        "originalExpression" : "quantity <= 20",
+        "point" : {
+          "end" : 486,
+          "start" : 472
+        },
+        "region" : {
+          "end" : 486,
+          "start" : 472
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "true",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 73,
+          "line" : 16
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Survived"
+    },
+    {
+      "attempts" : 1,
+      "coveredBy" : [
+        "ShippingTests/testDomesticCardOrderGetsEveryOption"
+      ],
+      "directLaunch" : true,
+      "durationSeconds" : 1.8403680324554443,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 84,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 11,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::boundary::5e4c741d3b7a8b7d",
+        "mutatedExpression" : "quantity < 20",
+        "operator" : "boundary",
+        "original" : "<=",
+        "originalExpression" : "quantity <= 20",
+        "point" : {
+          "end" : 483,
+          "start" : 481
+        },
+        "region" : {
+          "end" : 486,
+          "start" : 472
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "<",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 82,
+          "line" : 16
+        }
+      },
+      "sharedProcess" : false,
+      "status" : "Survived"
+    }
+  ],
+  "resumedCount" : 0,
+  "root" : "/Users/runner/work/_temp/bench/runs/pr-xcmutate-pr-3/repo",
+  "scope" : "diff",
+  "score" : 0.6666666666666666,
+  "skippedFiles" : {
+
+  },
+  "startedAt" : "2026-12-11T21:38:05Z",
+  "testSelection" : {
+    "detectedNarrowedOnly" : 8,
+    "detectedNarrowedOnlyShared" : 8,
+    "fallback" : false,
+    "matches" : [
+
+    ],
+    "mode" : "reach",
+    "narrowedMutants" : 8,
+    "onlyTesting" : [
+      "BenchTests"
+    ],
+    "recheckSurvivors" : true,
+    "survivedNarrowedOnly" : 0,
+    "unnarrowedMutants" : 4
+  },
+  "tool" : {
+    "name" : "xcmutate",
+    "version" : "0.18.0"
+  },
+  "unevaluatedCount" : 0,
+  "version" : 2,
+  "warnings" : [
+
+  ]
+}

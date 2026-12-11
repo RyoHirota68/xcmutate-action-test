@@ -1,0 +1,12 @@
+date: 2026-12-11T20:29:30Z
+muter: 17 (commit 9e46bd62c69ab0c89651dc59d3bca4687ad88a77)
+xcmutate: 0.18.0
+workload: https://github.com/RyoHirota68/xcmutate-action-test.git smoke=6e04adb734c744ed273ebc987d3ba9e508462453 base=abcad5c796f3b351a7204d8e36c40f6fac963316 head=264968fefec54cf137dda337dc478d2a68bd9b09
+xcode: Xcode 26.6 Build version 17F113 
+macos: 26.7.3 (25G342), arm64
+cpu: Apple M1 (Virtual), 3 logical cores, 3 performance cores
+memory: 7 GB
+runner: GitHub-hosted macOS ARM64, image macos26 20261207.0551.1
+simulator: benchmark, iPhone-17, iOS-26-5, Booted
+setup, not in the run times: muter build: 690.3 s
+setup, not in the run times: xcmutate download: 1.1 s

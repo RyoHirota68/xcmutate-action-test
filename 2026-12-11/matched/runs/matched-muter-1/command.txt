@@ -1,0 +1,2 @@
+/Users/runner/work/_temp/bench/tools/muter/.build/release/muter run --configuration /Users/runner/work/_temp/bench/runs/matched-muter-1/muter.conf.yml --skip-update-check --format json --output /Users/runner/work/_temp/bench/runs/matched-muter-1/muter.json --operators RelationalOperatorReplacement ChangeLogicalConnector 
+cwd: repo/Bench

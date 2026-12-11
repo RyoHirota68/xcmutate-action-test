@@ -1,0 +1,2520 @@
+{
+  "baseline" : {
+    "durationSeconds" : 6.567494988441467,
+    "passedTests" : 29,
+    "reachedCount" : 49,
+    "skippedTests" : 0,
+    "testCount" : 29,
+    "timeoutSeconds" : 49.7024849653244
+  },
+  "commit" : {
+    "dirty" : false,
+    "sha" : "abcad5c796f3b351a7204d8e36c40f6fac963316"
+  },
+  "counts" : {
+    "Killed" : 46,
+    "Survived" : 3
+  },
+  "declarations" : [
+    {
+      "declaration" : "Permissions.isValidEmail(_:)",
+      "detected" : 2,
+      "file" : "Bench/Bench/Account.swift",
+      "kind" : "partiallyTested",
+      "lines" : {
+        "end" : 38,
+        "start" : 33
+      },
+      "notEvaluated" : 0,
+      "notReached" : 0,
+      "survived" : 1
+    },
+    {
+      "declaration" : "CouponRules.canCombine(_:_:)",
+      "detected" : 1,
+      "file" : "Bench/Bench/Coupon.swift",
+      "kind" : "partiallyTested",
+      "lines" : {
+        "end" : 25,
+        "start" : 20
+      },
+      "notEvaluated" : 0,
+      "notReached" : 0,
+      "survived" : 1
+    },
+    {
+      "declaration" : "Shipping.needsCustomsForm(_:)",
+      "detected" : 2,
+      "file" : "Bench/Bench/Shipping.swift",
+      "kind" : "partiallyTested",
+      "lines" : {
+        "end" : 34,
+        "start" : 32
+      },
+      "notEvaluated" : 0,
+      "notReached" : 0,
+      "survived" : 1
+    }
+  ],
+  "declarationsIncomplete" : false,
+  "durations" : {
+    "baselineSeconds" : 6.567494988441467,
+    "breakdown" : {
+      "controlSeconds" : 201.63108086585999,
+      "finalBaselineSeconds" : 0,
+      "lostProcesses" : 0,
+      "otherSeconds" : 13.42651653289795,
+      "ownTestsMutants" : 0,
+      "ownTestsSeconds" : 0,
+      "recheckMutants" : 0,
+      "recheckSeconds" : 0,
+      "startupRunProcesses" : 0,
+      "startupRunSeconds" : 0,
+      "totalSeconds" : 429.79831099510193,
+      "wholeSelectionMutants" : 49,
+      "wholeSelectionReasons" : {
+        "selection" : 49
+      },
+      "wholeSelectionSeconds" : 214.740713596344,
+      "wholeSelectionStopped" : 0
+    },
+    "buildCount" : 1,
+    "buildSeconds" : 13.701125979423523,
+    "confirmation" : {
+      "controlRuns" : 46,
+      "controlSeconds" : 201.63108086585999,
+      "mode" : "auto",
+      "notConfirmed" : 0,
+      "repeatedRuns" : 0,
+      "runAgainAlone" : 0
+    },
+    "copySeconds" : 0.1736299991607666,
+    "executedMutants" : 49,
+    "finalBaselineSeconds" : 0,
+    "generationSeconds" : 0.015478014945983887,
+    "mutantPhaseSeconds" : 429.79831099510193,
+    "mutantSeconds" : 214.740713596344,
+    "totalSeconds" : 456.3730490207672,
+    "workers" : 1
+  },
+  "excluded" : {
+    "counts" : {
+      "package-manifest" : 1,
+      "test-code" : 8
+    },
+    "files" : [
+      {
+        "file" : "Shop/Package.swift",
+        "reason" : "package-manifest"
+      }
+    ]
+  },
+  "fileScores" : [
+    {
+      "detected" : 13,
+      "file" : "Bench/Bench/Account.swift",
+      "notReached" : 0,
+      "reachedScore" : 0.9285714285714286,
+      "score" : 0.9285714285714286,
+      "survived" : 1
+    },
+    {
+      "detected" : 8,
+      "file" : "Bench/Bench/Coupon.swift",
+      "notReached" : 0,
+      "reachedScore" : 0.8888888888888888,
+      "score" : 0.8888888888888888,
+      "survived" : 1
+    },
+    {
+      "detected" : 14,
+      "file" : "Bench/Bench/OrderRules.swift",
+      "notReached" : 0,
+      "reachedScore" : 1,
+      "score" : 1,
+      "survived" : 0
+    },
+    {
+      "detected" : 5,
+      "file" : "Bench/Bench/OrderSummary.swift",
+      "notReached" : 0,
+      "reachedScore" : 1,
+      "score" : 1,
+      "survived" : 0
+    },
+    {
+      "detected" : 6,
+      "file" : "Bench/Bench/Shipping.swift",
+      "notReached" : 0,
+      "reachedScore" : 0.8571428571428571,
+      "score" : 0.8571428571428571,
+      "survived" : 1
+    }
+  ],
+  "files" : [
+    "App/App/AppMain.swift",
+    "App/App/Cart.swift",
+    "Bench/Bench/Account.swift",
+    "Bench/Bench/BenchApp.swift",
+    "Bench/Bench/Coupon.swift",
+    "Bench/Bench/Order.swift",
+    "Bench/Bench/OrderRules.swift",
+    "Bench/Bench/OrderSummary.swift",
+    "Bench/Bench/Shipping.swift",
+    "Shop/Sources/Shop/Price.swift"
+  ],
+  "finishedAt" : "2026-12-11T22:48:21Z",
+  "ignored" : [
+
+  ],
+  "ignoredByReason" : {
+
+  },
+  "interrupted" : false,
+  "keyVersion" : 2,
+  "pendingKeys" : [
+
+  ],
+  "reachedScore" : 0.9387755102040817,
+  "results" : [
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testEditorsAndOwnersCanEdit(): XCTAssertTrue failed",
+      "durationSeconds" : 4.698153972625732,
+      "killedBy" : [
+        "PermissionsTests/testEditorsAndOwnersCanEdit()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canEdit(_:)",
+        "end" : {
+          "column" : 25,
+          "line" : 18
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 0,
+        "key" : "Bench/Bench/Account.swift::Permissions.canEdit(_:)::equality-flip::6f806ba7acdf4974",
+        "mutatedExpression" : "account.role != .editor",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "account.role == .editor",
+        "point" : {
+          "end" : 338,
+          "start" : 336
+        },
+        "region" : {
+          "end" : 346,
+          "start" : 323
+        },
+        "regionLines" : {
+          "end" : 18,
+          "start" : 18
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "Permissions.canEdit(_:)",
+          "lines" : {
+            "end" : 19,
+            "start" : 17
+          }
+        },
+        "start" : {
+          "column" : 23,
+          "line" : 18
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testEditorsAndOwnersCanEdit(): XCTAssertTrue failed",
+      "durationSeconds" : 4.603739023208618,
+      "killedBy" : [
+        "PermissionsTests/testEditorsAndOwnersCanEdit()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canEdit(_:)",
+        "end" : {
+          "column" : 36,
+          "line" : 18
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 1,
+        "key" : "Bench/Bench/Account.swift::Permissions.canEdit(_:)::logical-connector::8c70891455fface4",
+        "mutatedExpression" : "(account.role == .editor) && (account.role == .owner)",
+        "operator" : "logical-connector",
+        "original" : "||",
+        "originalExpression" : "account.role == .editor || account.role == .owner",
+        "point" : {
+          "end" : 349,
+          "start" : 347
+        },
+        "region" : {
+          "end" : 372,
+          "start" : 323
+        },
+        "regionLines" : {
+          "end" : 18,
+          "start" : 18
+        },
+        "replacement" : "&&",
+        "scope" : {
+          "id" : "Permissions.canEdit(_:)",
+          "lines" : {
+            "end" : 19,
+            "start" : 17
+          }
+        },
+        "start" : {
+          "column" : 34,
+          "line" : 18
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testEditorsAndOwnersCanEdit(): XCTAssertTrue failed",
+      "durationSeconds" : 4.260779976844788,
+      "killedBy" : [
+        "PermissionsTests/testEditorsAndOwnersCanEdit()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canEdit(_:)",
+        "end" : {
+          "column" : 52,
+          "line" : 18
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 2,
+        "key" : "Bench/Bench/Account.swift::Permissions.canEdit(_:)::equality-flip::0da28010d41ad778",
+        "mutatedExpression" : "account.role != .owner",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "account.role == .owner",
+        "point" : {
+          "end" : 365,
+          "start" : 363
+        },
+        "region" : {
+          "end" : 372,
+          "start" : 350
+        },
+        "regionLines" : {
+          "end" : 18,
+          "start" : 18
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "Permissions.canEdit(_:)",
+          "lines" : {
+            "end" : 19,
+            "start" : 17
+          }
+        },
+        "start" : {
+          "column" : 50,
+          "line" : 18
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testEditorsAndOwnersCanEdit(): XCTAssertFalse failed",
+      "durationSeconds" : 4.234423995018005,
+      "killedBy" : [
+        "PermissionsTests/testEditorsAndOwnersCanEdit()",
+        "PermissionsTests/testSuspendedAccountsCannotEdit()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canEdit(_:)",
+        "end" : {
+          "column" : 63,
+          "line" : 18
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 3,
+        "key" : "Bench/Bench/Account.swift::Permissions.canEdit(_:)::logical-connector::e774f63d3f6a7feb",
+        "mutatedExpression" : "(account.role == .editor || account.role == .owner) || !account.suspended",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "(account.role == .editor || account.role == .owner) && !account.suspended",
+        "point" : {
+          "end" : 376,
+          "start" : 374
+        },
+        "region" : {
+          "end" : 395,
+          "start" : 322
+        },
+        "regionLines" : {
+          "end" : 18,
+          "start" : 18
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Permissions.canEdit(_:)",
+          "lines" : {
+            "end" : 19,
+            "start" : 17
+          }
+        },
+        "start" : {
+          "column" : 61,
+          "line" : 18
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testVerifiedOwnersInvite(): XCTAssertTrue failed",
+      "durationSeconds" : 4.308616995811462,
+      "killedBy" : [
+        "PermissionsTests/testVerifiedOwnersInvite()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canInvite(_:)",
+        "end" : {
+          "column" : 24,
+          "line" : 22
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 4,
+        "key" : "Bench/Bench/Account.swift::Permissions.canInvite(_:)::equality-flip::28d2af63c424b185",
+        "mutatedExpression" : "account.role != .owner",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "account.role == .owner",
+        "point" : {
+          "end" : 482,
+          "start" : 480
+        },
+        "region" : {
+          "end" : 489,
+          "start" : 467
+        },
+        "regionLines" : {
+          "end" : 22,
+          "start" : 22
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "Permissions.canInvite(_:)",
+          "lines" : {
+            "end" : 23,
+            "start" : 21
+          }
+        },
+        "start" : {
+          "column" : 22,
+          "line" : 22
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testVerifiedOwnersInvite(): XCTAssertFalse failed",
+      "durationSeconds" : 4.301954984664917,
+      "killedBy" : [
+        "PermissionsTests/testVerifiedOwnersInvite()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canInvite(_:)",
+        "end" : {
+          "column" : 34,
+          "line" : 22
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 5,
+        "key" : "Bench/Bench/Account.swift::Permissions.canInvite(_:)::logical-connector::469b02e245b3652c",
+        "mutatedExpression" : "(account.role == .owner) || account.verified",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "account.role == .owner && account.verified",
+        "point" : {
+          "end" : 492,
+          "start" : 490
+        },
+        "region" : {
+          "end" : 509,
+          "start" : 467
+        },
+        "regionLines" : {
+          "end" : 22,
+          "start" : 22
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Permissions.canInvite(_:)",
+          "lines" : {
+            "end" : 23,
+            "start" : 21
+          }
+        },
+        "start" : {
+          "column" : 32,
+          "line" : 22
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testView(): XCTAssertTrue failed",
+      "durationSeconds" : 4.328397989273071,
+      "killedBy" : [
+        "PermissionsTests/testView()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canView(_:)",
+        "end" : {
+          "column" : 29,
+          "line" : 26
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 6,
+        "key" : "Bench/Bench/Account.swift::Permissions.canView(_:)::equality-flip::7f7058fc71b1bfd6",
+        "mutatedExpression" : "account.suspended != false",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "account.suspended == false",
+        "point" : {
+          "end" : 599,
+          "start" : 597
+        },
+        "region" : {
+          "end" : 605,
+          "start" : 579
+        },
+        "regionLines" : {
+          "end" : 26,
+          "start" : 26
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "Permissions.canView(_:)",
+          "lines" : {
+            "end" : 27,
+            "start" : 25
+          }
+        },
+        "start" : {
+          "column" : 27,
+          "line" : 26
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testOwnersRemoveOthers(): XCTAssertTrue failed",
+      "durationSeconds" : 4.377518057823181,
+      "killedBy" : [
+        "PermissionsTests/testOwnersRemoveOthers()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canRemove(_:_:)",
+        "end" : {
+          "column" : 22,
+          "line" : 30
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 7,
+        "key" : "Bench/Bench/Account.swift::Permissions.canRemove(_:_:)::equality-flip::2b624af0c78e99f1",
+        "mutatedExpression" : "actor.role != .owner",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "actor.role == .owner",
+        "point" : {
+          "end" : 707,
+          "start" : 705
+        },
+        "region" : {
+          "end" : 714,
+          "start" : 694
+        },
+        "regionLines" : {
+          "end" : 30,
+          "start" : 30
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "Permissions.canRemove(_:_:)",
+          "lines" : {
+            "end" : 31,
+            "start" : 29
+          }
+        },
+        "start" : {
+          "column" : 20,
+          "line" : 30
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testOwnersRemoveOthers(): XCTAssertFalse failed",
+      "durationSeconds" : 4.290687084197998,
+      "killedBy" : [
+        "PermissionsTests/testOwnersRemoveOthers()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canRemove(_:_:)",
+        "end" : {
+          "column" : 32,
+          "line" : 30
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 8,
+        "key" : "Bench/Bench/Account.swift::Permissions.canRemove(_:_:)::logical-connector::33e7b92296aad845",
+        "mutatedExpression" : "(actor.role == .owner) || (actor.email != target.email)",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "actor.role == .owner && actor.email != target.email",
+        "point" : {
+          "end" : 717,
+          "start" : 715
+        },
+        "region" : {
+          "end" : 745,
+          "start" : 694
+        },
+        "regionLines" : {
+          "end" : 30,
+          "start" : 30
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Permissions.canRemove(_:_:)",
+          "lines" : {
+            "end" : 31,
+            "start" : 29
+          }
+        },
+        "start" : {
+          "column" : 30,
+          "line" : 30
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testOwnersRemoveOthers(): XCTAssertTrue failed",
+      "durationSeconds" : 4.34316098690033,
+      "killedBy" : [
+        "PermissionsTests/testOwnersRemoveOthers()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.canRemove(_:_:)",
+        "end" : {
+          "column" : 47,
+          "line" : 30
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 9,
+        "key" : "Bench/Bench/Account.swift::Permissions.canRemove(_:_:)::equality-flip::2a7eeabda5308dcd",
+        "mutatedExpression" : "actor.email == target.email",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "actor.email != target.email",
+        "point" : {
+          "end" : 732,
+          "start" : 730
+        },
+        "region" : {
+          "end" : 745,
+          "start" : 718
+        },
+        "regionLines" : {
+          "end" : 30,
+          "start" : 30
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "Permissions.canRemove(_:_:)",
+          "lines" : {
+            "end" : 31,
+            "start" : 29
+          }
+        },
+        "start" : {
+          "column" : 45,
+          "line" : 30
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testEmail(): XCTAssertTrue failed",
+      "durationSeconds" : 4.238473057746887,
+      "killedBy" : [
+        "PermissionsTests/testEmail()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.isValidEmail(_:)",
+        "end" : {
+          "column" : 30,
+          "line" : 37
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 10,
+        "key" : "Bench/Bench/Account.swift::Permissions.isValidEmail(_:)::equality-flip::2f73d13d0837fb05",
+        "mutatedExpression" : "email.first == \"@\"",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "email.first != \"@\"",
+        "point" : {
+          "end" : 914,
+          "start" : 912
+        },
+        "region" : {
+          "end" : 918,
+          "start" : 900
+        },
+        "regionLines" : {
+          "end" : 37,
+          "start" : 37
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "Permissions.isValidEmail(_:)",
+          "lines" : {
+            "end" : 38,
+            "start" : 33
+          }
+        },
+        "start" : {
+          "column" : 28,
+          "line" : 37
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "durationSeconds" : 4.116392016410828,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.isValidEmail(_:)",
+        "end" : {
+          "column" : 37,
+          "line" : 37
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 11,
+        "key" : "Bench/Bench/Account.swift::Permissions.isValidEmail(_:)::logical-connector::2d3ba80b65d18869",
+        "mutatedExpression" : "(email.first != \"@\") || (email.last != \"@\")",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "email.first != \"@\" && email.last != \"@\"",
+        "point" : {
+          "end" : 921,
+          "start" : 919
+        },
+        "region" : {
+          "end" : 939,
+          "start" : 900
+        },
+        "regionLines" : {
+          "end" : 37,
+          "start" : 37
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Permissions.isValidEmail(_:)",
+          "lines" : {
+            "end" : 38,
+            "start" : 33
+          }
+        },
+        "start" : {
+          "column" : 35,
+          "line" : 37
+        }
+      },
+      "status" : "Survived"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testEmail(): XCTAssertTrue failed",
+      "durationSeconds" : 4.2910720109939575,
+      "killedBy" : [
+        "PermissionsTests/testEmail()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.isValidEmail(_:)",
+        "end" : {
+          "column" : 51,
+          "line" : 37
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 12,
+        "key" : "Bench/Bench/Account.swift::Permissions.isValidEmail(_:)::equality-flip::fa481ce05788cda1",
+        "mutatedExpression" : "email.last == \"@\"",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "email.last != \"@\"",
+        "point" : {
+          "end" : 935,
+          "start" : 933
+        },
+        "region" : {
+          "end" : 939,
+          "start" : 922
+        },
+        "regionLines" : {
+          "end" : 37,
+          "start" : 37
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "Permissions.isValidEmail(_:)",
+          "lines" : {
+            "end" : 38,
+            "start" : 33
+          }
+        },
+        "start" : {
+          "column" : 49,
+          "line" : 37
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "PermissionsTests/testDisplayName(): XCTAssertEqual failed: (\"aki@example.com\") is not equal to (\"Aki\")",
+      "durationSeconds" : 4.151667952537537,
+      "killedBy" : [
+        "PermissionsTests/testDisplayName()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Permissions.displayName(_:)",
+        "end" : {
+          "column" : 27,
+          "line" : 41
+        },
+        "file" : "Bench/Bench/Account.swift",
+        "id" : 13,
+        "key" : "Bench/Bench/Account.swift::Permissions.displayName(_:)::equality-flip::ea5793a3a45f234a",
+        "mutatedExpression" : "account.name != \"\"",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "account.name == \"\"",
+        "point" : {
+          "end" : 1033,
+          "start" : 1031
+        },
+        "region" : {
+          "end" : 1036,
+          "start" : 1018
+        },
+        "regionLines" : {
+          "end" : 41,
+          "start" : 41
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "Permissions.displayName(_:)",
+          "lines" : {
+            "end" : 45,
+            "start" : 40
+          }
+        },
+        "start" : {
+          "column" : 25,
+          "line" : 41
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CouponTests/testBusinessCoupon(): XCTAssertTrue failed",
+      "durationSeconds" : 4.165050983428955,
+      "killedBy" : [
+        "CouponTests/testBusinessCoupon()",
+        "CouponTests/testMatchingCodeApplies()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.applies(_:to:)",
+        "end" : {
+          "column" : 34,
+          "line" : 11
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 14,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.applies(_:to:)::logical-connector::36466f563944daf6",
+        "mutatedExpression" : "coupon.businessOnly || !order.isBusinessCustomer",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "coupon.businessOnly && !order.isBusinessCustomer",
+        "point" : {
+          "end" : 292,
+          "start" : 290
+        },
+        "region" : {
+          "end" : 318,
+          "start" : 270
+        },
+        "regionLines" : {
+          "end" : 11,
+          "start" : 11
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "CouponRules.applies(_:to:)",
+          "lines" : {
+            "end" : 18,
+            "start" : 10
+          }
+        },
+        "start" : {
+          "column" : 32,
+          "line" : 11
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CouponTests/testMatchingCodeApplies(): XCTAssertTrue failed",
+      "durationSeconds" : 5.041096925735474,
+      "killedBy" : [
+        "CouponTests/testMatchingCodeApplies()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.applies(_:to:)",
+        "end" : {
+          "column" : 34,
+          "line" : 14
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 15,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.applies(_:to:)::logical-connector::14931392e65b1528",
+        "mutatedExpression" : "coupon.domesticOnly || (order.country != \"JP\")",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "coupon.domesticOnly && order.country != \"JP\"",
+        "point" : {
+          "end" : 389,
+          "start" : 387
+        },
+        "region" : {
+          "end" : 411,
+          "start" : 367
+        },
+        "regionLines" : {
+          "end" : 14,
+          "start" : 14
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "CouponRules.applies(_:to:)",
+          "lines" : {
+            "end" : 18,
+            "start" : 10
+          }
+        },
+        "start" : {
+          "column" : 32,
+          "line" : 14
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CouponTests/testDomesticCouponAbroad(): XCTAssertFalse failed",
+      "durationSeconds" : 4.204946994781494,
+      "killedBy" : [
+        "CouponTests/testDomesticCouponAbroad()",
+        "CouponTests/testMatchingCodeApplies()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.applies(_:to:)",
+        "end" : {
+          "column" : 51,
+          "line" : 14
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 16,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.applies(_:to:)::equality-flip::c53803414ab61683",
+        "mutatedExpression" : "order.country == \"JP\"",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "order.country != \"JP\"",
+        "point" : {
+          "end" : 406,
+          "start" : 404
+        },
+        "region" : {
+          "end" : 411,
+          "start" : 390
+        },
+        "regionLines" : {
+          "end" : 14,
+          "start" : 14
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "CouponRules.applies(_:to:)",
+          "lines" : {
+            "end" : 18,
+            "start" : 10
+          }
+        },
+        "start" : {
+          "column" : 49,
+          "line" : 14
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CouponTests/testBusinessCoupon(): XCTAssertTrue failed",
+      "durationSeconds" : 4.299536108970642,
+      "killedBy" : [
+        "CouponTests/testBusinessCoupon()",
+        "CouponTests/testMatchingCodeApplies()",
+        "CouponTests/testOtherCodeDoesNotApply()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.applies(_:to:)",
+        "end" : {
+          "column" : 35,
+          "line" : 17
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 17,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.applies(_:to:)::equality-flip::9c3372ae46f8fbef",
+        "mutatedExpression" : "order.couponCode != coupon.code",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.couponCode == coupon.code",
+        "point" : {
+          "end" : 483,
+          "start" : 481
+        },
+        "region" : {
+          "end" : 495,
+          "start" : 464
+        },
+        "regionLines" : {
+          "end" : 17,
+          "start" : 17
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "CouponRules.applies(_:to:)",
+          "lines" : {
+            "end" : 18,
+            "start" : 10
+          }
+        },
+        "start" : {
+          "column" : 33,
+          "line" : 17
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CouponTests/testStackableCouponsCombine(): XCTAssertTrue failed",
+      "durationSeconds" : 4.553951978683472,
+      "killedBy" : [
+        "CouponTests/testStackableCouponsCombine()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.canCombine(_:_:)",
+        "end" : {
+          "column" : 28,
+          "line" : 21
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 18,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.canCombine(_:_:)::equality-flip::ac6f421132edd3c4",
+        "mutatedExpression" : "first.code == second.code",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "first.code != second.code",
+        "point" : {
+          "end" : 602,
+          "start" : 600
+        },
+        "region" : {
+          "end" : 614,
+          "start" : 589
+        },
+        "regionLines" : {
+          "end" : 21,
+          "start" : 21
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "CouponRules.canCombine(_:_:)",
+          "lines" : {
+            "end" : 25,
+            "start" : 20
+          }
+        },
+        "start" : {
+          "column" : 26,
+          "line" : 21
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "durationSeconds" : 4.390715956687927,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.canCombine(_:_:)",
+        "end" : {
+          "column" : 34,
+          "line" : 24
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 19,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.canCombine(_:_:)::logical-connector::3caa1a507ec92329",
+        "mutatedExpression" : "first.stackable || second.stackable",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "first.stackable && second.stackable",
+        "point" : {
+          "end" : 690,
+          "start" : 688
+        },
+        "region" : {
+          "end" : 707,
+          "start" : 672
+        },
+        "regionLines" : {
+          "end" : 24,
+          "start" : 24
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "CouponRules.canCombine(_:_:)",
+          "lines" : {
+            "end" : 25,
+            "start" : 20
+          }
+        },
+        "start" : {
+          "column" : 32,
+          "line" : 24
+        }
+      },
+      "status" : "Survived"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CouponTests/testNormalizedCode(): XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"SPRING\")\")",
+      "durationSeconds" : 4.37982702255249,
+      "killedBy" : [
+        "CouponTests/testNormalizedCode()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.normalized(_:)",
+        "end" : {
+          "column" : 22,
+          "line" : 29
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 20,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.normalized(_:)::equality-flip::e33e610adf93467f",
+        "mutatedExpression" : "trimmed != \"\"",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "trimmed == \"\"",
+        "point" : {
+          "end" : 832,
+          "start" : 830
+        },
+        "region" : {
+          "end" : 835,
+          "start" : 822
+        },
+        "regionLines" : {
+          "end" : 29,
+          "start" : 29
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "CouponRules.normalized(_:)",
+          "lines" : {
+            "end" : 33,
+            "start" : 27
+          }
+        },
+        "start" : {
+          "column" : 20,
+          "line" : 29
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CouponTests/testNormalizedCode(): XCTAssertNil failed: \"\"",
+      "durationSeconds" : 4.391167998313904,
+      "killedBy" : [
+        "CouponTests/testNormalizedCode()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.normalized(_:)",
+        "end" : {
+          "column" : 28,
+          "line" : 29
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 21,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.normalized(_:)::logical-connector::e53702be65af95ff",
+        "mutatedExpression" : "(trimmed == \"\") && (trimmed == \"NONE\")",
+        "operator" : "logical-connector",
+        "original" : "||",
+        "originalExpression" : "trimmed == \"\" || trimmed == \"NONE\"",
+        "point" : {
+          "end" : 838,
+          "start" : 836
+        },
+        "region" : {
+          "end" : 856,
+          "start" : 822
+        },
+        "regionLines" : {
+          "end" : 29,
+          "start" : 29
+        },
+        "replacement" : "&&",
+        "scope" : {
+          "id" : "CouponRules.normalized(_:)",
+          "lines" : {
+            "end" : 33,
+            "start" : 27
+          }
+        },
+        "start" : {
+          "column" : 26,
+          "line" : 29
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "CouponTests/testNormalizedCode(): XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"SPRING\")\")",
+      "durationSeconds" : 4.284482955932617,
+      "killedBy" : [
+        "CouponTests/testNormalizedCode()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "CouponRules.normalized(_:)",
+        "end" : {
+          "column" : 39,
+          "line" : 29
+        },
+        "file" : "Bench/Bench/Coupon.swift",
+        "id" : 22,
+        "key" : "Bench/Bench/Coupon.swift::CouponRules.normalized(_:)::equality-flip::6440776be87d8161",
+        "mutatedExpression" : "trimmed != \"NONE\"",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "trimmed == \"NONE\"",
+        "point" : {
+          "end" : 849,
+          "start" : 847
+        },
+        "region" : {
+          "end" : 856,
+          "start" : 839
+        },
+        "regionLines" : {
+          "end" : 29,
+          "start" : 29
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "CouponRules.normalized(_:)",
+          "lines" : {
+            "end" : 33,
+            "start" : 27
+          }
+        },
+        "start" : {
+          "column" : 37,
+          "line" : 29
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testDraftAndPlacedOrdersCanBeCancelled(): XCTAssertTrue failed",
+      "durationSeconds" : 4.6150970458984375,
+      "killedBy" : [
+        "OrderRulesTests/testDraftAndPlacedOrdersCanBeCancelled()",
+        "OrderRulesTests/testShippedOrdersCannotBeCancelled()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.canCancel(_:)",
+        "end" : {
+          "column" : 24,
+          "line" : 4
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 23,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.canCancel(_:)::equality-flip::7f70cde680cc3216",
+        "mutatedExpression" : "order.status != .draft",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.status == .draft",
+        "point" : {
+          "end" : 141,
+          "start" : 139
+        },
+        "region" : {
+          "end" : 148,
+          "start" : 126
+        },
+        "regionLines" : {
+          "end" : 4,
+          "start" : 4
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.canCancel(_:)",
+          "lines" : {
+            "end" : 5,
+            "start" : 3
+          }
+        },
+        "start" : {
+          "column" : 22,
+          "line" : 4
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testDraftAndPlacedOrdersCanBeCancelled(): XCTAssertTrue failed",
+      "durationSeconds" : 4.433332085609436,
+      "killedBy" : [
+        "OrderRulesTests/testDraftAndPlacedOrdersCanBeCancelled()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.canCancel(_:)",
+        "end" : {
+          "column" : 34,
+          "line" : 4
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 24,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.canCancel(_:)::logical-connector::9d916001d449f55c",
+        "mutatedExpression" : "(order.status == .draft) && (order.status == .placed)",
+        "operator" : "logical-connector",
+        "original" : "||",
+        "originalExpression" : "order.status == .draft || order.status == .placed",
+        "point" : {
+          "end" : 151,
+          "start" : 149
+        },
+        "region" : {
+          "end" : 175,
+          "start" : 126
+        },
+        "regionLines" : {
+          "end" : 4,
+          "start" : 4
+        },
+        "replacement" : "&&",
+        "scope" : {
+          "id" : "OrderRules.canCancel(_:)",
+          "lines" : {
+            "end" : 5,
+            "start" : 3
+          }
+        },
+        "start" : {
+          "column" : 32,
+          "line" : 4
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testDraftAndPlacedOrdersCanBeCancelled(): XCTAssertTrue failed",
+      "durationSeconds" : 4.399994969367981,
+      "killedBy" : [
+        "OrderRulesTests/testDraftAndPlacedOrdersCanBeCancelled()",
+        "OrderRulesTests/testShippedOrdersCannotBeCancelled()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.canCancel(_:)",
+        "end" : {
+          "column" : 50,
+          "line" : 4
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 25,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.canCancel(_:)::equality-flip::b34eb7da75a530b0",
+        "mutatedExpression" : "order.status != .placed",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.status == .placed",
+        "point" : {
+          "end" : 167,
+          "start" : 165
+        },
+        "region" : {
+          "end" : 175,
+          "start" : 152
+        },
+        "regionLines" : {
+          "end" : 4,
+          "start" : 4
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.canCancel(_:)",
+          "lines" : {
+            "end" : 5,
+            "start" : 3
+          }
+        },
+        "start" : {
+          "column" : 48,
+          "line" : 4
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testOnlyDraftsCanBeEdited(): XCTAssertTrue failed",
+      "durationSeconds" : 4.293026089668274,
+      "killedBy" : [
+        "OrderRulesTests/testOnlyDraftsCanBeEdited()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.canEditLines(_:)",
+        "end" : {
+          "column" : 24,
+          "line" : 8
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 26,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.canEditLines(_:)::equality-flip::a06be31dffe884db",
+        "mutatedExpression" : "order.status != .draft",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.status == .draft",
+        "point" : {
+          "end" : 261,
+          "start" : 259
+        },
+        "region" : {
+          "end" : 268,
+          "start" : 246
+        },
+        "regionLines" : {
+          "end" : 8,
+          "start" : 8
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.canEditLines(_:)",
+          "lines" : {
+            "end" : 9,
+            "start" : 7
+          }
+        },
+        "start" : {
+          "column" : 22,
+          "line" : 8
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testDeliveredCardOrdersCanBeReturned(): XCTAssertTrue failed",
+      "durationSeconds" : 4.470923066139221,
+      "killedBy" : [
+        "OrderRulesTests/testDeliveredCardOrdersCanBeReturned()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.canReturn(_:)",
+        "end" : {
+          "column" : 24,
+          "line" : 12
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 27,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.canReturn(_:)::equality-flip::cb648681c6bedf18",
+        "mutatedExpression" : "order.status != .delivered",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.status == .delivered",
+        "point" : {
+          "end" : 351,
+          "start" : 349
+        },
+        "region" : {
+          "end" : 362,
+          "start" : 336
+        },
+        "regionLines" : {
+          "end" : 12,
+          "start" : 12
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.canReturn(_:)",
+          "lines" : {
+            "end" : 13,
+            "start" : 11
+          }
+        },
+        "start" : {
+          "column" : 22,
+          "line" : 12
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testCashOnDeliveryCannotBeReturned(): XCTAssertFalse failed",
+      "durationSeconds" : 4.136312961578369,
+      "killedBy" : [
+        "OrderRulesTests/testCashOnDeliveryCannotBeReturned()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.canReturn(_:)",
+        "end" : {
+          "column" : 38,
+          "line" : 12
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 28,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.canReturn(_:)::logical-connector::f7295186a49f6fe4",
+        "mutatedExpression" : "(order.status == .delivered) || (order.payment != .cashOnDelivery)",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "order.status == .delivered && order.payment != .cashOnDelivery",
+        "point" : {
+          "end" : 365,
+          "start" : 363
+        },
+        "region" : {
+          "end" : 398,
+          "start" : 336
+        },
+        "regionLines" : {
+          "end" : 12,
+          "start" : 12
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "OrderRules.canReturn(_:)",
+          "lines" : {
+            "end" : 13,
+            "start" : 11
+          }
+        },
+        "start" : {
+          "column" : 36,
+          "line" : 12
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testCashOnDeliveryCannotBeReturned(): XCTAssertFalse failed",
+      "durationSeconds" : 4.164561986923218,
+      "killedBy" : [
+        "OrderRulesTests/testCashOnDeliveryCannotBeReturned()",
+        "OrderRulesTests/testDeliveredCardOrdersCanBeReturned()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.canReturn(_:)",
+        "end" : {
+          "column" : 55,
+          "line" : 12
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 29,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.canReturn(_:)::equality-flip::bce8ff8416b1e8fa",
+        "mutatedExpression" : "order.payment == .cashOnDelivery",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "order.payment != .cashOnDelivery",
+        "point" : {
+          "end" : 382,
+          "start" : 380
+        },
+        "region" : {
+          "end" : 398,
+          "start" : 366
+        },
+        "regionLines" : {
+          "end" : 12,
+          "start" : 12
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "OrderRules.canReturn(_:)",
+          "lines" : {
+            "end" : 13,
+            "start" : 11
+          }
+        },
+        "start" : {
+          "column" : 53,
+          "line" : 12
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testInvoiceNeedsAnAddress(): XCTAssertTrue failed",
+      "durationSeconds" : 4.298163056373596,
+      "killedBy" : [
+        "OrderRulesTests/testInvoiceNeedsAnAddress()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.needsInvoiceAddress(_:)",
+        "end" : {
+          "column" : 25,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 30,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.needsInvoiceAddress(_:)::equality-flip::8f333a6841f6fa4e",
+        "mutatedExpression" : "order.payment != .invoice",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.payment == .invoice",
+        "point" : {
+          "end" : 492,
+          "start" : 490
+        },
+        "region" : {
+          "end" : 501,
+          "start" : 476
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.needsInvoiceAddress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 15
+          }
+        },
+        "start" : {
+          "column" : 23,
+          "line" : 16
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testInvoiceNeedsAnAddress(): XCTAssertTrue failed",
+      "durationSeconds" : 5.097872972488403,
+      "killedBy" : [
+        "OrderRulesTests/testInvoiceNeedsAnAddress()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.needsInvoiceAddress(_:)",
+        "end" : {
+          "column" : 37,
+          "line" : 16
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 31,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.needsInvoiceAddress(_:)::logical-connector::ee280ab25587b077",
+        "mutatedExpression" : "(order.payment == .invoice) && order.isBusinessCustomer",
+        "operator" : "logical-connector",
+        "original" : "||",
+        "originalExpression" : "order.payment == .invoice || order.isBusinessCustomer",
+        "point" : {
+          "end" : 504,
+          "start" : 502
+        },
+        "region" : {
+          "end" : 529,
+          "start" : 476
+        },
+        "regionLines" : {
+          "end" : 16,
+          "start" : 16
+        },
+        "replacement" : "&&",
+        "scope" : {
+          "id" : "OrderRules.needsInvoiceAddress(_:)",
+          "lines" : {
+            "end" : 17,
+            "start" : 15
+          }
+        },
+        "start" : {
+          "column" : 35,
+          "line" : 16
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testFinalStates(): XCTAssertTrue failed",
+      "durationSeconds" : 4.486075043678284,
+      "killedBy" : [
+        "OrderRulesTests/testFinalStates()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.isFinal(_:)",
+        "end" : {
+          "column" : 24,
+          "line" : 20
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 32,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.isFinal(_:)::equality-flip::cb648681c6bedf18",
+        "mutatedExpression" : "order.status != .delivered",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.status == .delivered",
+        "point" : {
+          "end" : 610,
+          "start" : 608
+        },
+        "region" : {
+          "end" : 621,
+          "start" : 595
+        },
+        "regionLines" : {
+          "end" : 20,
+          "start" : 20
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.isFinal(_:)",
+          "lines" : {
+            "end" : 21,
+            "start" : 19
+          }
+        },
+        "start" : {
+          "column" : 22,
+          "line" : 20
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testFinalStates(): XCTAssertTrue failed",
+      "durationSeconds" : 4.423743963241577,
+      "killedBy" : [
+        "OrderRulesTests/testFinalStates()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.isFinal(_:)",
+        "end" : {
+          "column" : 38,
+          "line" : 20
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 33,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.isFinal(_:)::logical-connector::790955ccbe362b80",
+        "mutatedExpression" : "(order.status == .delivered) && (order.status == .cancelled)",
+        "operator" : "logical-connector",
+        "original" : "||",
+        "originalExpression" : "order.status == .delivered || order.status == .cancelled",
+        "point" : {
+          "end" : 624,
+          "start" : 622
+        },
+        "region" : {
+          "end" : 651,
+          "start" : 595
+        },
+        "regionLines" : {
+          "end" : 20,
+          "start" : 20
+        },
+        "replacement" : "&&",
+        "scope" : {
+          "id" : "OrderRules.isFinal(_:)",
+          "lines" : {
+            "end" : 21,
+            "start" : 19
+          }
+        },
+        "start" : {
+          "column" : 36,
+          "line" : 20
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testFinalStates(): XCTAssertTrue failed",
+      "durationSeconds" : 4.39066207408905,
+      "killedBy" : [
+        "OrderRulesTests/testFinalStates()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.isFinal(_:)",
+        "end" : {
+          "column" : 54,
+          "line" : 20
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 34,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.isFinal(_:)::equality-flip::ce3de5be06282574",
+        "mutatedExpression" : "order.status != .cancelled",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.status == .cancelled",
+        "point" : {
+          "end" : 640,
+          "start" : 638
+        },
+        "region" : {
+          "end" : 651,
+          "start" : 625
+        },
+        "regionLines" : {
+          "end" : 20,
+          "start" : 20
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.isFinal(_:)",
+          "lines" : {
+            "end" : 21,
+            "start" : 19
+          }
+        },
+        "start" : {
+          "column" : 52,
+          "line" : 20
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testTracking(): XCTAssertTrue failed",
+      "durationSeconds" : 4.279291033744812,
+      "killedBy" : [
+        "OrderRulesTests/testTracking()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.canTrack(_:)",
+        "end" : {
+          "column" : 24,
+          "line" : 24
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 35,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.canTrack(_:)::equality-flip::96dfed9c277ffd3b",
+        "mutatedExpression" : "order.status != .shipped",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.status == .shipped",
+        "point" : {
+          "end" : 733,
+          "start" : 731
+        },
+        "region" : {
+          "end" : 742,
+          "start" : 718
+        },
+        "regionLines" : {
+          "end" : 24,
+          "start" : 24
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.canTrack(_:)",
+          "lines" : {
+            "end" : 25,
+            "start" : 23
+          }
+        },
+        "start" : {
+          "column" : 22,
+          "line" : 24
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderRulesTests/testGiftWrap(): XCTAssertTrue failed",
+      "durationSeconds" : 4.28396201133728,
+      "killedBy" : [
+        "OrderRulesTests/testGiftWrap()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderRules.hasGiftWrap(_:)",
+        "end" : {
+          "column" : 49,
+          "line" : 28
+        },
+        "file" : "Bench/Bench/OrderRules.swift",
+        "id" : 36,
+        "key" : "Bench/Bench/OrderRules.swift::OrderRules.hasGiftWrap(_:)::equality-flip::016270e158cf67f7",
+        "mutatedExpression" : "$0.giftWrapped != true",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "$0.giftWrapped == true",
+        "point" : {
+          "end" : 852,
+          "start" : 850
+        },
+        "region" : {
+          "end" : 857,
+          "start" : 835
+        },
+        "regionLines" : {
+          "end" : 28,
+          "start" : 28
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderRules.hasGiftWrap(_:)",
+          "lines" : {
+            "end" : 29,
+            "start" : 27
+          }
+        },
+        "start" : {
+          "column" : 47,
+          "line" : 28
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderSummaryTests/testHeadline(): XCTAssertEqual failed: (\"Order T-1 was cancelled\") is not equal to (\"Order T-1: one item\")",
+      "durationSeconds" : 4.319534063339233,
+      "killedBy" : [
+        "OrderSummaryTests/testHeadline()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderSummary.headline",
+        "end" : {
+          "column" : 27,
+          "line" : 5
+        },
+        "file" : "Bench/Bench/OrderSummary.swift",
+        "id" : 37,
+        "key" : "Bench/Bench/OrderSummary.swift::OrderSummary.headline::equality-flip::958a1937ed01f032",
+        "mutatedExpression" : "order.status != .cancelled",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.status == .cancelled",
+        "point" : {
+          "end" : 97,
+          "start" : 95
+        },
+        "region" : {
+          "end" : 108,
+          "start" : 82
+        },
+        "regionLines" : {
+          "end" : 5,
+          "start" : 5
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderSummary.headline",
+          "lines" : {
+            "end" : 12,
+            "start" : 4
+          }
+        },
+        "start" : {
+          "column" : 25,
+          "line" : 5
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderSummaryTests/testHeadline(): XCTAssertEqual failed: (\"Order T-1: 1 items\") is not equal to (\"Order T-1: one item\")",
+      "durationSeconds" : 4.308463096618652,
+      "killedBy" : [
+        "OrderSummaryTests/testHeadline()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderSummary.headline",
+        "end" : {
+          "column" : 32,
+          "line" : 8
+        },
+        "file" : "Bench/Bench/OrderSummary.swift",
+        "id" : 38,
+        "key" : "Bench/Bench/OrderSummary.swift::OrderSummary.headline::equality-flip::a7b9f4c2b41dd7d1",
+        "mutatedExpression" : "order.lines.count != 1",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.lines.count == 1",
+        "point" : {
+          "end" : 205,
+          "start" : 203
+        },
+        "region" : {
+          "end" : 207,
+          "start" : 185
+        },
+        "regionLines" : {
+          "end" : 8,
+          "start" : 8
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "OrderSummary.headline",
+          "lines" : {
+            "end" : 12,
+            "start" : 4
+          }
+        },
+        "start" : {
+          "column" : 30,
+          "line" : 8
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderSummaryTests/testCouponBadge(): XCTAssertTrue failed",
+      "durationSeconds" : 5.086940050125122,
+      "killedBy" : [
+        "OrderSummaryTests/testCouponBadge()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderSummary.showsCouponBadge",
+        "end" : {
+          "column" : 28,
+          "line" : 15
+        },
+        "file" : "Bench/Bench/OrderSummary.swift",
+        "id" : 39,
+        "key" : "Bench/Bench/OrderSummary.swift::OrderSummary.showsCouponBadge::equality-flip::e8c0431c055e3804",
+        "mutatedExpression" : "order.couponCode == nil",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "order.couponCode != nil",
+        "point" : {
+          "end" : 399,
+          "start" : 397
+        },
+        "region" : {
+          "end" : 403,
+          "start" : 380
+        },
+        "regionLines" : {
+          "end" : 15,
+          "start" : 15
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "OrderSummary.showsCouponBadge",
+          "lines" : {
+            "end" : 16,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 26,
+          "line" : 15
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderSummaryTests/testCouponBadge(): XCTAssertFalse failed",
+      "durationSeconds" : 4.442440986633301,
+      "killedBy" : [
+        "OrderSummaryTests/testCouponBadge()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderSummary.showsCouponBadge",
+        "end" : {
+          "column" : 35,
+          "line" : 15
+        },
+        "file" : "Bench/Bench/OrderSummary.swift",
+        "id" : 40,
+        "key" : "Bench/Bench/OrderSummary.swift::OrderSummary.showsCouponBadge::logical-connector::f420abf12115b73a",
+        "mutatedExpression" : "(order.couponCode != nil) || (order.status != .cancelled)",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "order.couponCode != nil && order.status != .cancelled",
+        "point" : {
+          "end" : 406,
+          "start" : 404
+        },
+        "region" : {
+          "end" : 433,
+          "start" : 380
+        },
+        "regionLines" : {
+          "end" : 15,
+          "start" : 15
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "OrderSummary.showsCouponBadge",
+          "lines" : {
+            "end" : 16,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 33,
+          "line" : 15
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "OrderSummaryTests/testCouponBadge(): XCTAssertTrue failed",
+      "durationSeconds" : 4.542621970176697,
+      "killedBy" : [
+        "OrderSummaryTests/testCouponBadge()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "OrderSummary.showsCouponBadge",
+        "end" : {
+          "column" : 51,
+          "line" : 15
+        },
+        "file" : "Bench/Bench/OrderSummary.swift",
+        "id" : 41,
+        "key" : "Bench/Bench/OrderSummary.swift::OrderSummary.showsCouponBadge::equality-flip::baf216cc9a5663b6",
+        "mutatedExpression" : "order.status == .cancelled",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "order.status != .cancelled",
+        "point" : {
+          "end" : 422,
+          "start" : 420
+        },
+        "region" : {
+          "end" : 433,
+          "start" : 407
+        },
+        "regionLines" : {
+          "end" : 15,
+          "start" : 15
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "OrderSummary.showsCouponBadge",
+          "lines" : {
+            "end" : 16,
+            "start" : 14
+          }
+        },
+        "start" : {
+          "column" : 49,
+          "line" : 15
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "ShippingTests/testAbroadOnlyStandard(): XCTAssertEqual failed: (\"[Bench.ShippingOption.standard, Bench.ShippingOption.express, Bench.ShippingOption.pickup]\") is not equal to (\"[Bench.ShippingOption.standard]\")",
+      "durationSeconds" : 4.266499042510986,
+      "killedBy" : [
+        "ShippingTests/testAbroadOnlyStandard()",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.isDomestic(_:)",
+        "end" : {
+          "column" : 25,
+          "line" : 10
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 42,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.isDomestic(_:)::equality-flip::949ae4702266aaaf",
+        "mutatedExpression" : "order.country != \"JP\"",
+        "operator" : "equality-flip",
+        "original" : "==",
+        "originalExpression" : "order.country == \"JP\"",
+        "point" : {
+          "end" : 225,
+          "start" : 223
+        },
+        "region" : {
+          "end" : 230,
+          "start" : 209
+        },
+        "regionLines" : {
+          "end" : 10,
+          "start" : 10
+        },
+        "replacement" : "!=",
+        "scope" : {
+          "id" : "Shipping.isDomestic(_:)",
+          "lines" : {
+            "end" : 11,
+            "start" : 9
+          }
+        },
+        "start" : {
+          "column" : 23,
+          "line" : 10
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "ShippingTests/testAbroadOnlyStandard(): XCTAssertEqual failed: (\"[Bench.ShippingOption.standard, Bench.ShippingOption.express]\") is not equal to (\"[Bench.ShippingOption.standard]\")",
+      "durationSeconds" : 4.283604979515076,
+      "killedBy" : [
+        "ShippingTests/testAbroadOnlyStandard()",
+        "ShippingTests/testCashOnDeliveryHasNoExpress()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 29,
+          "line" : 14
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 43,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::logical-connector::d01d39fe0120f69d",
+        "mutatedExpression" : "isDomestic(order) || (order.payment != .cashOnDelivery)",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "isDomestic(order) && order.payment != .cashOnDelivery",
+        "point" : {
+          "end" : 322,
+          "start" : 320
+        },
+        "region" : {
+          "end" : 355,
+          "start" : 302
+        },
+        "regionLines" : {
+          "end" : 14,
+          "start" : 14
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 15,
+            "start" : 13
+          }
+        },
+        "start" : {
+          "column" : 27,
+          "line" : 14
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "ShippingTests/testCashOnDeliveryHasNoExpress(): XCTAssertFalse failed",
+      "durationSeconds" : 4.215999960899353,
+      "killedBy" : [
+        "ShippingTests/testCashOnDeliveryHasNoExpress()",
+        "ShippingTests/testDomesticCardOrderGetsEveryOption()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsExpress(_:)",
+        "end" : {
+          "column" : 46,
+          "line" : 14
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 44,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsExpress(_:)::equality-flip::bce8ff8416b1e8fa",
+        "mutatedExpression" : "order.payment == .cashOnDelivery",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "order.payment != .cashOnDelivery",
+        "point" : {
+          "end" : 339,
+          "start" : 337
+        },
+        "region" : {
+          "end" : 355,
+          "start" : 323
+        },
+        "regionLines" : {
+          "end" : 14,
+          "start" : 14
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "Shipping.allowsExpress(_:)",
+          "lines" : {
+            "end" : 15,
+            "start" : 13
+          }
+        },
+        "start" : {
+          "column" : 44,
+          "line" : 14
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "ShippingTests/testAbroadOnlyStandard(): XCTAssertEqual failed: (\"[Bench.ShippingOption.standard, Bench.ShippingOption.pickup]\") is not equal to (\"[Bench.ShippingOption.standard]\")",
+      "durationSeconds" : 4.228345036506653,
+      "killedBy" : [
+        "ShippingTests/testAbroadOnlyStandard()",
+        "ShippingTests/testBusinessCustomersCannotPickUp()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.allowsPickup(_:)",
+        "end" : {
+          "column" : 29,
+          "line" : 18
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 45,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.allowsPickup(_:)::logical-connector::ed5b833adae1aadc",
+        "mutatedExpression" : "isDomestic(order) || !order.isBusinessCustomer",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "isDomestic(order) && !order.isBusinessCustomer",
+        "point" : {
+          "end" : 446,
+          "start" : 444
+        },
+        "region" : {
+          "end" : 472,
+          "start" : 426
+        },
+        "regionLines" : {
+          "end" : 18,
+          "start" : 18
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Shipping.allowsPickup(_:)",
+          "lines" : {
+            "end" : 19,
+            "start" : 17
+          }
+        },
+        "start" : {
+          "column" : 27,
+          "line" : 18
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "ShippingTests/testCustomsForm(): XCTAssertTrue failed",
+      "durationSeconds" : 4.607835054397583,
+      "killedBy" : [
+        "ShippingTests/testCustomsForm()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.needsCustomsForm(_:)",
+        "end" : {
+          "column" : 25,
+          "line" : 33
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 46,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.needsCustomsForm(_:)::equality-flip::d25767d303fb4c62",
+        "mutatedExpression" : "order.country == \"JP\"",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "order.country != \"JP\"",
+        "point" : {
+          "end" : 869,
+          "start" : 867
+        },
+        "region" : {
+          "end" : 874,
+          "start" : 853
+        },
+        "regionLines" : {
+          "end" : 33,
+          "start" : 33
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "Shipping.needsCustomsForm(_:)",
+          "lines" : {
+            "end" : 34,
+            "start" : 32
+          }
+        },
+        "start" : {
+          "column" : 23,
+          "line" : 33
+        }
+      },
+      "status" : "Killed"
+    },
+    {
+      "attempts" : 1,
+      "durationSeconds" : 4.152522921562195,
+      "killedBy" : [
+
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.needsCustomsForm(_:)",
+        "end" : {
+          "column" : 33,
+          "line" : 33
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 47,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.needsCustomsForm(_:)::logical-connector::14ee55ecaa993f06",
+        "mutatedExpression" : "(order.country != \"JP\") || (order.country != \"\")",
+        "operator" : "logical-connector",
+        "original" : "&&",
+        "originalExpression" : "order.country != \"JP\" && order.country != \"\"",
+        "point" : {
+          "end" : 877,
+          "start" : 875
+        },
+        "region" : {
+          "end" : 897,
+          "start" : 853
+        },
+        "regionLines" : {
+          "end" : 33,
+          "start" : 33
+        },
+        "replacement" : "||",
+        "scope" : {
+          "id" : "Shipping.needsCustomsForm(_:)",
+          "lines" : {
+            "end" : 34,
+            "start" : 32
+          }
+        },
+        "start" : {
+          "column" : 31,
+          "line" : 33
+        }
+      },
+      "status" : "Survived"
+    },
+    {
+      "attempts" : 1,
+      "detail" : "ShippingTests/testCustomsForm(): XCTAssertTrue failed",
+      "durationSeconds" : 4.2570730447769165,
+      "killedBy" : [
+        "ShippingTests/testCustomsForm()"
+      ],
+      "mutant" : {
+        "enclosingDecl" : "Shipping.needsCustomsForm(_:)",
+        "end" : {
+          "column" : 50,
+          "line" : 33
+        },
+        "file" : "Bench/Bench/Shipping.swift",
+        "id" : 48,
+        "key" : "Bench/Bench/Shipping.swift::Shipping.needsCustomsForm(_:)::equality-flip::da119289d4121f8c",
+        "mutatedExpression" : "order.country == \"\"",
+        "operator" : "equality-flip",
+        "original" : "!=",
+        "originalExpression" : "order.country != \"\"",
+        "point" : {
+          "end" : 894,
+          "start" : 892
+        },
+        "region" : {
+          "end" : 897,
+          "start" : 878
+        },
+        "regionLines" : {
+          "end" : 33,
+          "start" : 33
+        },
+        "replacement" : "==",
+        "scope" : {
+          "id" : "Shipping.needsCustomsForm(_:)",
+          "lines" : {
+            "end" : 34,
+            "start" : 32
+          }
+        },
+        "start" : {
+          "column" : 48,
+          "line" : 33
+        }
+      },
+      "status" : "Killed"
+    }
+  ],
+  "resumedCount" : 0,
+  "root" : "/Users/runner/work/_temp/bench/runs/matched-xcmutate-3/repo",
+  "scope" : "all",
+  "score" : 0.9387755102040817,
+  "skippedFiles" : {
+
+  },
+  "startedAt" : "2026-12-11T22:40:45Z",
+  "testSelection" : {
+    "fallback" : false,
+    "matches" : [
+
+    ],
+    "mode" : "manual",
+    "onlyTesting" : [
+      "BenchTests"
+    ]
+  },
+  "tool" : {
+    "name" : "xcmutate",
+    "version" : "0.18.0"
+  },
+  "unevaluatedCount" : 0,
+  "version" : 2,
+  "warnings" : [
+
+  ]
+}

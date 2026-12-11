@@ -1,0 +1,42 @@
+xcmutate: 7 mutants in 1 file (0 ignored)
+xcmutate: work copy: 15 files at /Users/runner/work/_temp/bench/runs/smoke-xcmutate-shared-1/work/src
+xcmutate: build-for-testing...
+xcmutate: baseline (all mutants off, recording reached switches)...
+xcmutate: baseline passed: 3 tests in 16.7s, 7 of 7 switches reached, timeout 80s
+xcmutate: timeouts: 78 s until the first test starts (baseline: 16.1 s); 32 s for the tests together; a host crash stops the run
+xcmutate: [1/7] #2 return-value App/App/Cart.swift:8 Killed (0.0s, shared process 1, roughly 1m27s left)
+xcmutate: [2/7] #5 ternary-swap App/App/Cart.swift:15 Killed (0.0s, shared process 1, roughly 1m19s left)
+xcmutate: [3/7] #4 boundary App/App/Cart.swift:15 Survived (1.7s, new process, roughly 1m07s left)
+xcmutate: [4/7] #0 condition-constant App/App/Cart.swift:7 Killed (2.0s, alone: its switch was not evaluated equally often in two runs of the tests without mutants (code that runs once per process, or tests that vary), roughly 50s left)
+xcmutate: [5/7] #1 boundary App/App/Cart.swift:7 Survived (1.6s, alone: its switch was not evaluated equally often in two runs of the tests without mutants (code that runs once per process, or tests that vary), roughly 33s left)
+xcmutate: [6/7] #3 return-value App/App/Cart.swift:10 Killed (1.7s, alone: its switch was not evaluated equally often in two runs of the tests without mutants (code that runs once per process, or tests that vary), about 3s left)
+xcmutate: [7/7] #6 ternary-swap App/App/Cart.swift:19 Survived (13.2s, alone: its switch was not evaluated equally often in two runs of the tests without mutants (code that runs once per process, or tests that vary), about 0s left)
+xcmutate: shared processes: 1 (2s in total, 1 started without xcodebuild, 0 without the two runs at the start), 2 mutants killed there, 0 timed out there, 1 passed there (1 confirmed in a new process started by the tool), 4 runs under xcodebuild
+xcmutate: final baseline (all mutants off)...
+xcmutate: confirmation of detections (--confirm-kills auto): 3 runs without mutants between mutants (5s), 0 mutants run a second time (0 passed then), 0 detections seen in parallel run again alone
+xcmutate: time of the mutant phase and the final baseline 39s: mutants run alone against all tests 18s (4: 4 evaluated unequally often; 2 stopped at the first failing test); final baseline 9s; runs without mutants between mutants 5s; the rest 6s (mutants in shared processes, starting processes)
+xcmutate: work directory /Users/runner/work/_temp/bench/runs/smoke-xcmutate-shared-1/work: 86.5 MB, kept for the next run (`xcmutate clean --work-dir /Users/runner/work/_temp/bench/runs/smoke-xcmutate-shared-1/work` removes it)
+xcmutate 0.18.0: 7 mutants (scope: files)
+  Killed 4, Survived 3
+  mutation score: 57.1% (detected / (detected + survived + not reached))
+  among reached:  57.1% (detected / (detected + survived))
+  time: total 92s, build 14s (1 build), baseline 16.7s, 4.3s per mutant (7 run)
+  time of the mutant phase and the final baseline 39s: mutants run alone against all tests 18s (4: 4 evaluated unequally often; 2 stopped at the first failing test); final baseline 9s; runs without mutants between mutants 5s; the rest 6s (mutants in shared processes, starting processes)
+  stopped at the first failing test: 2 Killed from runs of all selected tests that did not go on after that test
+  shared processes: 1; 2 mutants killed there, 1 passed there, 4 runs alone, 1 survivors confirmed in a new process started by the tool
+  tests run: AppTests (--only-testing / --skip-testing)
+
+Reached, partly detected:
+  App/App/Cart.swift:5 Cart.total (1 survived, 3 detected)
+  App/App/Cart.swift:14 Cart.shipping (1 survived, 1 detected)
+  Only the mutants of this run count, and only the operators that were on: another mutant could still be detected.
+
+Survived / not reached (among the selected tests only):
+  App/App/Cart.swift:7:16 [Survived] boundary `>=` -> `>`  (Cart.total)
+    key: App/App/Cart.swift::Cart.total::boundary::1fe11089e7b8f87e
+  App/App/Cart.swift:15:15 [Survived] boundary `>=` -> `>`  (Cart.shipping)
+    key: App/App/Cart.swift::Cart.shipping::boundary::e150ff067b956b76
+  App/App/Cart.swift:19:24 [Survived] ternary-swap `? "Empty" : "\(prices.count) items, \(total)"` -> `? "\(prices.count) items, \(total)" : "Empty"`  (Cart.summary)
+    key: App/App/Cart.swift::Cart.summary::ternary-swap::36fa292767dd0e19
+
+json report: /Users/runner/work/_temp/bench/runs/smoke-xcmutate-shared-1/xcmutate.json
