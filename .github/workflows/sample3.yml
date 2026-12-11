@@ -1,0 +1,30 @@
+# Sample 3: a test that calls a function without checking its result, so the function is pseudo-tested.
+name: Sample 3
+
+on:
+  pull_request:
+    paths:
+      - Shop/Sources/Shop/Price.swift
+      - Shop/Tests/ShopTests/PriceTests.swift
+      - .github/workflows/sample3.yml
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  mutation:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: RyoHirota68/xcmutate@v0.18.0
+        with:
+          package: Shop
+          scheme: Shop
+          destination: platform=macOS
+          pull-request-comment: true
+          artifact-name: mutation-sample3
