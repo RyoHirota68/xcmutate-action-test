@@ -1,0 +1,33 @@
+# Sample 2: a function without tests. No test reaches its code, so its mutants are NotReached.
+name: Sample 2
+
+on:
+  pull_request:
+    paths:
+      - Shop/Sources/Shop/Price.swift
+      - .github/workflows/sample2.yml
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: RyoHirota68/xcmutate@v0.18.0
+        id: xcmutate
+        with:
+          package: Shop
+          scheme: Shop
+          destination: platform=macOS
+
+      - name: Outputs of the action
+        run: |
+          echo "exit-code: ${{ steps.xcmutate.outputs.exit-code }}"
+          echo "score: ${{ steps.xcmutate.outputs.score }}"
+          echo "undetected: ${{ steps.xcmutate.outputs.undetected }}"
