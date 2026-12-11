@@ -27,4 +27,10 @@ enum OrderRules {
     static func hasGiftWrap(_ order: Order) -> Bool {
         order.lines.contains { $0.giftWrapped == true }
     }
+
+    /// Ten items or more, or any order of a business customer, get the bulk price.
+    static func qualifiesForBulkPrice(_ order: Order) -> Bool {
+        let quantity = order.lines.reduce(0) { $0 + $1.quantity }
+        return quantity >= 10 || order.isBusinessCustomer
+    }
 }

@@ -10,8 +10,10 @@ enum Shipping {
         order.country == "JP"
     }
 
+    /// Express takes at most 20 items.
     static func allowsExpress(_ order: Order) -> Bool {
-        isDomestic(order) && order.payment != .cashOnDelivery
+        let quantity = order.lines.reduce(0) { $0 + $1.quantity }
+        return isDomestic(order) && order.payment != .cashOnDelivery && quantity <= 20
     }
 
     static func allowsPickup(_ order: Order) -> Bool {

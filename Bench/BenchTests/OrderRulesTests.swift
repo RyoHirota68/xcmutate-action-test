@@ -43,4 +43,10 @@ final class OrderRulesTests: XCTestCase {
         let wrapped = OrderLine(sku: "CUP", quantity: 1, giftWrapped: true)
         XCTAssertTrue(OrderRules.hasGiftWrap(order(lines: [wrapped])))
     }
+
+    func testBulkPrice() {
+        let crate = OrderLine(sku: "TEA", quantity: 12, giftWrapped: false)
+        XCTAssertTrue(OrderRules.qualifiesForBulkPrice(order(lines: [crate])))
+        XCTAssertFalse(OrderRules.qualifiesForBulkPrice(order()))
+    }
 }
