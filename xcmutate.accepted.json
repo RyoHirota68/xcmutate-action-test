@@ -1,0 +1,12 @@
+{
+  "accepted" : [
+    {
+      "acceptedAt" : "2026-12-11T09:21:08Z",
+      "key" : "Shop/Sources/Shop/Bid.swift::higherBid(_:_:)::boundary::287bc63a852f544e",
+      "location" : "Shop/Sources/Shop/Bid.swift:3:7 >= -> >",
+      "reason" : "equivalent: when a == b both branches return the same value, so >= and > give the same result"
+    }
+  ],
+  "keyVersion" : 2,
+  "version" : 1
+}

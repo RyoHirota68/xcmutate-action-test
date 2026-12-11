@@ -1,0 +1,40 @@
+# Sample 6: an equivalent mutant recorded in xcmutate.accepted.json is Accepted, so the gate passes.
+name: Sample 6 (accepted equivalent mutant)
+
+on:
+  pull_request:
+    paths:
+      - Shop/Sources/Shop/Bid.swift
+      - Shop/Tests/ShopTests/BidTests.swift
+      - xcmutate.accepted.json
+      - .github/workflows/sample6.yml
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # higherBid has two mutants. The tests kill one; the other (>= to >) is equivalent
+      # and listed in xcmutate.accepted.json, so fail-on-survived does not fail.
+      - uses: RyoHirota68/xcmutate@v0.18.0
+        id: xcmutate
+        with:
+          package: Shop
+          scheme: Shop
+          destination: platform=macOS
+          fail-on-survived: true
+          artifact-name: mutation-sample6
+
+      - name: Outputs of the action
+        if: always()
+        run: |
+          echo "exit-code: ${{ steps.xcmutate.outputs.exit-code }}"
+          echo "score: ${{ steps.xcmutate.outputs.score }}"
+          echo "undetected: ${{ steps.xcmutate.outputs.undetected }}"
