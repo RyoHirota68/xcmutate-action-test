@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: RyoHirota68/xcmutate
-          ref: ${{ inputs.xcmutate-ref || '7ec35bd070c50830109cbdf97f45d6f6a381c69c' }}
+          ref: ${{ inputs.xcmutate-ref || '41e8e7f61c1da7a1490fb4fff6471e7714f3eb80' }}
           path: xcmutate
 
       - name: Create and boot an iPhone simulator of the newest iOS runtime
