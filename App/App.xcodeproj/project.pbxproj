@@ -10,6 +10,8 @@
 		4CEB4A43B29AA45010CE100F /* AppMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AC1C1B74877755BD65A722 /* AppMain.swift */; };
 		7454BBD89648FC61C0A028B2 /* CartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C574FBC969D964667FF53CD0 /* CartTests.swift */; };
 		B2E460105F16603885FD3F37 /* Cart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC221573F449158B868D4F3 /* Cart.swift */; };
+		B2E460105F16603885FD3F38 /* CheckoutQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC221573F449158B868D4F4 /* CheckoutQuote.swift */; };
+		7454BBD89648FC61C0A028B3 /* CheckoutQuoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C574FBC969D964667FF53CD1 /* CheckoutQuoteTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -28,6 +30,8 @@
 		C574FBC969D964667FF53CD0 /* CartTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartTests.swift; sourceTree = "<group>"; };
 		C8A9A2F9E029400EE1562218 /* AppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D1AC1C1B74877755BD65A722 /* AppMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMain.swift; sourceTree = "<group>"; };
+		6EC221573F449158B868D4F4 /* CheckoutQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutQuote.swift; sourceTree = "<group>"; };
+		C574FBC969D964667FF53CD1 /* CheckoutQuoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutQuoteTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -35,6 +39,7 @@
 			isa = PBXGroup;
 			children = (
 				C574FBC969D964667FF53CD0 /* CartTests.swift */,
+				C574FBC969D964667FF53CD1 /* CheckoutQuoteTests.swift */,
 			);
 			path = AppTests;
 			sourceTree = "<group>";
@@ -53,6 +58,7 @@
 			children = (
 				D1AC1C1B74877755BD65A722 /* AppMain.swift */,
 				6EC221573F449158B868D4F3 /* Cart.swift */,
+				6EC221573F449158B868D4F4 /* CheckoutQuote.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -142,6 +148,7 @@
 			files = (
 				4CEB4A43B29AA45010CE100F /* AppMain.swift in Sources */,
 				B2E460105F16603885FD3F37 /* Cart.swift in Sources */,
+				B2E460105F16603885FD3F38 /* CheckoutQuote.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -150,6 +157,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7454BBD89648FC61C0A028B2 /* CartTests.swift in Sources */,
+				7454BBD89648FC61C0A028B3 /* CheckoutQuoteTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -205,75 +213,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 6.0;
-			};
-			name = Release;
-		};
-		E8D703594B18D360433E4667 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = dev.example.AppTests;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/App.app/App";
-			};
-			name = Debug;
-		};
-		EB1CC3A930E09FEBECF9195D /* Release */ = {
-			isa = XCBuildConfiguration;
+				CLANG_CXX_LANGUAGE_STA…692 tokens truncated…BuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
