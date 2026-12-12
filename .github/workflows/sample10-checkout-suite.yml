@@ -1,0 +1,77 @@
+name: Sample 10 (checkout with 512 test cases)
+
+on:
+  pull_request:
+    paths:
+      - 'App/App/AppMain.swift'
+      - 'App/App/Cart.swift'
+      - 'App/App/CheckoutQuote.swift'
+      - 'App/AppTests/CheckoutQuoteTests.swift'
+      - 'App/App.xcodeproj/**'
+      - '.github/workflows/sample10-checkout-suite.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Choose an iPhone simulator
+        id: device
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = sorted(
+              (runtime for runtime in devices if ".iOS-" in runtime),
+              key=lambda runtime: tuple(map(int, runtime.split(".iOS-")[1].split("-"))),
+              reverse=True,
+          )
+          print(next(device["udid"] for runtime in ios for device in devices[runtime]
+                     if device["name"].startswith("iPhone")))
+          ')
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - uses: RyoHirota68/xcmutate@v0.18.0
+        with:
+          project: App/App.xcodeproj
+          scheme: App
+          destination: id=${{ steps.device.outputs.udid }}
+          files: App/App/CheckoutQuote.swift
+          since: none
+          select-tests: reach
+          shared-process: auto
+          artifact-name: mutation-checkout-suite
+          time-limit: 30m
+          args: |
+            --only-testing
+            AppTests
+
+      - name: Verify the free-shipping boundary gap
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("mutation-report/mutation.json").read_text())
+          matches = []
+          for result in report["results"]:
+              mutant = result["mutant"]
+              if (
+                  mutant["file"] == "App/App/CheckoutQuote.swift"
+                  and mutant["operator"] == "boundary"
+                  and mutant["original"] == ">="
+                  and mutant["replacement"] == ">"
+              ):
+                  matches.append(result["status"])
+          if matches != ["Survived"]:
+              raise SystemExit(f"Expected the $50 boundary mutant to survive, got {matches}")
+          print("The $50 shipping boundary survived the checkout test suite.")
+          PY

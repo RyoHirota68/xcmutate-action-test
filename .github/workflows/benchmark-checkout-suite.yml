@@ -1,0 +1,116 @@
+name: Benchmark the 512-case checkout against Muter
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/benchmark-checkout-suite.yml'
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: Full rounds on the same runner
+        type: choice
+        options: ['1', '3']
+        default: '3'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: macos-26
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: RyoHirota68/xcmutate
+          ref: 166698e4a6dcce7d666fcbc4dcf88b9310d302e1
+          path: xcmutate
+
+      - name: Boot an iPhone simulator
+        id: device
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = sorted(
+              (runtime for runtime in devices if ".iOS-" in runtime),
+              key=lambda runtime: tuple(map(int, runtime.split(".iOS-")[1].split("-"))),
+              reverse=True,
+          )
+          print(next(device["udid"] for runtime in ios for device in devices[runtime]
+                     if device["name"].startswith("iPhone")))
+          ')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: Compare Muter and xcmutate on the checkout
+        env:
+          SIMULATOR_UDID: ${{ steps.device.outputs.udid }}
+          ROUNDS: ${{ inputs.rounds || '1' }}
+          WORKLOAD_SHA: a0fa5c268346a3d1b13694ccbe8398caba555e8d
+          BENCH_RUNNER: GitHub-hosted ${{ runner.os }} ${{ runner.arch }}
+        run: |
+          # Reuse the published harness's same-project, default-operator workload
+          # with the checkout code and tests from sample PR #13.
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          script = Path("xcmutate/scripts/benchmark-muter.sh")
+          text = script.read_text()
+          for old, new, count in (
+              ("SMOKE_SHA=6e04adb734c744ed273ebc987d3ba9e508462453",
+               "SMOKE_SHA=" + os.environ["WORKLOAD_SHA"], 1),
+              ("App/Cart.swift", "App/CheckoutQuote.swift", 2),
+          ):
+              if text.count(old) != count:
+                  raise SystemExit(f"Unexpected upstream harness text: {old}")
+              text = text.replace(old, new)
+          script.write_text(text)
+          PY
+          xcmutate/scripts/benchmark-muter.sh "$SIMULATOR_UDID" "$RUNNER_TEMP/checkout-benchmark" \
+            --parts smoke --rounds "$ROUNDS"
+
+      - name: Publish timing summary
+        if: always()
+        run: |
+          report="$RUNNER_TEMP/checkout-benchmark/summary.md"
+          if [[ -f "$report" ]]; then
+            {
+              echo "## 512-case checkout workload"
+              echo
+              echo "Defaults and explicit shared-process mode use the full App scheme's unit-test selection. The tools can generate different mutants from the same file."
+              echo
+              cat "$report"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: checkout-benchmark-reports
+          path: |
+            ${{ runner.temp }}/checkout-benchmark/environment.txt
+            ${{ runner.temp }}/checkout-benchmark/summary.*
+            ${{ runner.temp }}/checkout-benchmark/runs
+          retention-days: 90
+
+      - name: Check that all configurations produced a report
+        env:
+          ROUNDS: ${{ inputs.rounds || '1' }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          runs = Path(os.environ["RUNNER_TEMP"]) / "checkout-benchmark" / "runs"
+          for round_number in range(1, int(os.environ["ROUNDS"]) + 1):
+              for config in ("muter", "xcmutate", "xcmutate-shared"):
+                  run = runs / f"smoke-{config}-{round_number}"
+                  report = run / ("muter.json" if config == "muter" else "xcmutate.json")
+                  status = json.loads((run / "run.json").read_text())["exitStatus"]
+                  if status or not report.is_file():
+                      raise SystemExit(f"{run.name}: exit status {status}, report present: {report.is_file()}")
+          PY
