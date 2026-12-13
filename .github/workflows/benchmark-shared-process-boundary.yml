@@ -1,0 +1,87 @@
+name: Evaluate shared-process auto near the break-even point
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/benchmark-shared-process-boundary.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [one-killed, one-survived, two-slow]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install the pinned executable
+        run: |
+          version=0.18.0
+          archive="xcmutate-$version-macos-universal.tar.gz"
+          url="https://github.com/RyoHirota68/xcmutate/releases/download/v$version/$archive"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$url"
+          curl -fsSLO "$url.sha256"
+          shasum -a 256 -c "$archive.sha256"
+          mkdir xcmutate-release
+          tar -xzf "$archive" -C xcmutate-release
+          tool=$(find "$RUNNER_TEMP/xcmutate-release" -type f -name xcmutate -print -quit)
+          test -x "$tool"
+          echo "XCMUTATE_BIN=$tool" >> "$GITHUB_ENV"
+          "$tool" --version
+
+      - name: Boot an iPhone simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = sorted((r for r in devices if ".iOS-" in r),
+                       key=lambda r: tuple(map(int, r.split(".iOS-")[1].split("-"))), reverse=True)
+          print(next(d["udid"] for r in ios for d in devices[r] if d["name"].startswith("iPhone")))
+          ')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "BENCH_SIMULATOR=$udid" >> "$GITHUB_ENV"
+
+      - name: Measure default, shared and auto
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          output="$RUNNER_TEMP/auto-study"
+          # Prime Xcode and the simulator once. The measured runs each build into a new work directory.
+          xcodebuild -project App/App.xcodeproj -scheme App \
+            -destination "id=$BENCH_SIMULATOR" -derivedDataPath "$RUNNER_TEMP/warmup" \
+            -parallel-testing-enabled NO -only-testing:AppTests test \
+            > "$RUNNER_TEMP/auto-study-warmup.log" 2>&1 || {
+              tail -40 "$RUNNER_TEMP/auto-study-warmup.log"
+              exit 1
+            }
+          python3 - "$SCENARIO" "$XCMUTATE_BIN" . "$BENCH_SIMULATOR" "$output" <<'PY'
+          import runpy
+
+          benchmark = runpy.run_path("scripts/benchmark-shared-process.py")
+          benchmark["CASES"].update({
+              "one-killed": (1, 0, 0),
+              "one-survived": (1, 1, 0),
+              "two-slow": (2, 0, 30),
+          })
+          benchmark["main"]()
+          PY
+          cat "$output/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shared-process-boundary-${{ matrix.scenario }}
+          path: |
+            ${{ runner.temp }}/auto-study-warmup.log
+            ${{ runner.temp }}/auto-study/summary.md
+            ${{ runner.temp }}/auto-study/timings.json
+            ${{ runner.temp }}/auto-study/round-*/*.json
+            ${{ runner.temp }}/auto-study/round-*/*.log
