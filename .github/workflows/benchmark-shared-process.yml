@@ -1,0 +1,81 @@
+name: Evaluate xcmutate shared-process auto
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/benchmark-shared-process.yml'
+      - 'scripts/benchmark-shared-process.py'
+      - 'scripts/auto-study.xcmutate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: macos-26
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [few, mixed, survivors, slow-few, multi-unit]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/checkout@v5
+        if: matrix.scenario == 'multi-unit'
+        with:
+          repository: RyoHirota68/xcmutate
+          ref: v0.18.0
+          path: xcmutate-sources
+
+      - name: Install the pinned executable
+        run: |
+          version=0.18.0
+          archive="xcmutate-$version-macos-universal.tar.gz"
+          url="https://github.com/RyoHirota68/xcmutate/releases/download/v$version/$archive"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$url"
+          curl -fsSLO "$url.sha256"
+          shasum -a 256 -c "$archive.sha256"
+          mkdir xcmutate-release
+          tar -xzf "$archive" -C xcmutate-release
+          tool=$(find "$RUNNER_TEMP/xcmutate-release" -type f -name xcmutate -print -quit)
+          test -x "$tool"
+          echo "XCMUTATE_BIN=$tool" >> "$GITHUB_ENV"
+          "$tool" --version
+
+      - name: Install XcodeGen
+        if: matrix.scenario == 'multi-unit'
+        run: brew install xcodegen
+
+      - name: Boot an iPhone simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = sorted((r for r in devices if ".iOS-" in r),
+                       key=lambda r: tuple(map(int, r.split(".iOS-")[1].split("-"))), reverse=True)
+          print(next(d["udid"] for r in ios for d in devices[r] if d["name"].startswith("iPhone")))
+          ')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "BENCH_SIMULATOR=$udid" >> "$GITHUB_ENV"
+
+      - name: Measure default, shared and auto
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          output="$RUNNER_TEMP/auto-study"
+          python3 scripts/benchmark-shared-process.py "$SCENARIO" "$XCMUTATE_BIN" xcmutate-sources "$BENCH_SIMULATOR" "$output"
+          cat "$output/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shared-process-${{ matrix.scenario }}
+          path: |
+            ${{ runner.temp }}/auto-study/summary.md
+            ${{ runner.temp }}/auto-study/timings.json
+            ${{ runner.temp }}/auto-study/round-*/*.json
+            ${{ runner.temp }}/auto-study/round-*/*.log
