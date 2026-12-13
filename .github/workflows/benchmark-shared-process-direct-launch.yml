@@ -1,0 +1,118 @@
+name: Isolate the effect of direct test-host launch
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/benchmark-shared-process-direct-launch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [one-killed, one-survived, two-slow]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install the pinned executable
+        run: |
+          version=0.18.0
+          archive="xcmutate-$version-macos-universal.tar.gz"
+          url="https://github.com/RyoHirota68/xcmutate/releases/download/v$version/$archive"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$url"
+          curl -fsSLO "$url.sha256"
+          shasum -a 256 -c "$archive.sha256"
+          mkdir xcmutate-release
+          tar -xzf "$archive" -C xcmutate-release
+          tool=$(find "$RUNNER_TEMP/xcmutate-release" -type f -name xcmutate -print -quit)
+          test -x "$tool"
+          echo "XCMUTATE_BIN=$tool" >> "$GITHUB_ENV"
+          "$tool" --version
+
+      - name: Boot an iPhone simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = sorted((r for r in devices if ".iOS-" in r),
+                       key=lambda r: tuple(map(int, r.split(".iOS-")[1].split("-"))), reverse=True)
+          print(next(d["udid"] for r in ios for d in devices[r] if d["name"].startswith("iPhone")))
+          ')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "BENCH_SIMULATOR=$udid" >> "$GITHUB_ENV"
+
+      - name: Measure separate processes and both shared launch paths
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          output="$RUNNER_TEMP/auto-study"
+          # Prime Xcode and the simulator once. The measured runs each build into a new work directory.
+          xcodebuild -project App/App.xcodeproj -scheme App \
+            -destination "id=$BENCH_SIMULATOR" -derivedDataPath "$RUNNER_TEMP/warmup" \
+            -parallel-testing-enabled NO -only-testing:AppTests test \
+            > "$RUNNER_TEMP/auto-study-warmup.log" 2>&1 || {
+              tail -40 "$RUNNER_TEMP/auto-study-warmup.log"
+              exit 1
+            }
+          python3 - "$SCENARIO" "$XCMUTATE_BIN" . "$BENCH_SIMULATOR" "$output" <<'PY'
+          import runpy
+
+          benchmark = runpy.run_path("scripts/benchmark-shared-process.py")
+          benchmark["CASES"].update({
+              "one-killed": (1, 0, 0),
+              "one-survived": (1, 1, 0),
+              "two-slow": (2, 0, 30),
+          })
+          modes = benchmark["MODES"]
+          modes.pop("auto")
+          modes["shared-xcodebuild"] = ["--shared-process", "--no-direct-launch"]
+
+          original_invoke = benchmark["invoke"]
+          def invoke_with_progress(command, cwd, log):
+              return original_invoke(
+                  [*command[:-1], "--progress-file", str(log.with_suffix(".jsonl")), command[-1]], cwd, log
+              )
+
+          benchmark["main"].__globals__["invoke"] = invoke_with_progress
+          benchmark["main"]()
+          PY
+          cat "$output/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          python3 - "$output" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import sys
+          from pathlib import Path
+
+          rows = json.loads((Path(sys.argv[1]) / "timings.json").read_text())
+          print()
+          print("| Round | Mode | Direct shared launches | Direct survivor confirmations |")
+          print("|---:|---|---:|---:|")
+          for row in rows:
+              shared = row["durations"].get("sharedProcess") or {}
+              direct = shared.get("directProcesses", 0)
+              confirmations = shared.get("confirmedDirectly", 0)
+              print(f"| {row['round']} | {row['mode']} | {direct} | {confirmations} |")
+              if row["mode"] == "shared" and not direct:
+                  raise SystemExit("The direct-launch arm fell back to xcodebuild.")
+              if row["mode"] == "shared-xcodebuild" and (not shared.get("processes") or direct or confirmations):
+                  raise SystemExit("The xcodebuild arm did not use the requested launch path.")
+          PY
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shared-process-direct-launch-${{ matrix.scenario }}
+          path: |
+            ${{ runner.temp }}/auto-study-warmup.log
+            ${{ runner.temp }}/auto-study/summary.md
+            ${{ runner.temp }}/auto-study/timings.json
+            ${{ runner.temp }}/auto-study/round-*/*.json
+            ${{ runner.temp }}/auto-study/round-*/*.log
+            ${{ runner.temp }}/auto-study/round-*/*.jsonl
