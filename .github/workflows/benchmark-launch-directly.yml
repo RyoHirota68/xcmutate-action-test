@@ -1,0 +1,111 @@
+name: Time --launch-directly against the default mode and shared processes
+
+on:
+  push:
+    branches: [benchmark-launch-directly]
+    paths:
+      - '.github/workflows/benchmark-launch-directly.yml'
+      - 'scripts/benchmark-launch-directly.py'
+  workflow_dispatch:
+    inputs:
+      xcmutate-ref:
+        description: The commit of xcmutate to build
+        required: false
+      rounds:
+        description: Rounds per scenario
+        required: false
+        default: "3"
+
+permissions:
+  contents: read
+
+env:
+  # The xcmutate commit with --launch-directly that is measured
+  XCMUTATE_REF: ${{ inputs.xcmutate-ref || '9532d21635e06b0de088598e9b88777a2bdef9ab' }}
+  ROUNDS: ${{ inputs.rounds || '3' }}
+
+jobs:
+  benchmark:
+    runs-on: macos-26
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [one-killed, one-survived, two-slow, bench]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v5
+        with:
+          repository: RyoHirota68/xcmutate
+          ref: ${{ env.XCMUTATE_REF }}
+          path: xcmutate-src
+
+      - name: Build xcmutate (not part of the times)
+        run: |
+          start=$(date +%s)
+          (cd xcmutate-src && swift build -c release --product xcmutate) > "$RUNNER_TEMP/xcmutate-build.log" 2>&1 || {
+            tail -40 "$RUNNER_TEMP/xcmutate-build.log"; exit 1; }
+          echo "XCMUTATE_BIN=$PWD/xcmutate-src/.build/release/xcmutate" >> "$GITHUB_ENV"
+          echo "xcmutate build: $(( $(date +%s) - start )) s" >> "$RUNNER_TEMP/setup-times.txt"
+          xcmutate-src/.build/release/xcmutate --version
+
+      - name: Create and boot an iPhone simulator (not part of the times)
+        run: |
+          start=$(date +%s)
+          read -r runtime device < <(xcrun simctl list runtimes -j | python3 -c '
+          import json, sys
+          runtimes = [r for r in json.load(sys.stdin)["runtimes"] if r["platform"] == "iOS" and r["isAvailable"]]
+          newest = max(runtimes, key=lambda r: tuple(int(x) for x in r["version"].split(".")))
+          names = [t["name"] for t in newest["supportedDeviceTypes"] if t["productFamily"] == "iPhone"]
+          name = next((n for n in ("iPhone 17", "iPhone 16") if n in names), names[0])
+          print(newest["identifier"], next(t["identifier"] for t in newest["supportedDeviceTypes"] if t["name"] == name))
+          ')
+          udid=$(xcrun simctl create benchmark "$device" "$runtime")
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b > /dev/null
+          echo "BENCH_SIMULATOR=$udid" >> "$GITHUB_ENV"
+          echo "simulator: $device, $runtime: $(( $(date +%s) - start )) s" >> "$RUNNER_TEMP/setup-times.txt"
+
+      - name: Warm up Xcode and the simulator (not part of the times)
+        run: |
+          start=$(date +%s)
+          xcodebuild -project App/App.xcodeproj -scheme App -destination "id=$BENCH_SIMULATOR" \
+            -derivedDataPath "$RUNNER_TEMP/warmup" -parallel-testing-enabled NO -only-testing:AppTests test \
+            > "$RUNNER_TEMP/warmup.log" 2>&1 || { tail -40 "$RUNNER_TEMP/warmup.log"; exit 1; }
+          echo "warm-up: $(( $(date +%s) - start )) s" >> "$RUNNER_TEMP/setup-times.txt"
+
+      - name: Run the benchmark
+        run: |
+          out="$RUNNER_TEMP/launch-directly"
+          git archive abcad5c796f3b351a7204d8e36c40f6fac963316 Bench | tar -x -C "$RUNNER_TEMP"
+          {
+            echo "date: $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+            echo "xcmutate: $("$XCMUTATE_BIN" --version) (commit $XCMUTATE_REF)"
+            echo "xcode: $(xcodebuild -version | tr '\n' ' ')"
+            echo "macos: $(sw_vers -productVersion) ($(sw_vers -buildVersion)), $(uname -m)"
+            echo "cpu: $(sysctl -n machdep.cpu.brand_string), $(sysctl -n hw.ncpu) cores, $(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
+            echo "runner: image $ImageOS $ImageVersion"
+            sed 's/^/setup, not in the times: /' "$RUNNER_TEMP/setup-times.txt"
+          } > "$RUNNER_TEMP/environment.txt"
+          cat "$RUNNER_TEMP/environment.txt"
+          python3 scripts/benchmark-launch-directly.py "${{ matrix.scenario }}" "$XCMUTATE_BIN" "$BENCH_SIMULATOR" "$out" \
+            --rounds "$ROUNDS" --bench "$RUNNER_TEMP/Bench"
+          cp "$RUNNER_TEMP/environment.txt" "$out/"
+          { cat "$out/environment.txt" | sed 's/^/    /'; echo; cat "$out/summary.md"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-directly-${{ matrix.scenario }}
+          retention-days: 90
+          path: |
+            ${{ runner.temp }}/environment.txt
+            ${{ runner.temp }}/launch-directly/summary.md
+            ${{ runner.temp }}/launch-directly/timings.json
+            ${{ runner.temp }}/launch-directly/round-*/*.json
+            ${{ runner.temp }}/launch-directly/round-*/*.jsonl
+            ${{ runner.temp }}/launch-directly/round-*/*.log
+            ${{ runner.temp }}/launch-directly/round-*/command.txt
