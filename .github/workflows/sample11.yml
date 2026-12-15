@@ -1,0 +1,31 @@
+# Sample 11: a pull request that changes only tests. The action runs the production files with the tests before
+# and after the pull request and says which mutants the new test detects (test-only-pull-requests: compare).
+# The pull request is opened against the branch sample11-base, which holds this workflow, so that it changes
+# nothing but the test file.
+name: "Sample 11: tests only, before and after"
+
+on:
+  pull_request:
+    paths:
+      - Shop/Tests/ShopTests/PriceTests.swift
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  mutation:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: RyoHirota68/xcmutate@codex/issue-57
+        with:
+          package: Shop
+          scheme: Shop
+          destination: platform=macOS
+          test-only-pull-requests: compare
+          pull-request-comment: true
+          artifact-name: mutation-sample11
