@@ -1,0 +1,76 @@
+name: Transit, a unit that sends a mutant back
+on:
+  push:
+    branches: [bench/issue-80]
+    paths: [.github/workflows/transit-issue-80.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transit:
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [v0.20.0, branch]
+    env:
+      TOOL: xcmutate
+      CASE: ios-app
+      BUILD: ${{ matrix.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: g-cqd/litmus
+          ref: a1c06941cbf8302f83bf788aaf3ddc828f1ee947
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.build == 'branch'
+        with:
+          repository: RyoHirota68/xcmutate
+          ref: 4ec16152f29ca1cb57eb94bbb60cfae20136f2c9
+          path: xcmutate-src
+          persist-credentials: false
+      - name: Prepare tool and simulator
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          mkdir -p output
+          sed -i '' "s|releases/latest|releases/tags/v0.20.0|g" bench/install-tools.sh
+          GITHUB_TOKEN="${{ github.token }}" bash bench/install-tools.sh "$RUNNER_TEMP/tools" "$TOOL" > "$RUNNER_TEMP/exports"
+          if [[ "$BUILD" == branch ]]; then
+            (cd xcmutate-src && swift build -c release --product xcmutate)
+            mkdir -p "$RUNNER_TEMP/branch"
+            cp xcmutate-src/.build/release/xcmutate "$RUNNER_TEMP/branch/xcmutate"
+            echo "export XCMUTATE_BIN='$RUNNER_TEMP/branch/xcmutate'" >> "$RUNNER_TEMP/exports"
+            rm -rf xcmutate-src
+          fi
+          source "$RUNNER_TEMP/exports"
+          "$XCMUTATE_BIN" --version
+          dest=$(cd bench && python3 -c 'import run; print(run.simulator(None))')
+          xcrun simctl bootstatus "${dest#id=}" -b
+          echo "DEST=$dest" >> "$GITHUB_ENV"
+      - name: Run the whole app with reach and shared processes to the end
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/exports"
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("bench/run.py")
+          code = path.read_text()
+          marker = '"--json-output",'
+          assert code.count(marker) == 3
+          path.write_text(code.replace(marker, '"--select-tests", "reach", "--shared-process", "--progress-file", str(ctx.out / "progress.json"), ' + marker))
+          PY
+          git diff -- bench/run.py
+          python3 bench/run.py --tools "$TOOL" --scenarios "$CASE" --hard-timeout 6000 --idle-timeout 900 --output output ${DEST:+--simulator "$DEST"}
+      - if: always()
+        run: |
+          cat output/results.md | tee -a "$GITHUB_STEP_SUMMARY" || true
+          tail -40 output/*/*/01-run.log || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: transit-${{ matrix.build }}
+          path: output
+          retention-days: 7
