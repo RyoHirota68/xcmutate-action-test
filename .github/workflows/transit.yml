@@ -13,11 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tool: [xcmutate, litmus]
-        scenario: [package, diff, ios-app]
-        exclude:
-          - tool: litmus
-            scenario: diff
+        tool: [xcmutate]
+        scenario: [diff, ios-app]
     env:
       TOOL: ${{ matrix.tool }}
       CASE: ${{ matrix.scenario }}
@@ -40,17 +37,19 @@ jobs:
             xcrun simctl bootstatus "${dest#id=}" -b
             echo "DEST=$dest" >> "$GITHUB_ENV"
           fi
-      - name: Run upstream benchmark with reach and shared process for xcmutate
+      - name: Compare reach alone on diff and two simulators on the full scheme
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/exports"
           python3 - <<'PY'
+          import os
           from pathlib import Path
           path = Path("bench/run.py")
           code = path.read_text()
           marker = '"--json-output",'
           assert code.count(marker) == 3
-          path.write_text(code.replace(marker, '"--select-tests", "reach", "--shared-process", "--progress-file", str(ctx.out / "progress.json"), ' + marker))
+          extra = '"--shared-process", "--workers", "2", "--time-limit", "36m", ' if os.environ['CASE'] == 'ios-app' else ''
+          path.write_text(code.replace(marker, extra + '"--select-tests", "reach", "--progress-file", str(ctx.out / "progress.json"), ' + marker))
           PY
           git diff -- bench/run.py
           python3 bench/run.py --tools "$TOOL" --scenarios "$CASE" --hard-timeout 2400 --idle-timeout 600 --output output ${DEST:+--simulator "$DEST"}
@@ -58,7 +57,7 @@ jobs:
         run: |
           cat output/versions.tsv || true
           cat output/results.md | tee -a "$GITHUB_STEP_SUMMARY"
-          tail -40 output/*/*/01-run.log || true
+          tail -75 output/*/*/01-run.log || true
           grep -E 'phaseEnd|heartbeat' output/*/*/progress.json | tail -20 || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
