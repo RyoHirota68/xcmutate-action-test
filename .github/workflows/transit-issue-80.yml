@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        build: [v0.20.0, branch]
+        build: [branch]
     env:
       TOOL: xcmutate
       CASE: ios-app
@@ -28,7 +28,7 @@ jobs:
         if: matrix.build == 'branch'
         with:
           repository: RyoHirota68/xcmutate
-          ref: 4ec16152f29ca1cb57eb94bbb60cfae20136f2c9
+          ref: f2db8a599085b541ab9967b2d00521dd6e0955fc
           path: xcmutate-src
           persist-credentials: false
       - name: Prepare tool and simulator
