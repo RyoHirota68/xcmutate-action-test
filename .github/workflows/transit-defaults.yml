@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [v0.14.0, v0.20.0]
+        version: [v0.20.0]
         scenario: [ios-app]
     env:
       TOOL: xcmutate
@@ -31,7 +31,7 @@ jobs:
           xcodebuild -version
           mkdir -p output
           sed -i '' "s|releases/latest|releases/tags/$VERSION|g" bench/install-tools.sh
-          bash bench/install-tools.sh "$RUNNER_TEMP/tools" "$TOOL" > "$RUNNER_TEMP/exports"
+          GITHUB_TOKEN="${{ github.token }}" bash bench/install-tools.sh "$RUNNER_TEMP/tools" "$TOOL" > "$RUNNER_TEMP/exports"
           cp "$RUNNER_TEMP/tools/versions.tsv" output/
           cat output/versions.tsv
           if [[ "$CASE" != package ]]; then
