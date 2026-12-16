@@ -1,0 +1,71 @@
+name: Transit empty view diagnostic
+on:
+  push:
+    branches: [bench/transit-20261216]
+    paths: [.github/workflows/transit-view-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transit:
+    runs-on: macos-26
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [xcmutate]
+        scenario: [diff]
+    env:
+      TOOL: ${{ matrix.tool }}
+      CASE: ${{ matrix.scenario }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: g-cqd/litmus
+          ref: a1c06941cbf8302f83bf788aaf3ddc828f1ee947
+          persist-credentials: false
+      - name: Prepare tool and simulator
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          mkdir -p output
+          sed -i '' "s|releases/latest|releases/tags/v0.20.0|g" bench/install-tools.sh
+          GITHUB_TOKEN="${{ github.token }}" bash bench/install-tools.sh "$RUNNER_TEMP/tools" "$TOOL" > "$RUNNER_TEMP/exports"
+          cp "$RUNNER_TEMP/tools/versions.tsv" output/
+          cat output/versions.tsv
+          if [[ "$CASE" != package ]]; then
+            dest=$(cd bench && python3 -c 'import run; print(run.simulator(None))')
+            xcrun simctl bootstatus "${dest#id=}" -b
+            echo "DEST=$dest" >> "$GITHUB_ENV"
+          fi
+      - name: Run upstream benchmark with reach and shared process for xcmutate
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/exports"
+          python3 - <<'PY'
+          from pathlib import Path
+          app = Path("bench/Transit/App/TransitApp.swift")
+          original = app.read_text()
+          start = "WindowGroup { TripView(model: TripModel()) }"
+          assert original.count(start) == 1
+          app.write_text(original.replace(start, "WindowGroup { EmptyView() }"))
+          path = Path("bench/run.py")
+          code = path.read_text()
+          marker = '"--json-output",'
+          assert code.count(marker) == 3
+          path.write_text(code.replace(marker, '"--select-tests", "reach", "--shared-process", "--progress-file", str(ctx.out / "progress.json"), ' + marker))
+          PY
+          git diff -- bench/run.py bench/Transit/App/TransitApp.swift
+          python3 bench/run.py --tools "$TOOL" --scenarios "$CASE" --hard-timeout 1200 --idle-timeout 600 --output output ${DEST:+--simulator "$DEST"}
+      - if: always()
+        run: |
+          cat output/versions.tsv || true
+          cat output/results.md | tee -a "$GITHUB_STEP_SUMMARY"
+          tail -40 output/*/*/01-run.log || true
+          grep -E 'phaseEnd|heartbeat' output/*/*/progress.json | tail -20 || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ${{ matrix.tool }}-${{ matrix.scenario }}
+          path: output
+          retention-days: 7
