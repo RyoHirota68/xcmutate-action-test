@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: RyoHirota68/xcmutate
-          ref: 31af9e5ea4bfd9a192b92eece3927015b8791950
+          ref: 0e39708e4af00aa529ea73994e853f1aea3847c6
           path: xcmutate-src
           persist-credentials: false
       - name: Prepare tool and simulator
