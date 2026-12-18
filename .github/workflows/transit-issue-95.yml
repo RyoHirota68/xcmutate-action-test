@@ -1,0 +1,76 @@
+name: Transit, suites that detected other mutants run first
+on:
+  push:
+    branches: [bench/issue-95]
+    paths: [.github/workflows/transit-issue-95.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transit:
+    runs-on: macos-26
+    timeout-minutes: 180
+    env:
+      TOOL: xcmutate
+      CASE: ios-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: g-cqd/litmus
+          ref: a1c06941cbf8302f83bf788aaf3ddc828f1ee947
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: RyoHirota68/xcmutate
+          ref: 31af9e5ea4bfd9a192b92eece3927015b8791950
+          path: xcmutate-src
+          persist-credentials: false
+      - name: Prepare tool and simulator
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          sed -i '' "s|releases/latest|releases/tags/v0.20.0|g" bench/install-tools.sh
+          GITHUB_TOKEN="${{ github.token }}" bash bench/install-tools.sh "$RUNNER_TEMP/tools" "$TOOL" > "$RUNNER_TEMP/exports"
+          (cd xcmutate-src && swift build -c release --product xcmutate)
+          mkdir -p "$RUNNER_TEMP/branch"
+          cp xcmutate-src/.build/release/xcmutate "$RUNNER_TEMP/branch/xcmutate"
+          echo "export XCMUTATE_BIN='$RUNNER_TEMP/branch/xcmutate'" >> "$RUNNER_TEMP/exports"
+          rm -rf xcmutate-src
+          source "$RUNNER_TEMP/exports"
+          "$XCMUTATE_BIN" --version
+          dest=$(cd bench && python3 -c 'import run; print(run.simulator(None))')
+          xcrun simctl bootstatus "${dest#id=}" -b
+          echo "DEST=$dest" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("bench/run.py")
+          code = path.read_text()
+          marker = '"--json-output",'
+          assert code.count(marker) == 3
+          path.write_text(code.replace(marker, '*os.environ.get("XCM_EXTRA", "").split(), "--select-tests", "reach", "--shared-process", "--progress-file", str(ctx.out / "progress.json"), ' + marker))
+          PY
+          git diff -- bench/run.py
+      # The same build, on the same machine, with and without the suites run first (with them first: any warm-up
+      # of the machine favours the run without them)
+      - name: With the suites that detected other mutants run first (the default)
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/exports"
+          XCM_EXTRA="" python3 bench/run.py --tools "$TOOL" --scenarios "$CASE" --hard-timeout 6000 --idle-timeout 900 --output output-first ${DEST:+--simulator "$DEST"}
+      - name: Without them (--no-killer-suites-first)
+        if: always()
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/exports"
+          XCM_EXTRA="--no-killer-suites-first" python3 bench/run.py --tools "$TOOL" --scenarios "$CASE" --hard-timeout 6000 --idle-timeout 900 --output output-off ${DEST:+--simulator "$DEST"}
+      - if: always()
+        run: |
+          for d in output-first output-off; do echo "## $d"; cat $d/results.md || true; grep -h "time of the mutant phase" $d/*/*/01-run.log || true; done | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: transit-issue-95
+          path: |
+            output-first
+            output-off
+          retention-days: 7
