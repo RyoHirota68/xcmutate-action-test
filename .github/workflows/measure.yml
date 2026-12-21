@@ -8,21 +8,21 @@ jobs:
   linux-swift-test:
     runs-on: ubuntu-latest
     container: swift:6.3
-    timeout-minutes: 100
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v6
         with:
-          repository: RyoHirota68/SwiftFormat
-          ref: experiment/xcmutate-120
+          repository: apple/swift-argument-parser
+          ref: 1.6.1
           persist-credentials: false
-      - run: nproc; swift --version; swift build --build-tests 2>&1 | tail -1
-      - run: ls .build/debug/*.xctest .build/x86_64-unknown-linux-gnu/debug/ | head -30; swift test list 2>&1 | tail -3; swift test list 2>/dev/null | wc -l
-      - run: xcmutate-probe/scripts/measure.sh "$RUNNER_TEMP/out" 4 8 16
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: linux-swift-test
-          path: ${{ runner.temp }}/out
+      - run: nproc; swift --version; swift build --build-tests 2>&1 | tail -1; swift test list --skip-build 2>/dev/null | wc -l
+      - name: Measure
+        run: |
+          t() { local name="$1"; shift; local s; s=$(date +%s); "$@" >"/tmp/$name.log" 2>&1; echo "$name: exit $?, $(( $(date +%s) - s )) s; $(grep -cE "Test Case '.*' (passed|failed|skipped)" "/tmp/$name.log") XCTest end lines; $(grep -oE 'Executed [0-9]+ tests?, with [0-9a-z ]*failures?' "/tmp/$name.log" | tail -1); $(grep -cE '^\[[0-9]+/[0-9]+\] Testing' "/tmp/$name.log") [n/m] lines"; }
+          for i in 1 2; do
+            t one-process swift test --skip-build --disable-swift-testing
+            for w in 4 8 16; do rm -rf /tmp/x; mkdir /tmp/x; t parallel-$w swift test --skip-build --disable-swift-testing --parallel --num-workers $w --xunit-output /tmp/x/t.xml; done
+          done
