@@ -1,0 +1,129 @@
+name: Benchmark 1,000 matched checkout mutants
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/benchmark-1000-mutants.yml'
+      - 'scripts/*scale*.py'
+      - 'scripts/capacity.xcmutate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: macos-26
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: sample
+
+      - uses: actions/checkout@v5
+        with:
+          repository: RyoHirota68/xcmutate
+          ref: 166698e4a6dcce7d666fcbc4dcf88b9310d302e1
+          path: harness
+
+      - name: Generate checkout policy shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          git -C sample switch -c capacity-workload
+          python3 sample/scripts/make-scale-workload.py sample --first "$((SHARD * 125 + 1))" --count 125
+          cp sample/scripts/capacity.xcmutate.yml sample/capacity.xcmutate.yml
+          git -C sample add App capacity.xcmutate.yml
+          git -C sample -c user.name=benchmark -c user.email=benchmark@example.invalid \
+            commit -m "Generate checkout policy shard $SHARD"
+          python3 sample/scripts/prepare-scale-harness.py harness/scripts/benchmark-muter.sh "$(git -C sample rev-parse HEAD)"
+
+      - name: Boot an iPhone simulator
+        id: device
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = sorted(
+              (key for key in devices if ".iOS-" in key),
+              key=lambda key: tuple(map(int, key.split(".iOS-")[1].split("-"))),
+              reverse=True,
+          )
+          print(next(device["udid"] for runtime in runtimes for device in devices[runtime]
+                     if device["name"].startswith("iPhone")))
+          ')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: Measure all three configurations
+        env:
+          SIMULATOR_UDID: ${{ steps.device.outputs.udid }}
+          WORKLOAD_REPO: ${{ github.workspace }}/sample
+          BENCH_RUNNER: GitHub-hosted ${{ runner.os }} ${{ runner.arch }}
+        run: |
+          output="$RUNNER_TEMP/checkout-scale"
+          harness/scripts/benchmark-muter.sh "$SIMULATOR_UDID" "$output" --parts smoke --rounds 1
+          python3 sample/scripts/verify-scale-benchmark.py "$output" 125
+
+      - name: Publish shard summary
+        if: always()
+        run: |
+          report="$RUNNER_TEMP/checkout-scale/summary.md"
+          if [[ -f "$report" ]]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: checkout-scale-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/checkout-scale/environment.txt
+            ${{ runner.temp }}/checkout-scale/summary.*
+            ${{ runner.temp }}/checkout-scale/verified.json
+            ${{ runner.temp }}/checkout-scale/runs/*/*.json
+            ${{ runner.temp }}/checkout-scale/runs/*/*.txt
+            ${{ runner.temp }}/checkout-scale/runs/*/*.tsv
+          retention-days: 30
+
+  summary:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: checkout-scale-*
+          path: reports
+
+      - name: Summarize verified shards
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          records = [
+              json.loads((Path("reports") / f"checkout-scale-{shard}" / "verified.json").read_text())
+              for shard in range(8)
+          ]
+          assert all(record["count"] == 125 for record in records)
+          print("## 1,000 matched checkout mutants")
+          print()
+          print("Each tool detected all 125 matched mutants on each of eight shards. Timings are sums of command times across the shards, excluding runner setup.")
+          print()
+          print("| Configuration | Sum of shard times | Slowest shard |")
+          print("|---|---:|---:|")
+
+          for name, label in [
+              ("muter", "Muter 17"),
+              ("xcmutate", "xcmutate 0.18.0"),
+              ("xcmutate-shared", "xcmutate 0.18.0 with shared process"),
+          ]:
+              times = [record["seconds"][name] for record in records]
+              print(f"| {label} | {sum(times):.1f} s | {max(times):.1f} s |")
+          PY
