@@ -10,6 +10,8 @@
 		4CEB4A43B29AA45010CE100F /* AppMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AC1C1B74877755BD65A722 /* AppMain.swift */; };
 		7454BBD89648FC61C0A028B2 /* CartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C574FBC969D964667FF53CD0 /* CartTests.swift */; };
 		B2E460105F16603885FD3F37 /* Cart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC221573F449158B868D4F3 /* Cart.swift */; };
+		B2E460105F16603885FD3F38 /* CheckoutQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC221573F449158B868D4F4 /* CheckoutQuote.swift */; };
+		7454BBD89648FC61C0A028B3 /* CheckoutQuoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C574FBC969D964667FF53CD1 /* CheckoutQuoteTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -28,6 +30,8 @@
 		C574FBC969D964667FF53CD0 /* CartTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartTests.swift; sourceTree = "<group>"; };
 		C8A9A2F9E029400EE1562218 /* AppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D1AC1C1B74877755BD65A722 /* AppMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMain.swift; sourceTree = "<group>"; };
+		6EC221573F449158B868D4F4 /* CheckoutQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutQuote.swift; sourceTree = "<group>"; };
+		C574FBC969D964667FF53CD1 /* CheckoutQuoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutQuoteTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -35,6 +39,7 @@
 			isa = PBXGroup;
 			children = (
 				C574FBC969D964667FF53CD0 /* CartTests.swift */,
+				C574FBC969D964667FF53CD1 /* CheckoutQuoteTests.swift */,
 			);
 			path = AppTests;
 			sourceTree = "<group>";
@@ -53,6 +58,7 @@
 			children = (
 				D1AC1C1B74877755BD65A722 /* AppMain.swift */,
 				6EC221573F449158B868D4F3 /* Cart.swift */,
+				6EC221573F449158B868D4F4 /* CheckoutQuote.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -142,6 +148,7 @@
 			files = (
 				4CEB4A43B29AA45010CE100F /* AppMain.swift in Sources */,
 				B2E460105F16603885FD3F37 /* Cart.swift in Sources */,
+				B2E460105F16603885FD3F38 /* CheckoutQuote.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -150,6 +157,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7454BBD89648FC61C0A028B2 /* CartTests.swift in Sources */,
+				7454BBD89648FC61C0A028B3 /* CheckoutQuoteTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
