@@ -1,0 +1,158 @@
+# Measurement for RyoHirota68/xcmutate#532: can the simulator boot that the action does first overlap the tool's
+# build on a hosted runner, once the slower build and baseline on a just-booted simulator are counted?
+#
+# Three conditions, each in its own job (one simulator boot per job), three trials each, the order of the jobs
+# alternated:
+#   action   - the action's order: simctl boot, bootstatus -b, a privacy grant, then run
+#   overlap  - run given the shut-down simulator, which it boots while the build runs (DestinationBoot)
+#   settled  - booted (and granted) in an early step, left idle for 60 s, then run
+# Every job uses the runner's own simulator, a new work directory, the iOS app of this repository and 3 mutants.
+name: Simulator boot overlapping the build (issue 532)
+
+on:
+  push:
+    branches: [bench/issue-532]
+    paths: [.github/workflows/boot-overlap.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    name: ${{ matrix.order }} ${{ matrix.condition }} (trial ${{ matrix.trial }})
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {order: 1, trial: 1, condition: action}
+          - {order: 2, trial: 1, condition: overlap}
+          - {order: 3, trial: 1, condition: settled}
+          - {order: 4, trial: 2, condition: overlap}
+          - {order: 5, trial: 2, condition: settled}
+          - {order: 6, trial: 2, condition: action}
+          - {order: 7, trial: 3, condition: settled}
+          - {order: 8, trial: 3, condition: action}
+          - {order: 9, trial: 3, condition: overlap}
+    env:
+      CONDITION: ${{ matrix.condition }}
+      TRIAL: ${{ matrix.trial }}
+      VERSION: 0.22.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install xcmutate
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base="https://github.com/RyoHirota68/xcmutate/releases/download/v$VERSION"
+          name="xcmutate-$VERSION-macos-universal"
+          curl -fsSL --retry 3 -o "$name.tar.gz" "$base/$name.tar.gz"
+          curl -fsSL --retry 3 -o "$name.tar.gz.sha256" "$base/$name.tar.gz.sha256"
+          shasum -a 256 -c "$name.tar.gz.sha256"
+          tar -xzf "$name.tar.gz"
+          echo "$RUNNER_TEMP/$name" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/$name/xcmutate" --version
+
+      - name: Choose the runner's iPhone simulator of the newest iOS runtime
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          read -r udid state name < <(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = sorted((k for k in devices if ".iOS-" in k), key=lambda k: [int(p) for p in k.split(".iOS-")[1].split("-")], reverse=True)
+          d = next(d for k in ios for d in devices[k] if d["name"].startswith("iPhone"))
+          print(d["udid"], d["state"], d["name"])')
+          echo "Simulator: $name $udid ($state)"
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          {
+            echo "simulator=$name"
+            echo "udid=$udid"
+            echo "initial_state=$state"
+            echo "xcode=$(xcodebuild -version | tr '\n' ' ')"
+            echo "cpus=$(sysctl -n hw.ncpu)"
+            echo "memory_gb=$(( $(sysctl -n hw.memsize) / 1073741824 ))"
+            echo "load_at_start=$(sysctl -n vm.loadavg)"
+          } | tee "$RUNNER_TEMP/out/meta.txt"
+          if [[ "$state" != Shutdown ]]; then
+            echo "::warning::the simulator was $state at the start; shutting it down so that every condition starts the same"
+            xcrun simctl shutdown "$udid" || true
+          fi
+
+      - name: Boot early and leave the simulator idle for 60 s
+        if: matrix.condition == 'settled'
+        run: |
+          set -euo pipefail
+          now() { python3 -c 'import time; print(f"{time.time():.3f}")'; }
+          t_boot=$(now)
+          xcrun simctl boot "$UDID"
+          t_boot_returned=$(now)
+          xcrun simctl bootstatus "$UDID" -b
+          t_bootstatus=$(now)
+          xcrun simctl privacy "$UDID" grant photos dev.example.App
+          t_ready=$(now)
+          printf 't_boot=%s\nt_boot_returned=%s\nt_bootstatus=%s\nt_ready=%s\n' "$t_boot" "$t_boot_returned" "$t_bootstatus" "$t_ready" | tee "$RUNNER_TEMP/out/early.txt"
+          sleep 60
+
+      - name: Measure
+        run: |
+          set -euo pipefail
+          now() { python3 -c 'import time; print(f"{time.time():.3f}")'; }
+          out="$RUNNER_TEMP/out"
+          t_boot= t_boot_returned= t_bootstatus= t_ready=
+          case "$CONDITION" in
+            action)
+              t_boot=$(now)
+              xcrun simctl boot "$UDID"
+              t_boot_returned=$(now)
+              xcrun simctl bootstatus "$UDID" -b
+              t_bootstatus=$(now)
+              xcrun simctl privacy "$UDID" grant photos dev.example.App
+              t_ready=$(now)
+              ;;
+            settled)
+              source "$out/early.txt"
+              ;;
+          esac
+          state_at_run=$(xcrun simctl list devices -j | python3 -c 'import json,sys; u=sys.argv[1]; print(next(d["state"] for ds in json.load(sys.stdin)["devices"].values() for d in ds if d["udid"]==u))' "$UDID")
+          t_run=$(now)
+          if [[ "$CONDITION" == overlap ]]; then t_boot=$t_run; fi
+          set +e
+          xcmutate run \
+            --project App/App.xcodeproj --scheme App \
+            --destination "id=$UDID" \
+            --only-testing AppTests \
+            --max-mutants 3 \
+            --work-dir "$RUNNER_TEMP/work-$CONDITION-$TRIAL" \
+            --progress-file "$out/progress.jsonl" \
+            --reporter text --reporter json --json-output "$out/mutation.json" \
+            2>&1 | tee "$out/run.log"
+          code=${PIPESTATUS[0]}
+          set -e
+          t_end=$(now)
+          {
+            echo "condition=$CONDITION"
+            echo "trial=$TRIAL"
+            echo "state_at_run=$state_at_run"
+            echo "t_boot=$t_boot"
+            echo "t_boot_returned=$t_boot_returned"
+            echo "t_bootstatus=$t_bootstatus"
+            echo "t_ready=$t_ready"
+            echo "t_run=$t_run"
+            echo "t_end=$t_end"
+            echo "exit_code=$code"
+            echo "load_at_end=$(sysctl -n vm.loadavg)"
+          } | tee "$out/timings.txt"
+          grep -E '"event":"(phaseStart|phaseEnd|mutant|runEnd)"' "$out/progress.jsonl" || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: ${{ matrix.order }}-${{ matrix.condition }}-${{ matrix.trial }}
+          path: ${{ runner.temp }}/out
+          retention-days: 14
